@@ -1010,9 +1010,14 @@ def set_tonghap_conditions(page, frame, year, ki, rtn):
 
 def query_tonghap(page, frame, bizno, dialogs):
     """번호 입력 -> 결과 칸 비우기 -> 조회 -> 다시 채워질 때까지 기다리기 -> 표 읽기."""
-    _type_into(page, frame, f"#{TONGHAP_BSNO_INPUT}", bizno)
-    if frame.evaluate(_TONGHAP_READBACK_JS)["bizno"] != bizno:
-        raise StopForSafety("사업자등록번호가 입력칸에 요청한 대로 들어가지 않았습니다. 멈춥니다.")
+    # 번호가 입력칸에 안 들어가는 일이 간헐적으로 있어서, 읽어 확인하고 몇 번 다시 시도한다.
+    for _ in range(3):
+        _type_into(page, frame, f"#{TONGHAP_BSNO_INPUT}", bizno)
+        if frame.evaluate(_TONGHAP_READBACK_JS)["bizno"] == bizno:
+            break
+        page.wait_for_timeout(700)
+    else:
+        raise StopForSafety("사업자등록번호가 입력칸에 3번 시도해도 요청한 대로 들어가지 않았습니다. 멈춥니다.")
 
     frame.evaluate(_RESULT_BLANK_JS)
     blank = frame.evaluate(_RESULT_STATE_JS)
@@ -1830,10 +1835,15 @@ class CashScreen:
         _select_and_verify(frame, CASH_QRT_SELECT, _cash_qrt_label(cond["quarter"]))
 
     def query(self, page, frame, bizno, cond, ctx):
-        for sel, part in zip(CASH_BIZ_INPUTS, (bizno[:3], bizno[3:5], bizno[5:])):
-            _type_into(page, frame, f"#{sel}", part)
-        if frame.evaluate(_CASH_READBACK_JS)["bizno"] != bizno:
-            raise StopForSafety("사업자번호가 입력칸 세 개에 요청한 대로 들어가지 않았습니다. 멈춥니다.")
+        # 번호가 입력칸에 안 들어가는 일이 간헐적으로 있어서, 읽어 확인하고 몇 번 다시 시도한다.
+        for _ in range(3):
+            for sel, part in zip(CASH_BIZ_INPUTS, (bizno[:3], bizno[3:5], bizno[5:])):
+                _type_into(page, frame, f"#{sel}", part)
+            if frame.evaluate(_CASH_READBACK_JS)["bizno"] == bizno:
+                break
+            page.wait_for_timeout(700)
+        else:
+            raise StopForSafety("사업자번호가 입력칸 세 개에 3번 시도해도 요청한 대로 들어가지 않았습니다. 멈춥니다.")
 
         ctx.dialogs.clear()
         ctx.watcher.reset()

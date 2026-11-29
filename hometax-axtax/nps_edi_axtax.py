@@ -27,9 +27,25 @@ def _chrome_ready():
         return False
 
 
+def _chrome_process_running():
+    r = subprocess.run(["tasklist", "/FI", "IMAGENAME eq chrome.exe", "/NH"],
+                       capture_output=True, text=True)
+    return "chrome.exe" in r.stdout
+
+
 def ensure_chrome_running():
     if _chrome_ready():
         return
+    if _chrome_process_running():
+        raise RuntimeError(
+            "크롬이 실행 중이지만 디버깅 포트(9333)가 없습니다.\n"
+            "모든 크롬 창을 닫은 뒤 아래 명령으로 다시 띄워 주세요:\n"
+            r'  start "" "C:\Program Files\Google\Chrome\Application\chrome.exe" '
+            "--remote-debugging-port=9333 "
+            f"--user-data-dir={CHROME_PROFILE} "
+            "--disable-features=LocalNetworkAccessChecks "
+            "--new-window https://edi.nps.or.kr/"
+        )
     print("크롬(9333)이 꺼져 있어 띄웁니다.")
     subprocess.Popen([
         CHROME_EXE, "--remote-debugging-port=9333", f"--user-data-dir={CHROME_PROFILE}",
