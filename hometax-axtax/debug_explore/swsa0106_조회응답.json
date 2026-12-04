@@ -1,0 +1,202 @@
+{
+ "https://api.wehago.com/smarta/swsa0106/etc/?ym_rvrs=202601&ym_rvrs_to=202612&yn_slip=1&chadae_sum=0&timestamp=1796308257&cno_taxnum=1080625&cno=12618432&ccode=biz202602190055084&user_id=tax5661451&gisu=1&ym_insa=2026&oldview=0&wehago_s=34065325207611798659414354551940698364&locale=ko&menu_type=0": {
+  "grp1": [
+   {
+    "fg_acctsel": "1",
+    "dt_pay": "20260331",
+    "ym_rvrs": "202603",
+    "dt_isu": "20260331",
+    "fg_pay": "9",
+    "fg_name": "사업소득"
+   },
+   {
+    "fg_acctsel": "1",
+    "dt_pay": "20260430",
+    "ym_rvrs": "202604",
+    "dt_isu": "20260430",
+    "fg_pay": "9",
+    "fg_name": "사업소득"
+   },
+   {
+    "fg_acctsel": "1",
+    "dt_pay": "20260531",
+    "ym_rvrs": "202605",
+    "dt_isu": "20260531",
+    "fg_pay": "9",
+    "fg_name": "사업소득"
+   },
+   {
+    "fg_acctsel": "1",
+    "dt_pay": "20260630",
+    "ym_rvrs": "202606",
+    "dt_isu": "20260630",
+    "fg_pay": "9",
+    "fg_name": "사업소득"
+   },
+   {
+    "fg_acctsel": "1",
+    "dt_pay": "20260731",
+    "ym_rvrs": "202607",
+    "dt_isu": "20260731",
+    "fg_pay": "9",
+    "fg_name": "사업소득"
+   },
+   {
+    "fg_acctsel": "1",
+    "dt_pay": "20260831",
+    "ym_rvrs": "202608",
+    "dt_isu": "20260831",
+    "fg_pay": "9",
+    "fg_name": "사업소득"
+   },
+   {
+    "fg_acctsel": "1",
+    "dt_pay": "20260930",
+    "ym_rvrs": "202609",
+    "dt_isu": "20260930",
+    "fg_pay": "9",
+    "fg_name": "사업소득"
+   },
+   {
+    "fg_acctsel": "1",
+    "dt_pay": "20261031",
+    "ym_rvrs": "202610",
+    "dt_isu": "20261031",
+    "fg_pay": "9",
+    "fg_name": "사업소득"
+   },
+   {
+    "fg_acctsel": "1",
+    "dt_pay": "20261130",
+    "ym_rvrs": "202611",
+    "dt_isu": "20261130",
+    "fg_pay": "9",
+    "fg_name": "사업소득"
+   }
+  ]
+ },
+ "https://api.wehago.com/smarta/swsa0106/etc/list/?tab_gubun=2&yn_slip=1&ym_rvrs=202611&fg_pay=9&dt_pay=20261130&timestamp=1796308258&cno_taxnum=1080625&cno=12618432&ccode=biz202602190055084&user_id=tax5661451&gisu=1&ym_insa=2026&oldview=0&wehago_s=34065325207611798659414354551940698364&locale=ko&menu_type=0": {
+  "grp4": [
+   {
+    "nm_trade": null,
+    "key_jur": 182,
+    "nm_group": null,
+    "name": null,
+    "nm_acctit": "지급수수료",
+    "fg_chadae": "1",
+    "cd_rmk": "  ",
+    "key_acctit": "200701016500083100",
+    "am_cha": 21300458.0,
+    "am_dae": null,
+    "fg_name": "차변",
+    "cd_trade": null,
+    "cd_group": "",
+    "nm_rmk": "사업소득 등 지급",
+    "cd_acctit": "831"
+   },
+   {
+    "nm_trade": "",
+    "key_jur": 183,
+    "nm_group": null,
+    "name": null,
+    "nm_acctit": "현금",
+    "fg_chadae": "2",
+    "cd_rmk": "  ",
+    "key_acctit": "200701011101010100",
+    "am_cha": null,
+    "am_dae": 20597598.0,
+    "fg_name": "대변",
+    "cd_trade": "",
+    "cd_group": "",
+    "nm_rmk": "사업소득 등 지급",
+    "cd_acctit": "101"
+   },
+   {
+    "nm_trade": "사업소득",
+    "key_jur": 198,
+    "nm_group": null,
+    "name": null,
+    "nm_acctit": "예수금",
+    "fg_chadae": "2",
+    "cd_rmk": "  ",
+    "key_acctit": "200701012100025400",
+    "am_cha": null,
+    "am_dae": 638990.0,
+    "fg_name": "대변",
+    "cd_trade": "00123",
+    "cd_group": "",
+    "nm_rmk": "사업소득지급시 소득세예수",
+    "cd_acctit": "254"
+   },
+   {
+    "nm_trade": "지방세",
+    "key_jur": 197,
+    "nm_group": null,
+    "name": null,
+    "nm_acctit": "예수금",
+    "fg_chadae": "2",
+    "cd_rmk": "  ",
+    "key_acctit": "200701012100025400",
+    "am_cha": null,
+    "am_dae": 63870.0,
+    "fg_name": "대변",
+    "cd_trade": "00124",
+    "cd_group": "",
+    "nm_rmk": "사업소득지급시 지방소득세예수",
+    "cd_acctit": "254"
+   }
+  ],
+  "grp2": [
+   {
+    "am_isucha": 21300458.0,
+    "key_isucha": 18,
+    "name": null,
+    "cd_group": "",
+    "nm_acctit": "지급수수료",
+    "code": "99999999",
+    "cd_acctit": "831",
+    "key_acctitcha": "200701016500083100",
+    "cd_allow": null,
+    "nm_isucha": "지급액"
+   }
+  ],
+  "grp3": [
+   {
+    "nm_isudae": "실지급액",
+    "key_isudae": 50,
+    "cd_deduct": "001",
+    "name": null,
+    "nm_acctit": "현금",
+    "cd_group": "",
+    "code": "99999999",
+    "cd_acctit": "101",
+    "am_isudae": 20597598.0,
+    "key_acctitdae": "200701011101010100"
+   },
+   {
+    "nm_isudae": "소득세",
+    "key_isudae": 51,
+    "cd_deduct": "901",
+    "name": null,
+    "nm_acctit": "예수금",
+    "cd_group": "",
+    "code": "99999999",
+    "cd_acctit": "254",
+    "am_isudae": 638990.0,
+    "key_acctitdae": "200701012100025400"
+   },
+   {
+    "nm_isudae": "지방소득세",
+    "key_isudae": 52,
+    "cd_deduct": "902",
+    "name": null,
+    "nm_acctit": "예수금",
+    "cd_group": "",
+    "code": "99999999",
+    "cd_acctit": "254",
+    "am_isudae": 63870.0,
+    "key_acctitdae": "200701012100025400"
+   }
+  ]
+ }
+}

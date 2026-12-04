@@ -1,0 +1,218 @@
+07:46:32 기록 시작 → C:\hometax-axtax\debug_explore\시연_지급명세서마감_1204_074631
+07:46:32 [화면] https://www.wehago.com/#/main
+07:50:41 [요청] POST https://api.wehago.com/taxagent/com/Tmain/
+07:50:41 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+07:50:41 [change] {'ev': 'change', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}, 'val': '입력됨'}  frame=https://www.wehago.com/#/main
+07:50:48 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+07:50:48 [change] {'ev': 'change', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}, 'val': '입력됨'}  frame=https://www.wehago.com/#/main
+07:50:48 [요청] POST https://api.wehago.com/taxagent/com/Tmain/
+07:50:48 [요청] POST https://api.wehago.com/common/nahago/al/info
+07:50:48 [요청] POST https://api.wehago.com/noti/getBadgeCountList/byCnoEntList
+07:50:48 [요청] POST https://api.wehago.com/al/wehago_t/my-suimcheo/service/salary
+07:50:48 [요청] POST https://api.wehago.com/taxagent/com/cno_ent/all/
+07:50:48 [요청] POST https://api.wehago.com/common/company/service/deploy-if/al/new
+07:50:48 [요청] POST https://api.wehago.com/al/wehago_t/my-suimcheo/service/cert/count
+07:50:48 [요청] POST https://api.wehago.com/smarta/wehago_t/poir0001/total/info/tax/slip/
+07:50:49 [요청] POST https://api.wehago.com/al/wehago_t/my-suimcheo/service/fax
+07:51:30 [click] {'ev': 'click', 'x': 458, 'y': 521, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+07:51:32   → 캡처 001.png
+07:51:33 [화면] https://smarta.wehago.com/#/smarta/humanresource?wehagoT&cNum=4379859&taxNum=1080625&taxAccounts=32&taxDate=2026010120261231&yn_private=0
+07:51:36 [요청] POST https://www.google-analytics.com/g/collect
+07:51:38 [화면] https://smarta.wehago.com/#/smarta/humanresource/SWHM0101?sao&cno=4379859&cd_com=biz202308210263351&gisu=32&yminsa=2026&searchData=2026010120261231&color=#2656C
+07:51:38 [요청] POST https://api.wehago.com/smarta/sasy0101/right_check_url/
+07:51:38 [click] {'ev': 'click', 'x': 1117, 'y': 467, 'el': {'tag': 'A', 'id': 'SWHM0101', 'cls': 'text_link haslabel smallfont', 'text': '근로소득간이지급명세서'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0101
+07:51:39   → 캡처 002.png
+07:51:41 [click] {'ev': 'click', 'x': 120, 'y': 127, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'WSC_LUXButton', 'text': '하반기'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0101
+07:51:42   → 캡처 003.png
+07:51:43 [요청] POST https://www.google-analytics.com/g/collect
+07:51:47 [click] {'ev': 'click', 'x': 1201, 'y': 77, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'WSC_LUXButton', 'text': '소득자료불러오기'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0101
+07:51:48   → 캡처 004.png
+07:51:48 [click] {'ev': 'click', 'x': 764, 'y': 405, 'el': {'tag': 'BUTTON', 'id': 'confirm', 'cls': 'WSC_LUXButton', 'text': '확인'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0101
+07:51:49   → 캡처 005.png
+07:51:49 [click] {'ev': 'click', 'x': 1136, 'y': 73, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'WSC_LUXButton', 'text': '사원불러오기'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0101
+07:51:50   → 캡처 006.png
+07:51:51 [요청] POST https://api.wehago.com/smarta/swhm0101/load/
+07:51:51 [click] {'ev': 'click', 'x': 789, 'y': 415, 'el': {'tag': 'BUTTON', 'id': 'confirm', 'cls': 'WSC_LUXButton', 'text': '확인'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0101
+07:51:52   → 캡처 007.png
+07:51:58 [click] {'ev': 'click', 'x': 690, 'y': 501, 'el': {'tag': 'CANVAS', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0101
+07:52:00   → 캡처 008.png
+07:52:05 [click] {'ev': 'click', 'x': 533, 'y': 505, 'el': {'tag': 'CANVAS', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0101
+07:52:06   → 캡처 009.png
+07:52:32 [click] {'ev': 'click', 'x': 1288, 'y': 80, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'WSC_LUXButton', 'text': '마감'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0101
+07:52:33   → 캡처 010.png
+07:54:50 [요청] POST https://api.wehago.com/taxagent/com/Tmain/
+07:54:50 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+07:54:50 [change] {'ev': 'change', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}, 'val': '입력됨'}  frame=https://www.wehago.com/#/main
+07:54:50 [요청] POST https://api.wehago.com/common/nahago/al/info
+07:54:50 [요청] POST https://api.wehago.com/noti/getBadgeCountList/byCnoEntList
+07:54:50 [요청] POST https://api.wehago.com/al/wehago_t/my-suimcheo/service/salary
+07:54:50 [요청] POST https://api.wehago.com/taxagent/com/cno_ent/all/
+07:54:50 [요청] POST https://api.wehago.com/common/company/service/deploy-if/al/new
+07:54:50 [요청] POST https://api.wehago.com/al/wehago_t/my-suimcheo/service/cert/count
+07:54:50 [요청] POST https://api.wehago.com/smarta/wehago_t/poir0001/total/info/tax/slip/
+07:55:40 [click] {'ev': 'click', 'x': 461, 'y': 522, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+07:55:41   → 캡처 011.png
+07:55:43 [화면] https://smarta.wehago.com/#/smarta/humanresource?wehagoT&cNum=12703313&taxNum=1080625&taxAccounts=1&taxDate=2026010220261231&yn_private=1
+07:55:44 [click] {'ev': 'click', 'x': 335, 'y': 195, 'el': {'tag': 'A', 'id': 'menu_1', 'cls': '', 'text': '근로소득관리 / 연말정산관리'}}  frame=https://smarta.wehago.com/#/smarta/humanresource
+07:55:45   → 캡처 012.png
+07:55:46 [요청] POST https://api.wehago.com/smarta/sasy0101/right_check_url/
+07:55:46 [화면] https://smarta.wehago.com/#/smarta/humanresource/SWHM0101?sao&cno=12703313&cd_com=biz202603050072648&gisu=1&yminsa=2026&searchData=2026010220261231&color=#2656C
+07:55:46 [click] {'ev': 'click', 'x': 1137, 'y': 474, 'el': {'tag': 'A', 'id': 'SWHM0101', 'cls': 'text_link haslabel smallfont', 'text': '근로소득간이지급명세서'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0101
+07:55:47   → 캡처 013.png
+07:55:49 [click] {'ev': 'click', 'x': 132, 'y': 133, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'WSC_LUXButton', 'text': '하반기'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0101
+07:55:50   → 캡처 014.png
+07:55:51 [click] {'ev': 'click', 'x': 1145, 'y': 80, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'WSC_LUXButton', 'text': '사원불러오기'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0101
+07:55:52   → 캡처 015.png
+07:55:53 [요청] POST https://api.wehago.com/smarta/swhm0101/load/
+07:55:53 [click] {'ev': 'click', 'x': 797, 'y': 415, 'el': {'tag': 'BUTTON', 'id': 'confirm', 'cls': 'WSC_LUXButton', 'text': '확인'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0101
+07:55:54   → 캡처 016.png
+07:55:56 [click] {'ev': 'click', 'x': 567, 'y': 567, 'el': {'tag': 'CANVAS', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0101
+07:55:57   → 캡처 017.png
+07:55:58 [click] {'ev': 'click', 'x': 565, 'y': 554, 'el': {'tag': 'CANVAS', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0101
+07:55:58 [click] {'ev': 'click', 'x': 565, 'y': 554, 'el': {'tag': 'CANVAS', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0101
+07:55:59   → 캡처 018.png
+07:56:00 [click] {'ev': 'click', 'x': 1296, 'y': 81, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'WSC_LUXButton', 'text': '마감'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0101
+07:56:01   → 캡처 019.png
+07:56:02 [요청] POST https://api.wehago.com/smarta/swhm0101/close/
+07:56:02 [click] {'ev': 'click', 'x': 808, 'y': 457, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn SAOverConfirm basic', 'text': '확인(enter)'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0101
+07:56:04   → 캡처 020.png
+07:56:08 [click] {'ev': 'click', 'x': 780, 'y': 409, 'el': {'tag': 'BUTTON', 'id': 'confirm', 'cls': 'WSC_LUXButton', 'text': '확인'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0101
+07:56:09   → 캡처 021.png
+07:58:54 [요청] POST https://api.wehago.com/taxagent/com/Tmain/
+07:58:54 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+07:58:54 [change] {'ev': 'change', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}, 'val': '입력됨'}  frame=https://www.wehago.com/#/main
+07:58:54 [요청] POST https://api.wehago.com/common/nahago/al/info
+07:58:54 [요청] POST https://api.wehago.com/noti/getBadgeCountList/byCnoEntList
+07:58:54 [요청] POST https://api.wehago.com/al/wehago_t/my-suimcheo/service/salary
+07:58:54 [요청] POST https://api.wehago.com/taxagent/com/cno_ent/all/
+07:58:54 [요청] POST https://api.wehago.com/common/company/service/deploy-if/al/new
+07:58:54 [요청] POST https://api.wehago.com/al/wehago_t/my-suimcheo/service/cert/count
+07:58:54 [요청] POST https://api.wehago.com/smarta/wehago_t/poir0001/total/info/tax/slip/
+07:58:54 [요청] POST https://api.wehago.com/al/wehago_t/my-suimcheo/service/fax
+07:59:04 [click] {'ev': 'click', 'x': 461, 'y': 521, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+07:59:05   → 캡처 022.png
+07:59:06 [화면] https://smarta.wehago.com/#/smarta/humanresource?wehagoT&cNum=5844744&taxNum=1080625&taxAccounts=4&taxDate=2026070120270630&yn_private=0
+07:59:10 [요청] POST https://www.google-analytics.com/g/collect
+07:59:30 [click] {'ev': 'click', 'x': 280, 'y': 405, 'el': {'tag': 'A', 'id': 'menu_8', 'cls': '', 'text': '사업소득관리 / 기타(이자 / 배당)소득관리'}}  frame=https://smarta.wehago.com/#/smarta/humanresource
+07:59:31   → 캡처 023.png
+07:59:33 [요청] POST https://api.wehago.com/smarta/sasy0101/right_check_url/
+07:59:33 [화면] https://smarta.wehago.com/#/smarta/humanresource/SWBU0111?sao&cno=5844744&cd_com=biz202401020018874&gisu=4&yminsa=2026&searchData=2026070120270630&color=#2656C5
+07:59:33 [click] {'ev': 'click', 'x': 703, 'y': 359, 'el': {'tag': 'A', 'id': 'SWBU0111', 'cls': 'text_link haslabel smallfont', 'text': '사업소득지급명세서(연간집계표)'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWBU0111
+07:59:34   → 캡처 024.png
+07:59:36 [click] {'ev': 'click', 'x': 312, 'y': 150, 'el': {'tag': 'SPAN', 'id': '', 'cls': 'sp_selene icon_datefield', 'text': '달력 열기'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWBU0111
+07:59:37   → 캡처 025.png
+07:59:37 [click] {'ev': 'click', 'x': 244, 'y': 235, 'el': {'tag': 'BUTTON', 'id': '', 'cls': '', 'text': '1월'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWBU0111
+07:59:38 [요청] POST https://www.google-analytics.com/g/collect
+07:59:38   → 캡처 026.png
+07:59:40 [click] {'ev': 'click', 'x': 568, 'y': 354, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'WSC_LUXButton', 'text': '확인'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWBU0111
+07:59:41   → 캡처 027.png
+07:59:41 [click] {'ev': 'click', 'x': 445, 'y': 149, 'el': {'tag': 'SPAN', 'id': '', 'cls': 'sp_selene icon_datefield', 'text': '달력 열기'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWBU0111
+07:59:42   → 캡처 028.png
+07:59:43 [click] {'ev': 'click', 'x': 569, 'y': 306, 'el': {'tag': 'BUTTON', 'id': '', 'cls': '', 'text': '12월'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWBU0111
+07:59:45   → 캡처 029.png
+07:59:45 [click] {'ev': 'click', 'x': 574, 'y': 351, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'WSC_LUXButton', 'text': '확인'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWBU0111
+07:59:46   → 캡처 030.png
+07:59:52 [click] {'ev': 'click', 'x': 1296, 'y': 77, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'WSC_LUXButton', 'text': '마감'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWBU0111
+07:59:53   → 캡처 031.png
+07:59:54 [요청] POST https://api.wehago.com/smarta/swbu0111/magamcheck/
+07:59:54 [click] {'ev': 'click', 'x': 760, 'y': 470, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn SAOverConfirm basic', 'text': '확인'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWBU0111
+07:59:55 [요청] POST https://api.wehago.com/smarta/swbu0111/reduplication/soc/
+07:59:55 [요청] POST https://api.wehago.com/smarta/swbu0111/close/check/
+07:59:55 [요청] POST https://api.wehago.com/smarta/swbu0111/close/
+07:59:55   → 캡처 032.png
+07:59:58 [요청] POST https://api.wehago.com/smarta/main0001/alimi/
+07:59:59 [click] {'ev': 'click', 'x': 768, 'y': 406, 'el': {'tag': 'BUTTON', 'id': 'confirm', 'cls': 'WSC_LUXButton', 'text': '확인'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWBU0111
+08:00:00   → 캡처 033.png
+08:02:45 [요청] POST https://api.wehago.com/taxagent/com/Tmain/
+08:02:45 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+08:02:45 [change] {'ev': 'change', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}, 'val': '입력됨'}  frame=https://www.wehago.com/#/main
+08:02:45 [요청] POST https://api.wehago.com/common/nahago/al/info
+08:02:45 [요청] POST https://api.wehago.com/noti/getBadgeCountList/byCnoEntList
+08:02:45 [요청] POST https://api.wehago.com/al/wehago_t/my-suimcheo/service/salary
+08:02:45 [요청] POST https://api.wehago.com/taxagent/com/cno_ent/all/
+08:02:46 [요청] POST https://api.wehago.com/common/company/service/deploy-if/al/new
+08:02:46 [요청] POST https://api.wehago.com/al/wehago_t/my-suimcheo/service/cert/count
+08:02:46 [요청] POST https://api.wehago.com/smarta/wehago_t/poir0001/total/info/tax/slip/
+08:02:46 [요청] POST https://api.wehago.com/al/wehago_t/my-suimcheo/service/fax
+08:02:57 [click] {'ev': 'click', 'x': 466, 'y': 527, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+08:03:02   → 캡처 034.png
+08:03:03 [화면] https://smarta.wehago.com/#/smarta/humanresource?wehagoT&cNum=4383813&taxNum=1080625&taxAccounts=8&taxDate=2026010120261231&yn_private=0
+08:03:04 [요청] POST https://www.google-analytics.com/g/collect
+08:03:04 [요청] POST https://api.wehago.com/taxagentw/com/cno_ent/all/
+08:03:04 [요청] POST https://api.wehago.com/smarta/common/xmlconf/
+08:03:09 [click] {'ev': 'click', 'x': 255, 'y': 402, 'el': {'tag': 'A', 'id': 'menu_8', 'cls': '', 'text': '사업소득관리 / 기타(이자 / 배당)소득관리'}}  frame=https://smarta.wehago.com/#/smarta/humanresource
+08:03:10   → 캡처 035.png
+08:03:14 [요청] POST https://api.wehago.com/smarta/sasy0101/right_check_url/
+08:03:14 [화면] https://smarta.wehago.com/#/smarta/humanresource/SWET0108?sao&cno=4383813&cd_com=biz202308210303909&gisu=8&yminsa=2026&searchData=2026010120261231&color=#2656C5
+08:03:14 [click] {'ev': 'click', 'x': 1113, 'y': 441, 'el': {'tag': 'A', 'id': 'SWET0108', 'cls': 'text_link haslabel smallfont', 'text': '기타소득지급명세서(연간집계표)'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWET0108
+08:03:15   → 캡처 036.png
+08:03:17 [click] {'ev': 'click', 'x': 264, 'y': 145, 'el': {'tag': 'SPAN', 'id': '', 'cls': '', 'text': '2026.'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWET0108
+08:03:18   → 캡처 037.png
+08:03:19 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWET0108
+08:03:19 [요청] POST https://www.google-analytics.com/g/collect
+08:03:20 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWET0108
+08:03:25 [click] {'ev': 'click', 'x': 1291, 'y': 79, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'WSC_LUXButton', 'text': '마감'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWET0108
+08:03:26   → 캡처 038.png
+08:03:27 [요청] POST https://api.wehago.com/smarta/swet0108/magamcheck/
+08:03:27 [요청] POST https://api.wehago.com/smarta/swet0108/close/check/
+08:03:27 [click] {'ev': 'click', 'x': 762, 'y': 461, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn SAOverConfirm basic', 'text': '확인'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWET0108
+08:03:28 [요청] POST https://api.wehago.com/smarta/main0001/alimi/
+08:03:28 [요청] POST https://api.wehago.com/smarta/swet0108/close/
+08:03:28   → 캡처 039.png
+08:03:33 [click] {'ev': 'click', 'x': 767, 'y': 406, 'el': {'tag': 'BUTTON', 'id': 'confirm', 'cls': 'WSC_LUXButton', 'text': '확인'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWET0108
+08:03:34   → 캡처 040.png
+08:04:39 [요청] POST https://api.wehago.com/common/layout/company-change
+08:04:39 [요청] POST https://api.wehago.com/wehago-analytics/analytics
+08:04:39 [요청] POST https://api.wehago.com/smarta/sasy0101/taxauth/module/
+08:04:39 [요청] POST https://api.wehago.com/taxagent/auth/com-ent/menu-auth/get/
+08:04:40 [요청] POST https://api.wehago.com/auth/allowed-ip/company/list/session
+08:04:41 [요청] POST https://api.wehago.com/taxagent/com/Tmain/
+08:04:41 [요청] POST https://api.wehago.com/common/nahago/al/info
+08:04:41 [요청] POST https://api.wehago.com/noti/getBadgeCountList/byCnoEntList
+08:04:41 [요청] POST https://api.wehago.com/al/wehago_t/my-suimcheo/service/salary
+08:04:41 [요청] POST https://api.wehago.com/taxagent/com/cno_ent/all/
+08:04:41 [요청] POST https://www.google.com/rmkt/collect/18555257332/
+08:04:41 [요청] POST https://www.google.com/rmkt/collect/18555257332/
+08:04:41 [요청] POST https://www.google.com/ccm/collect
+08:04:41 [요청] POST https://www.google.com/ccm/collect
+08:04:41 [요청] POST https://analytics.google.com/g/collect
+08:04:41 [요청] POST https://www.google.com/ccm/collect
+08:04:41 [요청] POST https://api.wehago.com/common/company/service/deploy-if/al/new
+08:04:41 [요청] POST https://api.wehago.com/common/company/service/deploy-if/al/new
+08:04:41 [요청] POST https://api.wehago.com/common/company/service/deploy-if/al/new
+08:04:41 [요청] POST https://api.wehago.com/al/wehago_t/my-suimcheo/service/cert/count
+08:04:41 [요청] POST https://api.wehago.com/smarta/wehago_t/poir0001/total/info/tax/slip/
+08:04:42 [요청] POST https://api.wehago.com/al/wehago_t/my-suimcheo/service/fax
+08:04:43 [화면] https://www.wehago.com/#/main
+08:04:46 [요청] POST https://analytics.google.com/g/collect
+08:04:46 [click] {'ev': 'click', 'x': 1266, 'y': 35, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'mainDialog2__exit', 'text': '닫기'}}  frame=https://www.wehago.com/#/main
+08:04:48   → 캡처 041.png
+08:06:14 [click] {'ev': 'click', 'x': 459, 'y': 525, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+08:06:15   → 캡처 042.png
+08:06:16 [화면] https://smarta.wehago.com/#/smarta/humanresource?wehagoT&cNum=4383813&taxNum=1080625&taxAccounts=8&taxDate=2026010120261231&yn_private=0
+08:06:16 [요청] POST https://api.wehago.com/smarta/common/xmlconf/
+08:06:20 [click] {'ev': 'click', 'x': 290, 'y': 408, 'el': {'tag': 'A', 'id': 'menu_8', 'cls': '', 'text': '사업소득관리 / 기타(이자 / 배당)소득관리'}}  frame=https://smarta.wehago.com/#/smarta/humanresource
+08:06:20 [요청] POST https://www.google-analytics.com/g/collect
+08:06:21   → 캡처 043.png
+08:06:23 [요청] POST https://api.wehago.com/smarta/sasy0101/right_check_url/
+08:06:23 [화면] https://smarta.wehago.com/#/smarta/humanresource/SWET0105?sao&cno=4383813&cd_com=biz202308210303909&gisu=8&yminsa=2026&searchData=2026010120261231&color=#2656C5
+08:06:23 [click] {'ev': 'click', 'x': 1152, 'y': 416, 'el': {'tag': 'A', 'id': 'SWET0105', 'cls': 'text_link haslabel smallfont', 'text': '이자배당원천징수영수증'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWET0105
+08:06:24   → 캡처 044.png
+08:06:27 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'DIV', 'id': '', 'cls': 'fake_inputbox', 'text': '2026. 달력 열기'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWET0105
+08:06:28 [요청] POST https://www.google-analytics.com/g/collect
+08:06:33 [click] {'ev': 'click', 'x': 1293, 'y': 83, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'WSC_LUXButton', 'text': '마감해제'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWET0105
+08:06:34   → 캡처 045.png
+08:06:34 [요청] POST https://api.wehago.com/smarta/main0001/alimi/
+08:06:34 [click] {'ev': 'click', 'x': 800, 'y': 403, 'el': {'tag': 'BUTTON', 'id': 'confirm', 'cls': 'WSC_LUXButton', 'text': '확인'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWET0105
+08:06:35   → 캡처 046.png
+08:06:35 [click] {'ev': 'click', 'x': 1297, 'y': 80, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'WSC_LUXButton', 'text': '마감'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWET0105
+08:06:36   → 캡처 047.png
+08:06:37 [요청] POST https://api.wehago.com/smarta/swet0105/close/start/
+08:06:38 [click] {'ev': 'click', 'x': 756, 'y': 525, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn SAOverConfirm basic', 'text': '확인'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWET0105
+08:06:38 [요청] POST https://api.wehago.com/smarta/swet0105/close/process/
+08:06:38   → 캡처 048.png
+08:06:39 [요청] POST https://api.wehago.com/smarta/swet0105/close/record/
+08:06:41 [요청] POST https://api.wehago.com/smarta/main0001/alimi/
+08:06:41 [click] {'ev': 'click', 'x': 751, 'y': 410, 'el': {'tag': 'BUTTON', 'id': 'confirm', 'cls': 'WSC_LUXButton', 'text': '확인'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWET0105
+08:06:42   → 캡처 049.png
+08:07:47 STOP 파일 — 기록 끝

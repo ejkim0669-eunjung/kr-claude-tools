@@ -1055,7 +1055,14 @@ def query_tonghap(page, frame, bizno, dialogs):
 def capture_work_area(page, frame):
     ensure_no_menu_overlay(frame)
     frame.evaluate("window.scrollTo(0, 0)")
-    png = page.locator("#" + WORK_AREA_ID).screenshot(timeout=20000)
+    try:
+        png = page.locator("#" + WORK_AREA_ID).screenshot(timeout=20000)
+    except PlaywrightTimeout:
+        # 2026-11-30: 캡처가 한 번 20초 시간초과로 멈췄는데, 바로 다시 찍으니 1초 만에 됐다 — 5초 쉬고 한 번만 다시 찍는다
+        log("  캡처가 시간초과되어 5초 뒤 한 번 더 찍습니다")
+        time.sleep(5)
+        frame.evaluate("window.scrollTo(0, 0)")
+        png = page.locator("#" + WORK_AREA_ID).screenshot(timeout=20000)
     frame.evaluate("window.scrollTo(0, 0)")
     return png
 
@@ -1266,7 +1273,11 @@ class TonghapScreen:
 
     def after_save(self, page, frame, client_dir, tables, cond, ctx):
         name = save_print_pdf(page, client_dir, self.key)
-        return [name] if name else []
+        # 매입 대조(wehago_card_cash_match_axtax.py)가 값을 읽도록 표도 엑셀로 남긴다. 맨 위 줄 = 조회 조건.
+        head = {"caption": None, "rows": [[{"tag": "th", "text": "조회조건", "colspan": 1, "rowspan": 1},
+                                           {"tag": "td", "text": self.describe(cond), "colspan": 1, "rowspan": 1}]]}
+        write_xlsx(client_dir / f"{self.key}.xlsx", self.key, [head] + tables)
+        return [name, f"{self.key}.xlsx"] if name else [f"{self.key}.xlsx"]
 
 
 def _is_done(rec, desc, redo_before):
@@ -1482,6 +1493,10 @@ class CardScreen:
     title = dict(SCREENS)[CARD_SUM_KEY]
     menu_item_id = "menuAtag_0602060000"   # 세무대리/납세관리 > 신용카드/판매(결제)대행매출자료조회 (2026-11 메뉴 개편)
     arrival_heading = CARD_TITLE_HINT
+    # 화면2는 첫 로드 시 이전 세션 분기 캐시가 남아 첫 조회 결과가 틀릴 수 있다 (2026-11-30 확인).
+    # 처음 한 번만 더미 번호로 먼저 조회해서 캐시를 버스팅한다.
+    _CACHE_BUST_BIZNO = "8488703021"  # 세무법인 역삼 (더미용)
+    _cache_busted = False
 
     @staticmethod
     def add_arguments(p):
@@ -1523,6 +1538,15 @@ class CardScreen:
         _select_and_verify(frame, CARD_QTO_SELECT, cond["to_q"])
 
     def query(self, page, frame, bizno, cond, ctx):
+        # 캐시 버스팅: 세션 첫 조회 전에 더미 번호로 한 번 조회해서 이전 세션 분기 캐시를 제거한다.
+        if not self._cache_busted and bizno != self._CACHE_BUST_BIZNO:
+            _type_into(page, frame, f"#{CARD_BSNO_INPUT}", self._CACHE_BUST_BIZNO)
+            ctx.watcher.reset()
+            safe_click(page, frame, f"#{CARD_QUERY_BUTTON}")
+            ctx.watcher.wait(page)
+            page.wait_for_timeout(1500)
+            self._cache_busted = True
+
         # 번호가 입력칸에 안 들어가는 일이 간헐적으로 있어서, 읽어 확인하고 몇 번 다시 시도한다 (틀린 번호로는 조회하지 않는다).
         for _ in range(3):
             _type_into(page, frame, f"#{CARD_BSNO_INPUT}", bizno)
@@ -2099,6 +2123,8 @@ _TOP_NAV_HOMEPAGE_JS = r"""
 
 _TOP_NAV_CATEGORY_JS = r"""
 () => Array.from(document.querySelectorAll('#mf_wfHeader a'))
+  // 하위 화면에선 제목 자리(hdAnchorTit)에도 같은 글자가 생겨 2개가 된다 — 메뉴 막대 쪽만 센다 (2026-11-30 확인)
+  .filter(a => a.id !== 'mf_wfHeader_hdAnchorTit')
   .filter(a => (a.offsetWidth || a.offsetHeight) && (a.innerText || '').replace(/[/\s]+/g, '') === '세무대리납세관리')
   .map(a => a.id)
 """
@@ -2108,7 +2134,9 @@ _CLOSE_CONFIRM_POPUP_JS = r"""
   const popups = Array.from(document.querySelectorAll('.w2window, .w2confirm'));
   for (const p of popups) {
     if (!(p.offsetWidth || p.offsetHeight)) continue;
-    const btn = p.querySelector('.w2window_close') || Array.from(p.querySelectorAll('a,button')).find(b => (b.innerText||'').trim() === '취소');
+    // 로그인 직후 '화면축소 80%' 확인창은 머리말 X(.w2window_close)로 안 닫힌다 — input '취소'를 먼저 누른다 (2026-11-30 확인)
+    const btn = Array.from(p.querySelectorAll('input[type=button],a,button')).find(b => (b.offsetWidth || b.offsetHeight) && (b.value || b.innerText || '').trim() === '취소')
+             || p.querySelector('.w2window_close');
     if (btn) { btn.click(); return true; }
   }
   return false;
@@ -2208,6 +2236,7 @@ def navigate_to_screen(screen, deadline, notify_every=300):
     """메뉴로 그 화면까지 이동한다. 로그인 전이거나 로그인 화면이면 사람이 할 때까지 기다린다 (입력하지 않는다)."""
     stuck = 0
     last_notice = 0.0
+    last_try = 0.0
     while True:
         reason = None
         with sync_playwright() as p:
@@ -2226,9 +2255,11 @@ def navigate_to_screen(screen, deadline, notify_every=300):
                         reason = "아직 로그인 전으로 보입니다 (사람이 로그인해 주세요)"
                     else:
                         manual_msg = f"자동 이동이 안 되는 화면입니다 — 사람이 메뉴로 '{screen.title}' 화면까지 이동해 주세요"
-                        if stuck >= 3:
-                            reason = manual_msg   # 더 누르지 않고 사람이 이동할 때까지 지켜만 본다
+                        if stuck >= 3 and time.time() - last_try < 120:
+                            # 3번 실패 뒤엔 지켜보다가 2분에 한 번만 다시 누른다 — 가리던 창(세션 연장 등)이 사라지면 이어 가도록 (2026-11-30)
+                            reason = manual_msg
                         else:
+                            last_try = time.time()
                             outcome = _click_menu_item(page, frame, screen)
                             if outcome == "arrived":
                                 return

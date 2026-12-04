@@ -1,0 +1,107 @@
+09:00:00 기록 시작 → C:\hometax-axtax\debug_explore\시연_전자신고파일_1204_090000
+09:00:00 [화면] https://smarta.wehago.com/#/smarta/humanresource/SWET0105?sao&cno=4383813&cd_com=biz202308210303909&gisu=8&yminsa=2026&searchData=2026010120261231&color=#2656C5
+09:00:01 [화면] https://smarta.wehago.com/#/smarta/humanresource/SWET0105?sao&cno=4383813&cd_com=biz202308210303909&gisu=8&yminsa=2026&searchData=2026010120261231&color=#2656C5
+09:00:01 [화면] https://www.wehago.com/#/main
+09:00:01 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:00:01 [change] {'ev': 'change', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}, 'val': '입력됨'}  frame=https://www.wehago.com/#/main
+09:00:01 [click] {'ev': 'click', 'x': 459, 'y': 522, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+09:00:01 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:00:01 [click] {'ev': 'click', 'x': 459, 'y': 522, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+09:00:01 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:00:01 [click] {'ev': 'click', 'x': 459, 'y': 522, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+09:00:01 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:00:01 [click] {'ev': 'click', 'x': 459, 'y': 522, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+09:00:01 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:00:01 [click] {'ev': 'click', 'x': 459, 'y': 522, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+09:00:01 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:00:01 [click] {'ev': 'click', 'x': 459, 'y': 522, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+09:00:01 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:00:01 [click] {'ev': 'click', 'x': 459, 'y': 522, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+09:00:01 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:00:01 [click] {'ev': 'click', 'x': 459, 'y': 522, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+09:00:01 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:00:01 [click] {'ev': 'click', 'x': 459, 'y': 522, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+09:00:01 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:00:01 [click] {'ev': 'click', 'x': 459, 'y': 522, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+09:00:01 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:00:01 [click] {'ev': 'click', 'x': 459, 'y': 522, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+09:00:01 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:00:01 [change] {'ev': 'change', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}, 'val': '입력됨'}  frame=https://www.wehago.com/#/main
+09:00:01 [click] {'ev': 'click', 'x': 459, 'y': 522, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+09:00:01 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:00:01 [change] {'ev': 'change', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}, 'val': '입력됨'}  frame=https://www.wehago.com/#/main
+09:00:01 [click] {'ev': 'click', 'x': 459, 'y': 522, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+09:00:01 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:00:01 [click] {'ev': 'click', 'x': 459, 'y': 522, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+09:00:01 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:00:01 [click] {'ev': 'click', 'x': 459, 'y': 522, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+09:00:01 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:00:01 [click] {'ev': 'click', 'x': 459, 'y': 522, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+09:00:01 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:00:01 [click] {'ev': 'click', 'x': 459, 'y': 522, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+09:00:01 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:00:01 [click] {'ev': 'click', 'x': 459, 'y': 522, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+09:00:01 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:00:01 [click] {'ev': 'click', 'x': 459, 'y': 522, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+09:00:01 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:00:01 [click] {'ev': 'click', 'x': 459, 'y': 522, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+09:00:01 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:00:01 [click] {'ev': 'click', 'x': 459, 'y': 522, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+09:00:01 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:00:01 [click] {'ev': 'click', 'x': 459, 'y': 522, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+09:00:01 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:00:01 [click] {'ev': 'click', 'x': 459, 'y': 522, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+09:00:01 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:00:01 [click] {'ev': 'click', 'x': 459, 'y': 522, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+09:00:01 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:00:01 [change] {'ev': 'change', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}, 'val': '입력됨'}  frame=https://www.wehago.com/#/main
+09:00:01 [click] {'ev': 'click', 'x': 459, 'y': 522, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+09:00:01 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:00:01 [click] {'ev': 'click', 'x': 459, 'y': 522, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+09:00:01 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:00:01 [click] {'ev': 'click', 'x': 459, 'y': 522, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+09:00:01 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:00:01 [click] {'ev': 'click', 'x': 459, 'y': 522, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+09:00:01 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:00:01 [change] {'ev': 'change', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}, 'val': '입력됨'}  frame=https://www.wehago.com/#/main
+09:00:01 [click] {'ev': 'click', 'x': 459, 'y': 522, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+09:00:01 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:00:01 [click] {'ev': 'click', 'x': 459, 'y': 522, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+09:00:01 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:00:01 [click] {'ev': 'click', 'x': 459, 'y': 522, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+09:00:01 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:00:01 [click] {'ev': 'click', 'x': 459, 'y': 522, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+09:00:01 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:00:01 [change] {'ev': 'change', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}, 'val': '입력됨'}  frame=https://www.wehago.com/#/main
+09:00:01 [click] {'ev': 'click', 'x': 459, 'y': 522, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+09:00:01 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:00:01 [click] {'ev': 'click', 'x': 459, 'y': 522, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+09:00:01 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:00:01 [click] {'ev': 'click', 'x': 459, 'y': 522, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+09:00:01 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:00:01 [click] {'ev': 'click', 'x': 459, 'y': 522, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+09:00:01 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:00:01 [change] {'ev': 'change', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}, 'val': '입력됨'}  frame=https://www.wehago.com/#/main
+09:00:01 [click] {'ev': 'click', 'x': 459, 'y': 522, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+09:00:01 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:00:01 [click] {'ev': 'click', 'x': 459, 'y': 522, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+09:00:01 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:00:01 [click] {'ev': 'click', 'x': 459, 'y': 522, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+09:00:01 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:00:01 [click] {'ev': 'click', 'x': 459, 'y': 522, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+09:00:01 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:00:01 [click] {'ev': 'click', 'x': 459, 'y': 522, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+09:00:01 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:00:01 [change] {'ev': 'change', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}, 'val': '입력됨'}  frame=https://www.wehago.com/#/main
+09:00:01 [click] {'ev': 'click', 'x': 459, 'y': 522, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+09:00:01 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:00:01 [change] {'ev': 'change', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}, 'val': '입력됨'}  frame=https://www.wehago.com/#/main
+09:00:01 [click] {'ev': 'click', 'x': 459, 'y': 522, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+09:00:01 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:00:01 [click] {'ev': 'click', 'x': 459, 'y': 522, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+09:00:03   → 캡처 001.png
+09:00:03 [화면] https://smarta.wehago.com/#/smarta/humanresource/SWBU0111?sao&cno=4383813&cd_com=biz202308210303909&gisu=8&yminsa=2026&searchData=2026010120261231&color=#2656C5
+09:00:03 [화면] https://smarta.wehago.com/#/smarta/humanresource/SWET0105?sao&cno=4383813&cd_com=biz202308210303909&gisu=8&yminsa=2026&searchData=2026010120261231&color=#2656C5
+09:00:03 [화면] https://smarta.wehago.com/#/smarta/humanresource/SWET0108?sao&cno=4383813&cd_com=biz202308210303909&gisu=8&yminsa=2026&searchData=2026010120261231&color=#2656C5
+09:00:03 [화면] https://smarta.wehago.com/#/smarta/humanresource/SWET0108?sao&cno=4383813&cd_com=biz202308210303909&gisu=8&yminsa=2026&searchData=2026010120261231&color=#2656C5
+09:00:03 [화면] https://smarta.wehago.com/#/smarta/humanresource/SWET0105?sao&cno=4383813&cd_com=biz202308210303909&gisu=8&yminsa=2026&searchData=2026010120261231&color=#2656C5
