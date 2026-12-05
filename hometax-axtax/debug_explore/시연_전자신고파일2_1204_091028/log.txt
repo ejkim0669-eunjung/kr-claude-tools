@@ -1,0 +1,147 @@
+09:10:29 기록 시작 → C:\hometax-axtax\debug_explore\시연_전자신고파일2_1204_091028
+09:10:29 [화면] https://smarta.wehago.com/#/smarta/humanresource/SWET0105?sao&cno=4383813&cd_com=biz202308210303909&gisu=8&yminsa=2026&searchData=2026010120261231&color=#2656C5
+09:10:29 [화면] https://smarta.wehago.com/#/smarta/humanresource/SWER0101?sao&cno=4383813&cd_com=biz202308210303909&gisu=8&yminsa=2026&searchData=2026010120261231&color=#2656C5
+09:10:29 [화면] https://smarta.wehago.com/#/smarta/humanresource/SWET0105?sao&cno=4383813&cd_com=biz202308210303909&gisu=8&yminsa=2026&searchData=2026010120261231&color=#2656C5
+09:10:29 [화면] https://www.wehago.com/#/main
+09:10:29 [화면] https://smarta.wehago.com/#/smarta/humanresource/SWBU0111?sao&cno=4383813&cd_com=biz202308210303909&gisu=8&yminsa=2026&searchData=2026010120261231&color=#2656C5
+09:10:29 [화면] https://smarta.wehago.com/#/smarta/humanresource/SWET0105?sao&cno=4383813&cd_com=biz202308210303909&gisu=8&yminsa=2026&searchData=2026010120261231&color=#2656C5
+09:10:29 [화면] https://smarta.wehago.com/#/smarta/humanresource/SWET0108?sao&cno=4383813&cd_com=biz202308210303909&gisu=8&yminsa=2026&searchData=2026010120261231&color=#2656C5
+09:10:29 [화면] https://smarta.wehago.com/#/smarta/humanresource/SWET0108?sao&cno=4383813&cd_com=biz202308210303909&gisu=8&yminsa=2026&searchData=2026010120261231&color=#2656C5
+09:10:29 [화면] https://smarta.wehago.com/#/smarta/humanresource/SWET0105?sao&cno=4383813&cd_com=biz202308210303909&gisu=8&yminsa=2026&searchData=2026010120261231&color=#2656C5
+09:11:23 [요청] POST https://api.wehago.com/wehago-analytics/analytics
+09:11:23 [요청] POST https://api.wehago.com/smarta/sasy0101/right_check_url/
+09:11:23 [화면] https://smarta.wehago.com/#/smarta/humanresource?wehagoT&cNum=4383813&taxNum=1080625&yn_private=0
+09:11:23 [click] {'ev': 'click', 'x': 18, 'y': 81, 'el': {'tag': 'BUTTON', 'id': 'allmenu', 'cls': 'WSC_LUXButton', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource
+09:11:23 [요청] POST https://api.wehago.com/taxagentw/com/cno_ent/all/
+09:11:23 [요청] POST https://api.wehago.com/smarta/common/xmlconf/
+09:11:24   → 캡처 001.png
+09:11:25 [요청] POST https://api.wehago.com/smarta/sasy0101/right_check_url/
+09:11:25 [화면] https://smarta.wehago.com/#/smarta/humanresource/SWER0109?sao&cno=4383813&cd_com=biz202308210303909&gisu=8&yminsa=2026&searchData=2026010120261231&color=#2656C5
+09:11:25 [click] {'ev': 'click', 'x': 1092, 'y': 270, 'el': {'tag': 'A', 'id': 'SWER0109', 'cls': 'text_link haslabel smallfont', 'text': '지방소득세특별징수전자신고'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0109
+09:11:26 [요청] POST https://api.wehago.com/smarta/common/xmlconf/
+09:11:26   → 캡처 002.png
+09:11:27 [click] {'ev': 'click', 'x': 475, 'y': 486, 'el': {'tag': 'LABEL', 'id': '', 'cls': '', 'text': '다음부터 이 창을 띄우지 않음'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0109
+09:11:27 [click] {'ev': 'click', 'x': 475, 'y': 486, 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'checkbox', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0109
+09:11:27 [change] {'ev': 'change', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'checkbox', 'name': '', 'ph': ''}, 'val': '켜짐'}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0109
+09:11:28 [요청] POST https://api.wehago.com/smarta/common/xmlconf/
+09:11:28   → 캡처 003.png
+09:11:28 [click] {'ev': 'click', 'x': 776, 'y': 482, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn SAOverConfirm basic', 'text': '확인'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0109
+09:11:29   → 캡처 004.png
+09:11:30 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0109
+09:11:30 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0109
+09:11:31 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'DIV', 'id': '', 'cls': '', 'text': '2026'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0109
+09:11:31 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'DIV', 'id': '', 'cls': '', 'text': '06'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0109
+09:11:31 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0109
+09:11:32 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0109
+09:11:32 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': 'Tab1_grid_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0109
+09:11:32 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': 'Tab1_grid_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0109
+09:12:42 [click] {'ev': 'click', 'x': 39, 'y': 381, 'el': {'tag': 'CANVAS', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0109
+09:12:43   → 캡처 005.png
+09:12:43 [click] {'ev': 'click', 'x': 32, 'y': 407, 'el': {'tag': 'CANVAS', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0109
+09:12:45   → 캡처 006.png
+09:13:24 [click] {'ev': 'click', 'x': 1283, 'y': 573, 'el': {'tag': 'CANVAS', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0109
+09:13:25   → 캡처 007.png
+09:16:15 [click] {'ev': 'click', 'x': 186, 'y': 509, 'el': {'tag': 'CANVAS', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0109
+09:16:16   → 캡처 008.png
+09:16:34 [요청] POST https://api.wehago.com/wehago-analytics/analytics
+09:16:34 [요청] POST https://api.wehago.com/smarta/sasy0101/right_check_url/
+09:16:34 [click] {'ev': 'click', 'x': 13, 'y': 81, 'el': {'tag': 'BUTTON', 'id': 'allmenu', 'cls': 'WSC_LUXButton', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource
+09:16:35 [요청] POST https://api.wehago.com/taxagentw/com/cno_ent/all/
+09:16:35 [요청] POST https://api.wehago.com/smarta/common/xmlconf/
+09:16:35   → 캡처 009.png
+09:16:36 [화면] https://smarta.wehago.com/#/smarta/humanresource?wehagoT&cNum=4383813&taxNum=1080625&yn_private=0
+09:16:37 [click] {'ev': 'click', 'x': 290, 'y': 262, 'el': {'tag': 'A', 'id': 'menu_3', 'cls': '', 'text': '세무신고관리 / 전자신고'}}  frame=https://smarta.wehago.com/#/smarta/humanresource
+09:16:38   → 캡처 010.png
+09:16:38 [요청] POST https://api.wehago.com/smarta/sasy0101/right_check_url/
+09:16:38 [화면] https://smarta.wehago.com/#/smarta/humanresource/SWER0101?sao&cno=4383813&cd_com=biz202308210303909&gisu=8&yminsa=2026&searchData=2026010120261231&color=#2656C5
+09:16:38 [click] {'ev': 'click', 'x': 1064, 'y': 242, 'el': {'tag': 'A', 'id': 'SWER0101', 'cls': 'text_link haslabel smallfont', 'text': '원천징수 전자신고'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0101
+09:16:39 [요청] POST https://www.google-analytics.com/g/collect
+09:16:39   → 캡처 011.png
+09:16:40 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0101
+09:16:41 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0101
+09:16:42 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'DIV', 'id': '', 'cls': '', 'text': '2026'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0101
+09:16:43 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'DIV', 'id': '', 'cls': '', 'text': '06'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0101
+09:16:43 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0101
+09:16:43 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0101
+09:16:43 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0101
+09:16:43 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': 'Tab1_grid_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0101
+09:16:44 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': 'Tab1_grid_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0101
+09:17:25 [click] {'ev': 'click', 'x': 1288, 'y': 501, 'el': {'tag': 'CANVAS', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0101
+09:17:26   → 캡처 012.png
+09:17:31 [click] {'ev': 'click', 'x': 1296, 'y': 418, 'el': {'tag': 'DIV', 'id': '', 'cls': 'sao_fill_box', 'text': '※ 수임처 조회가 되지 않을 경우, 전체 수임처로 조회하시거나 수임처관리'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0101
+09:17:33   → 캡처 013.png
+09:17:33 [click] {'ev': 'click', 'x': 1284, 'y': 351, 'el': {'tag': 'CANVAS', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0101
+09:17:34   → 캡처 014.png
+09:18:32 [화면] https://smarta.wehago.com/#/smarta/humanresource?wehagoT&cNum=4383813&taxNum=1080625&taxAccounts=8&taxDate=2026010120261231&yn_private=0
+09:18:33 [요청] POST https://api.wehago.com/wehago-analytics/analytics
+09:18:33 [요청] POST https://api.wehago.com/smarta/sasy0101/right_check_url/
+09:18:34 [요청] POST https://www.google-analytics.com/j/collect
+09:18:34 [요청] POST https://api.wehago.com/taxagentw/com/cno_ent/all/
+09:18:34 [요청] POST https://api.wehago.com/smarta/common/xmlconf/
+09:18:39 [click] {'ev': 'click', 'x': 325, 'y': 266, 'el': {'tag': 'A', 'id': 'menu_3', 'cls': '', 'text': '세무신고관리 / 전자신고'}}  frame=https://smarta.wehago.com/#/smarta/humanresource
+09:18:41   → 캡처 015.png
+09:18:54 [화면] https://smarta.wehago.com/#/smarta/humanresource/SWHM0105?sao&cno=4383813&cd_com=biz202308210303909&gisu=8&yminsa=2026&searchData=2026010120261231&color=#2656C5
+09:18:54 [click] {'ev': 'click', 'x': 1103, 'y': 356, 'el': {'tag': 'A', 'id': 'SWHM0105', 'cls': 'text_link haslabel smallfont', 'text': '간이지급명세서 전자신고'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0105
+09:18:54 [요청] POST https://api.wehago.com/smarta/sasy0101/right_check_url/
+09:18:55 [요청] DELETE https://api.wehago.com/smarta/swhm0106/check_close/
+09:18:55 [요청] POST https://api.wehago.com/smarta/common/xmlconf/
+09:18:55   → 캡처 016.png
+09:19:11 [click] {'ev': 'click', 'x': 768, 'y': 485, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn SAOverConfirm basic', 'text': '확인'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0105
+09:19:12   → 캡처 017.png
+09:19:13 [click] {'ev': 'click', 'x': 165, 'y': 187, 'el': {'tag': 'SPAN', 'id': '', 'cls': 'fakeinput', 'text': '1. 근로소득(SC)'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0105
+09:19:14   → 캡처 018.png
+09:19:14 [click] {'ev': 'click', 'x': 165, 'y': 187, 'el': {'tag': 'SPAN', 'id': '', 'cls': 'fakeinput', 'text': '1. 근로소득(SC)'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0105
+09:19:14 [click] {'ev': 'click', 'x': 449, 'y': 187, 'el': {'tag': 'SPAN', 'id': '', 'cls': 'fakeinput', 'text': '1. 상반기(1월~6월)'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0105
+09:19:15   → 캡처 019.png
+09:19:15 [click] {'ev': 'click', 'x': 449, 'y': 187, 'el': {'tag': 'SPAN', 'id': '', 'cls': 'fakeinput', 'text': '1. 상반기(1월~6월)'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0105
+09:19:16   → 캡처 020.png
+09:19:41 [click] {'ev': 'click', 'x': 1472, 'y': 188, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic', 'text': '조회'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0105
+09:19:42   → 캡처 021.png
+09:19:58 [click] {'ev': 'click', 'x': 768, 'y': 418, 'el': {'tag': 'BUTTON', 'id': 'confirm', 'cls': 'WSC_LUXButton', 'text': '확인'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0105
+09:19:59   → 캡처 022.png
+09:20:00 [click] {'ev': 'click', 'x': 1509, 'y': 234, 'el': {'tag': 'CANVAS', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0105
+09:20:00   → 캡처 023.png
+09:20:23 [click] {'ev': 'click', 'x': 1203, 'y': 186, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'WSC_LUXButton', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0105
+09:20:24   → 캡처 024.png
+09:20:34 [click] {'ev': 'click', 'x': 804, 'y': 603, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn SAOverConfirm basic', 'text': '확인(enter)'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0105
+09:20:34   → 캡처 025.png
+09:21:35 [요청] POST https://www.google-analytics.com/j/collect
+09:21:35 [요청] POST https://api.wehago.com/smarta/sasy0101/right_check_url/
+09:21:37 [요청] DELETE https://api.wehago.com/smarta/swhm0106/check_close/
+09:21:37 [요청] POST https://api.wehago.com/common/service/user/userinfo/list
+09:21:49 [click] {'ev': 'click', 'x': 768, 'y': 484, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn SAOverConfirm basic', 'text': '확인'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0105
+09:21:50   → 캡처 026.png
+09:22:20 [click] {'ev': 'click', 'x': 884, 'y': 191, 'el': {'tag': 'SPAN', 'id': '', 'cls': 'fakeinput', 'text': '0. 전체'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0105
+09:22:21   → 캡처 027.png
+09:22:21 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0105
+09:22:21 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0105
+09:25:31 [click] {'ev': 'click', 'x': 258, 'y': 190, 'el': {'tag': 'DIV', 'id': '', 'cls': 'fakebutton', 'text': '리스트 열기'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0105
+09:25:31   → 캡처 028.png
+09:25:34 [click] {'ev': 'click', 'x': 171, 'y': 239, 'el': {'tag': 'A', 'id': '', 'cls': '', 'text': '2. 거주자 사업소득(SF)'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0105
+09:25:35   → 캡처 029.png
+09:25:42 [click] {'ev': 'click', 'x': 531, 'y': 189, 'el': {'tag': 'SPAN', 'id': '', 'cls': 'sp_selene icon_codehelp', 'text': '리스트 열기'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0105
+09:25:43   → 캡처 030.png
+09:25:48 [click] {'ev': 'click', 'x': 448, 'y': 423, 'el': {'tag': 'A', 'id': '', 'cls': '', 'text': '11. 11월'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0105
+09:25:49   → 캡처 031.png
+09:25:49 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'DIV', 'id': '', 'cls': 'fake_inputbox', 'text': '2026.12.31 달력 열기'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0105
+09:25:50 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0105
+09:25:50 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0105
+09:25:50 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': 'Tab1_3_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0105
+09:25:50 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': 'Tab1_3_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0105
+09:25:50 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': 'Tab1_3_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0105
+09:25:50 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': 'Tab1_3_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0105
+09:25:51 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': 'Tab1_3_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0105
+09:27:14 [click] {'ev': 'click', 'x': 255, 'y': 181, 'el': {'tag': 'DIV', 'id': '', 'cls': 'fakebutton', 'text': '리스트 열기'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0105
+09:27:15   → 캡처 032.png
+09:27:16 [click] {'ev': 'click', 'x': 203, 'y': 285, 'el': {'tag': 'A', 'id': '', 'cls': '', 'text': '4. 거주자의 기타소득(SE)'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0105
+09:27:18   → 캡처 033.png
+09:27:18 [click] {'ev': 'click', 'x': 530, 'y': 186, 'el': {'tag': 'SPAN', 'id': '', 'cls': 'sp_selene icon_codehelp', 'text': '리스트 열기'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0105
+09:27:19   → 캡처 034.png
+09:27:20 [click] {'ev': 'click', 'x': 410, 'y': 429, 'el': {'tag': 'A', 'id': '', 'cls': '', 'text': '11. 11월'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0105
+09:27:20   → 캡처 035.png
+09:27:21 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'DIV', 'id': '', 'cls': 'fake_inputbox', 'text': '2026.12.31 달력 열기'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0105
+09:27:21 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0105
+09:27:21 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0105
+09:27:21 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': 'Tab1_6_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0105
+09:27:21 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': 'Tab1_6_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWHM0105
+09:28:14 STOP 파일 — 기록 끝

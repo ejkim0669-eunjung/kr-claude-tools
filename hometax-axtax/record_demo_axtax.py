@@ -37,7 +37,9 @@ INSTALL = r"""() => {
 }"""
 
 DRAIN = "() => { const r = window.__rec || []; window.__rec = []; return r; }"
-LOGIN = """() => [...document.querySelectorAll('input[type=password]')].some(i => i.offsetParent !== null)"""
+# 위하고 전자신고 파일 비밀번호 칸은 type=text + '비밀번호를 입력해주세요.' 글자라 그것도 잡는다 (값은 안 읽음)
+LOGIN = """() => [...document.querySelectorAll('input[type=password], input[placeholder*="비밀번호"], span.fakeinput')]
+  .some(i => i.offsetParent !== null && (i.tagName === 'INPUT' || (i.innerText || '').includes('비밀번호')))"""
 
 
 def main():

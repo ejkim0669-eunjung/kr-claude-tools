@@ -1,0 +1,227 @@
+연말정산 전자신고 파일제작 (dry) forms=['근로', '퇴직', '사업', '사업연말', '기타', '이자배당', '비거주', '종교인'] 시트회사=41
+[근로] 1. 근로소득
+  화면 5곳 / 체크 5곳 (맞춘 결과와 같음=True) 
+  체크안됨 시트1: 사유=후보0 명단번호=없음 앞3글자비슷=0 
+  체크안됨 시트2: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트3: 사유=후보0 명단번호=없음 앞3글자비슷=0 
+  체크안됨 시트4: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트5: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트6: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트7: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트8: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트9: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트10: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트11: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트12: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트13: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트14: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트15: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트16: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트17: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트19: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트20: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트21: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트22: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트23: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트24: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트25: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트26: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트27: 사유=후보0 명단번호=없음 앞3글자비슷=0 
+  체크안됨 시트28: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트33: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트34: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트35: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트36: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트37: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트38: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트39: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트40: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트41: 사유=번호 명단번호=있음 앞3글자비슷=0 
+[퇴직] 2. 퇴직소득
+  화면 4곳 / 체크 4곳 (맞춘 결과와 같음=True) 
+  체크안됨 시트1: 사유=후보0 명단번호=없음 앞3글자비슷=0 
+  체크안됨 시트2: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트3: 사유=후보0 명단번호=없음 앞3글자비슷=0 
+  체크안됨 시트4: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트5: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트7: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트8: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트9: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트10: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트11: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트12: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트13: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트14: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트15: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트16: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트17: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트18: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트19: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트20: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트21: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트22: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트23: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트24: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트25: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트26: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트27: 사유=후보0 명단번호=없음 앞3글자비슷=0 
+  체크안됨 시트28: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트29: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트30: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트31: 사유=후보0 명단번호=없음 앞3글자비슷=0 
+  체크안됨 시트32: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트33: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트34: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트35: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트36: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트40: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트41: 사유=번호 명단번호=있음 앞3글자비슷=0 
+[사업] 3. 거주자 사업소득
+  화면 9곳 / 체크 9곳 (맞춘 결과와 같음=True) 
+  체크안됨 시트1: 사유=후보0 명단번호=없음 앞3글자비슷=0 
+  체크안됨 시트2: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트3: 사유=후보0 명단번호=없음 앞3글자비슷=0 
+  체크안됨 시트4: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트5: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트6: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트7: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트8: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트9: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트10: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트12: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트13: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트18: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트20: 사유=번호 명단번호=있음 앞3글자비슷=1 
+  체크안됨 시트21: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트22: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트23: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트24: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트25: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트26: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트27: 사유=후보0 명단번호=없음 앞3글자비슷=0 
+  체크안됨 시트28: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트29: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트30: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트31: 사유=후보0 명단번호=없음 앞3글자비슷=0 
+  체크안됨 시트32: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트33: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트36: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트37: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트39: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트40: 사유=번호 명단번호=있음 앞3글자비슷=0 
+  체크안됨 시트41: 사유=번호 명단번호=있음 앞3글자비슷=0 
+[사업연말] 4. 사업소득연말정산
+  화면 0곳 중 시트 회사 없음 → 건너뜀
+[기타] 5. 거주자 기타소득
+  ✗ 기타 실패: Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("a#menu_3")
+    - locator resolved to <a id="menu_3">…</a>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div></div> from <div class="_isDialog WSC_LUXDialog">…</div> subtree intercepts pointer events
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div></div> from <div class="_isDialog WSC_LUXDialog">…</div> subtree intercepts pointer events
+    - retrying click action
+      - waiting 100ms
+    58 × waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <div></div> from <div class="_isDialog WSC_LUXDialog">…</div> subtree intercepts pointer events
+     - retrying click action
+       - waiting 500ms
+
+[이자배당] 6. 이자/배당
+  ✗ 이자배당 실패: Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("a#menu_3")
+    - locator resolved to <a id="menu_3">…</a>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div></div> from <div class="_isDialog WSC_LUXDialog">…</div> subtree intercepts pointer events
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div></div> from <div class="_isDialog WSC_LUXDialog">…</div> subtree intercepts pointer events
+    - retrying click action
+      - waiting 100ms
+    58 × waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <div></div> from <div class="_isDialog WSC_LUXDialog">…</div> subtree intercepts pointer events
+     - retrying click action
+       - waiting 500ms
+
+[비거주] 7. 비거주 사업
+  ✗ 비거주 실패: Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("a#menu_3")
+    - locator resolved to <a id="menu_3">…</a>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div></div> from <div class="_isDialog WSC_LUXDialog">…</div> subtree intercepts pointer events
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div></div> from <div class="_isDialog WSC_LUXDialog">…</div> subtree intercepts pointer events
+    - retrying click action
+      - waiting 100ms
+    57 × waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <div></div> from <div class="_isDialog WSC_LUXDialog">…</div> subtree intercepts pointer events
+     - retrying click action
+       - waiting 500ms
+
+[종교인] 8. 종교인소득
+  ✗ 종교인 실패: Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("a#menu_3")
+    - locator resolved to <a id="menu_3">…</a>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div></div> from <div class="_isDialog WSC_LUXDialog">…</div> subtree intercepts pointer events
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div></div> from <div class="_isDialog WSC_LUXDialog">…</div> subtree intercepts pointer events
+    - retrying click action
+      - waiting 100ms
+    58 × waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <div></div> from <div class="_isDialog WSC_LUXDialog">…</div> subtree intercepts pointer events
+     - retrying click action
+       - waiting 500ms
+
+끝 → C:\hometax-axtax\debug_explore\연말정산전자신고\20261204_095956

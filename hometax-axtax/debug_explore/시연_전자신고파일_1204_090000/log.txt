@@ -105,3 +105,46 @@
 09:00:03 [화면] https://smarta.wehago.com/#/smarta/humanresource/SWET0108?sao&cno=4383813&cd_com=biz202308210303909&gisu=8&yminsa=2026&searchData=2026010120261231&color=#2656C5
 09:00:03 [화면] https://smarta.wehago.com/#/smarta/humanresource/SWET0108?sao&cno=4383813&cd_com=biz202308210303909&gisu=8&yminsa=2026&searchData=2026010120261231&color=#2656C5
 09:00:03 [화면] https://smarta.wehago.com/#/smarta/humanresource/SWET0105?sao&cno=4383813&cd_com=biz202308210303909&gisu=8&yminsa=2026&searchData=2026010120261231&color=#2656C5
+09:03:01 [click] {'ev': 'click', 'x': 450, 'y': 525, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '급여'}}  frame=https://www.wehago.com/#/main
+09:03:05   → 캡처 002.png
+09:03:05 [화면] https://smarta.wehago.com/#/smarta/humanresource?wehagoT&cNum=4383813&taxNum=1080625&taxAccounts=8&taxDate=2026010120261231&yn_private=0
+09:03:07 [click] {'ev': 'click', 'x': 288, 'y': 263, 'el': {'tag': 'A', 'id': 'menu_3', 'cls': '', 'text': '세무신고관리 / 전자신고'}}  frame=https://smarta.wehago.com/#/smarta/humanresource
+09:03:08   → 캡처 003.png
+09:03:10 [요청] POST https://api.wehago.com/smarta/sasy0101/right_check_url/
+09:03:10 [화면] https://smarta.wehago.com/#/smarta/humanresource/SWER0101?sao&cno=4383813&cd_com=biz202308210303909&gisu=8&yminsa=2026&searchData=2026010120261231&color=#2656C5
+09:03:10 [click] {'ev': 'click', 'x': 1108, 'y': 247, 'el': {'tag': 'A', 'id': 'SWER0101', 'cls': 'text_link haslabel smallfont', 'text': '원천징수 전자신고'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0101
+09:03:11 [요청] POST https://api.wehago.com/smarta/common/xmlconf/
+09:03:11   → 캡처 004.png
+09:03:13 [click] {'ev': 'click', 'x': 472, 'y': 483, 'el': {'tag': 'LABEL', 'id': '', 'cls': '', 'text': '다음부터 이 창을 띄우지 않음'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0101
+09:03:13 [click] {'ev': 'click', 'x': 472, 'y': 483, 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'checkbox', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0101
+09:03:13 [change] {'ev': 'change', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'checkbox', 'name': '', 'ph': ''}, 'val': '켜짐'}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0101
+09:03:14 [요청] POST https://api.wehago.com/smarta/common/xmlconf/
+09:03:14   → 캡처 005.png
+09:03:14 [click] {'ev': 'click', 'x': 778, 'y': 487, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn SAOverConfirm basic', 'text': '확인'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0101
+09:03:15   → 캡처 006.png
+09:03:15 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0101
+09:03:16 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0101
+09:03:17 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'DIV', 'id': '', 'cls': '', 'text': '2026'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0101
+09:03:18 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0101
+09:03:19 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0101
+09:03:19 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0101
+09:03:19 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0101
+09:03:20 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0101
+09:05:26 [click] {'ev': 'click', 'x': 38, 'y': 266, 'el': {'tag': 'CANVAS', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0101
+09:05:27   → 캡처 007.png
+09:05:27 [click] {'ev': 'click', 'x': 32, 'y': 375, 'el': {'tag': 'CANVAS', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0101
+09:05:28   → 캡처 008.png
+09:05:29 [click] {'ev': 'click', 'x': 38, 'y': 351, 'el': {'tag': 'CANVAS', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0101
+09:05:30   → 캡처 009.png
+09:08:05 [click] {'ev': 'click', 'x': 1261, 'y': 420, 'el': {'tag': 'CANVAS', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0101
+09:08:06   → 캡처 010.png
+09:08:42 [click] {'ev': 'click', 'x': 1467, 'y': 697, 'el': {'tag': 'BUTTON', 'id': 'onHandleMake', 'cls': 'WSC_LUXButton', 'text': '제작(F4)'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0101
+09:08:44   → 캡처 011.png
+09:08:44 [click] {'ev': 'click', 'x': 733, 'y': 324, 'el': {'tag': 'SPAN', 'id': '', 'cls': 'fakeinput placeholder ellipsis', 'text': '비밀번호를 입력해주세요.'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0101
+09:08:45   → 캡처 012.png
+09:08:48 [change] {'ev': 'change', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}, 'val': '입력됨'}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0101
+09:08:48 [click] {'ev': 'click', 'x': 749, 'y': 565, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn SAOverConfirm basic', 'text': '전자신고 파일 제작(Enter)'}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0101
+09:08:49   → 캡처 013.png
+09:09:55 [click] {'ev': 'click', 'x': 1456, 'y': 581, 'el': {'tag': 'DIV', 'id': '', 'cls': 'codedomebx_ct', 'text': '공통 단축키 안내 주의 *수정, 기한후 신고를 하실 경우 아래의 구분을 '}}  frame=https://smarta.wehago.com/#/smarta/humanresource/SWER0101
+09:09:57   → 캡처 014.png
+09:10:28 STOP 파일 — 기록 끝
