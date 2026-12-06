@@ -11,13 +11,13 @@
 결과 파일: C:\\hometax-axtax\\자동전표전송_현황_YYYYMMDD.txt (상호 들어 있음 — PC 안에만)
 위하고 Esc 키는 절대 쓰지 않는다.
 """
-import sys, re, time, random, argparse, datetime
+import sys, re, time, random, argparse, datetime, collections
 import openpyxl
 
 sys.stdout.reconfigure(encoding="utf-8")
 CDP = "http://127.0.0.1:9333"
 LIST = r"C:\Users\admin\Desktop\2. 거래처 인수인계\김은정 부가세신고 거래처.xlsx"
-EXCLUDE = ["한미식품"]
+EXCLUDE = ["한미식품", "대광건화"]  # 대광건화: 사용자 제외 2026-12-05
 START_MONTH = {"법인": 10, "개인": 7}
 
 
@@ -45,11 +45,11 @@ def parse_card(text):
     """카드 글씨 → (항목, 구분, 최종수집일, 기간, 건수). 자료 없으면 날짜 None."""
     t = re.sub(r"\s+", " ", text).strip()
     item = t.split(" ")[0]
-    side = re.search(r"(매출|매입)\s*\d+\s*건", t)
-    cnt = re.search(r"(\d+)\s*건", t)
+    side = re.search(r"(매출|매입)\s*[\d,]+\s*건", t)  # 1,000건 넘으면 쉼표 (76번 현금영수증 매출)
+    cnt = re.search(r"([\d,]+)\s*건", t)
     d = re.findall(r"\d{4}\.\d{2}\.\d{2}", t)
     return (item, side.group(1) if side else "", d[0] if d else None,
-            f"{d[1]}~{d[2]}" if len(d) >= 3 else "", int(cnt.group(1)) if cnt else 0)
+            f"{d[1]}~{d[2]}" if len(d) >= 3 else "", int(cnt.group(1).replace(",", "")) if cnt else 0)
 
 
 def is_login(pg):
@@ -189,7 +189,8 @@ def send_simple(ctx, sa, item, side, mmdd, apply):
         n = len(q["ok"])
         if not n:
             return f"{item}{side} 확정가능 0줄"
-        sc.evaluate("ids=>{const g=Grids.getActiveGrid(); g.checkAll(false); ids.forEach(i=>g.checkRow(i,true,false,true))}", q["ok"])
+        # 한 줄씩 checkRow 하면 76번(62줄)에서 SmartA·위하고 탭이 같이 멈춤 → checkRows 한 번(2026-12-06 확인)
+        sc.evaluate("ids=>{const g=Grids.getActiveGrid(); g.checkAll(false); if(g.checkRows) g.checkRows(ids,true); else ids.forEach(i=>g.checkRow(i,true,false,true))}", q["ok"])
         chk = sc.evaluate("()=>Grids.getActiveGrid().getCheckedRows().length")
         if chk != n:
             raise Fail(f"체크 {chk}줄 ≠ 확정가능 {n}줄 — 멈춤")
@@ -197,7 +198,16 @@ def send_simple(ctx, sa, item, side, mmdd, apply):
             sc.evaluate("()=>Grids.getActiveGrid().checkAll(false)")
             return f"{item}{side} 확정가능 {n}줄 (dry: 체크만 하고 풂)"
         sc.locator("button#TRANS:visible").click()
-        msgs = [click_dialog(sc, r"^\s*전표전송\(Tab\)\s*$"), click_dialog(sc, r"^\s*확인\s*$")]
+        msgs = []
+        sc.wait_for_timeout(1500)
+        pre = sc.locator("button:visible", has_text=re.compile(r"^\s*확인\(Tab\)\s*$"))
+        if pre.count():  # 전자계산서: 먼저 '삭제전표를 포함하여 전송' 확인창 — 그 칸이 꺼져 있을 때만 진행
+            on = pre.first.evaluate("e=>{let n=e;for(let i=0;i<8&&n;i++){n=n.parentElement;if(n&&n.innerText.length>60)break}"
+                                    "return [...n.querySelectorAll('input[type=checkbox]')].some(i=>i.checked)}")
+            if on:
+                raise Fail("'삭제전표를 포함하여 전송' 이 켜져 있음 — 멈춤")
+            msgs.append(click_dialog(sc, r"^\s*확인\(Tab\)\s*$", must="삭제전표를 포함하여 전송"))
+        msgs += [click_dialog(sc, r"^\s*전표전송\(Tab\)\s*$"), click_dialog(sc, r"^\s*확인\s*$")]
         left = len(query(sc, SIMPLE[item])["ok"])
         return f"{item}{side} 확정가능 {n}줄 전송 → 남은 확정가능 {left}줄 | 창: {' / '.join(msgs)}"
     finally:
@@ -205,10 +215,552 @@ def send_simple(ctx, sa, item, side, mmdd, apply):
             sc.close()
 
 
+BANK_SANG = {"출금": "미지급금", "입금": "외상매출금"}  # 미추천 상대계정 (사용자 지정 2026-12-05)
+BANK_ROWS = """st=>{const g=Grids.getActiveGrid(); if(!g) return null; const r=[];
+  for(let i=0;i<g.getItemCount();i++){const v=g.getValues(i); if(st && String(v.ty_jungstat)!==st) continue;
+    r.push({i, key:v.da_sbook+'-'+v.sq_sbook, st:String(v.ty_jungstat), code:String(v.cd_trade||'').trim(),
+      sang:String(v.nm_sang_acctit||''), good2:String(v.nm_good||'').trim().slice(0,2),
+      io:Number(v.deposit_amount)>0?'입금':Number(v.withdraw_amount)>0?'출금':''})}
+  return r}"""
+
+
+def bank_filter(sc, name):
+    sc.locator("button.btn_filter:visible", has_text=re.compile(rf"^\s*{name}\s*[\d,]*\s*$")).first.click()
+    sc.wait_for_timeout(2500)
+    sc.locator("#oneTopRight").click(position={"x": 400, "y": 60}); sc.wait_for_timeout(300)  # 그리드를 active 로
+
+
+FAST_XY = """([i,col])=>{const g=Grids.getActiveGrid(); let y0=null,y1=null,x0=null,x1=null;
+  for(let y=2;y<1500;y+=3){let hit=false; for(const x of [60,200,400,700]){const r=g.mouseToIndex(x,y); if(r&&r.itemIndex===i){hit=true;break}}
+    if(hit){if(y0===null)y0=y; y1=y} else if(y0!==null) break}
+  if(y0===null) return null; const y=(y0+y1)/2;
+  for(let x=2;x<4000;x+=4){const r=g.mouseToIndex(x,y); if(r&&r.itemIndex===i&&r.fieldName===col){if(x0===null)x0=x; x1=x} else if(x0!==null) break}
+  return x0===null?null:{x:(x0+x1)/2,y}}"""
+# 고친 뒤 확인: 그 한 줄만 읽는다(전엔 표 전체 CC_ROWS 를 칸마다 다시 읽어 1천 줄 넘으면 느렸다)
+ROW_VAL = """([k,f])=>{const g=Grids.getActiveGrid();for(let i=0;i<g.getItemCount();i++){const v=g.getValues(i);
+  if(v.da_sbook+'-'+v.sq_sbook===k) return String(v[f]==null?'':v[f]).trim()}return null}"""
+EDIT_FIELD = {"ty_mth2": "ty_mth2", "nm_acctit_cha": "cd_acctit_cha", "nm_acctit_dae": "cd_acctit_dae", "cd_trade": "cd_trade", "nm_remark": "nm_remark"}
+
+
+def click_cell(sc, key, col, grid):
+    """key 줄의 col 칸을 마우스로 눌러 현재 칸으로. 줄이 없으면 None, 눌렀으면 True(현재 칸 확인까지)."""
+    find = ("k=>{const g=Grids.getActiveGrid();for(let i=0;i<g.getItemCount();i++){const v=g.getValues(i);"
+            "if(v.da_sbook+'-'+v.sq_sbook===k)return i}return -1}")
+    for _ in range(6):  # 칸을 고친 직후엔 그리드가 다시 그려지는 중이라 잠깐 null — 기다렸다 다시
+        try:
+            i = sc.evaluate(find, key)
+            if i < 0:
+                return None
+            sc.evaluate(f"()=>{{const g=Grids.getActiveGrid(); g.setTopItem&&g.setTopItem({i}); g.setCurrent({{itemIndex:{i}, column:'{col}'}})}}")
+            sc.wait_for_timeout(500)  # setCurrent 뒤 화면 밖 줄·칸으로 스크롤되는 데 시간이 걸린다
+            # getCellBounds 는 스크롤된 그리드에서 화면 위치와 어긋난다(38번 현금: 10번째 줄 눌렀는데 16번째) → mouseToIndex 로 찾는다
+            b = sc.evaluate(FAST_XY, [i, col])  # 빠른 길: 줄(y) 먼저, 그 줄에서 칸(x)
+            if not b:
+                b = sc.evaluate(f"""()=>{{const g=Grids.getActiveGrid(); const hit=[];
+                    for(let y=4;y<2000;y+=6){{ for(let x=2;x<3000;x+=8){{ const r=g.mouseToIndex(x,y);
+                      if(r&&r.itemIndex==={i}&&r.fieldName==='{col}') hit.push([x,y]); }} }}
+                    if(!hit.length) return null; const xs=hit.map(h=>h[0]), ys=hit.map(h=>h[1]);
+                    return {{x:(Math.min(...xs)+Math.max(...xs))/2, y:(Math.min(...ys)+Math.max(...ys))/2}}}}""")
+            if not b:
+                raise ValueError("칸 위치 아직 없음")
+            break
+        except Exception:
+            sc.wait_for_timeout(1000)
+    else:
+        raise Fail("칸 위치를 못 읽음")
+    cb = sc.locator(f"#{grid} canvas").first.bounding_box()
+    sc.mouse.click(cb["x"] + b["x"], cb["y"] + b["y"]); sc.wait_for_timeout(400)
+    cur = sc.evaluate("()=>{const g=Grids.getActiveGrid();const c=g.getCurrent();const v=g.getValues(c.itemIndex);"
+                      "return [v?v.da_sbook+'-'+v.sq_sbook:'', c.column]}")
+    if cur != [key, col]:  # 다른 줄·칸에 쓰지 않도록
+        raise Fail("누른 칸이 대상 줄이 아님 — 멈춤")
+    return True
+
+
+BULK_MIN = 10  # 같은 칸·같은 값으로 바꿀 줄이 이만큼 이상이면 화면 '일괄변경' 으로 한 번에
+HEADER = {"ty_mth2": "유형", "nm_acctit_cha": "계정과목", "nm_acctit_dae": "계정과목", "cd_trade": "거래처", "nm_remark": "품명"}  # 일괄변경 창 '변경항목' 글씨(대변계정도 '계정과목', 76번 확인)
+FIND_VAL = """([f,v])=>{const g=Grids.getActiveGrid();for(let i=0;i<g.getItemCount();i++){const x=g.getValues(i);
+  if(String(x[f]==null?'':x[f]).trim()===v) return x.da_sbook+'-'+x.sq_sbook}return null}"""
+CHECK_KEYS = """ks=>{const g=Grids.getActiveGrid();const s=new Set(ks);g.checkAll(false);
+  const idx=[]; for(let i=0;i<g.getItemCount();i++){const v=g.getValues(i); if(s.has(v.da_sbook+'-'+v.sq_sbook)) idx.push(i)}
+  if(g.checkRows) g.checkRows(idx,true); else idx.forEach(i=>g.checkRow(i,true,false,true));  // 한 줄씩 체크하면 1천 줄 넘을 때 탭이 죽음(76번)
+  return g.getCheckedRows().length}"""
+
+
+def bulk_set(sc, col, val, keys):
+    """사용자 시연(2026-12-05): 값이 맞는 줄의 그 칸을 누르고 '일괄변경' → '전체일괄변경' 창(변경항목·변경내용·건수) '확인'
+    = 체크한 줄 중 값이 다른 줄 전부에 그 칸 값을 넣는다. 맞는 줄이 없으면 한 줄을 먼저 고쳐 본보기로. 안 맞는 줄 수를 돌려준다."""
+    f = EDIT_FIELD[col]
+    rest = list(keys)
+    model = sc.evaluate(FIND_VAL, [f, str(val)])
+    if not model:
+        bank_cell(sc, rest[0], col, val, grid="GRID_TOP")
+        if sc.evaluate(ROW_VAL, [rest[0], f]) != str(val):
+            raise Fail(f"본보기 줄 {HEADER[col]} 넣기 실패")
+        model = rest.pop(0)
+        if not rest:
+            return 0
+    n = sc.evaluate(CHECK_KEYS, rest + [model])
+    if n != len(rest) + 1:
+        raise Fail(f"일괄변경 체크 {n}줄 ≠ {len(rest) + 1}줄")
+    if click_cell(sc, model, col, "GRID_TOP") is None:
+        raise Fail("본보기 줄을 못 찾음")
+    sc.locator("button#AllChange:visible").click()
+    dlg = sc.locator("div:visible", has_text="전체일괄변경").filter(
+        has=sc.locator("button:visible", has_text=re.compile(r"^\s*확인\s*$"))).last
+    dlg.wait_for(timeout=10000)
+    txt = dlg.inner_text()
+    m = re.search(r"([\d,]+)\s*건", txt)
+    cnt = int(m.group(1).replace(",", "")) if m else -1
+    disp = sc.evaluate(ROW_VAL, [model, col])  # 본보기 줄 화면 글씨(계정 이름·품명) = 창 '변경내용'
+    if HEADER[col] not in txt or not disp or disp not in txt or not (0 < cnt <= len(rest)):
+        sc.locator("button:visible", has_text=re.compile(r"^\s*취소\s*$")).last.click()
+        raise Fail(f"일괄변경 창이 예상과 다름({HEADER[col]}, {cnt}건 / 대상 {len(rest)}줄) — 취소 [{mask(txt).replace(chr(10), ' / ')[:200]}]")
+    dlg.locator("button:visible", has_text=re.compile(r"^\s*확인\s*$")).last.click()
+    for _ in range(20):  # 끝나면 그리드가 다시 그려짐. 완료 안내 창이 뜨면 읽고 닫는다
+        sc.wait_for_timeout(1000)
+        done = sc.locator("button:visible", has_text=re.compile(r"^\s*확인\s*$"))
+        if done.count() == 1 and not sc.locator("div:visible", has_text="전체일괄변경").count():
+            print("    일괄변경 뒤 창:", click_dialog(sc, r"^\s*확인\s*$")[:60], flush=True)
+            break
+        if not done.count():
+            break
+    sc.locator("#GRID_TOP").click(position={"x": 300, "y": 50}); sc.wait_for_timeout(400)
+    left = sum(1 for k in rest if sc.evaluate(ROW_VAL, [k, f]) != str(val))
+    print(f"    일괄변경 {HEADER[col]}: 창 {cnt}건, 안 맞는 줄 {left}", flush=True)
+    return left
+
+
+def bank_cell(sc, key, col, text, grid="oneTopRight"):
+    """key 줄의 col 칸에 text 를 넣고 Enter. 코드도움·등록 창이 뜨면 '취소(esc)' 버튼으로 닫고 False(Esc 키 금지)."""
+    """줄이 필터에서 빠졌으면(가능으로 바뀜) None."""
+    if click_cell(sc, key, col, grid) is None:
+        return None
+    sc.evaluate("()=>Grids.getActiveGrid().showEditor()"); sc.wait_for_timeout(300)
+    sc.keyboard.press("Control+a"); sc.keyboard.press("Delete")
+    if text.isascii():
+        sc.keyboard.type(text, delay=80)  # 숫자는 키 입력으로 (유형 칸은 insert_text 로는 안 바뀜)
+    else:
+        sc.keyboard.insert_text(text)  # 한글은 type 로 넣으면 첫 글자만 들어감
+    sc.wait_for_timeout(300)
+    try:  # 저장 PUT 이 오면 바로 다음으로(전엔 무조건 2초). 코드도움 창이 뜨면 PUT 이 늦거나 없음 → 4초 뒤 창 확인
+        with sc.expect_response(lambda r: r.request.method == "PUT" and "/smarta/saac010" in r.url, timeout=4000):
+            sc.keyboard.press("Enter")
+        sc.wait_for_timeout(300)
+    except Exception:
+        pass
+    if sc.locator("button:visible", has_text=re.compile(r"^\s*취소\(esc\)\s*$")).count():
+        click_dialog(sc, r"^\s*취소\(esc\)\s*$")
+        # 창을 닫으면 active 그리드가 바뀐다(칸 위치 null) → 다시 눌러 잡고, 입력하던 글자는 되돌림
+        sc.locator(f"#{grid}").click(position={"x": 400, "y": 60}); sc.wait_for_timeout(400)
+        sc.evaluate("()=>{const g=Grids.getActiveGrid(); g.cancel&&g.cancel()}"); sc.wait_for_timeout(300)
+        return False
+    return True
+
+
+def send_bank(ctx, sa, mmdd, apply):
+    """통장: 계좌마다 ① 미추천 줄 — 코드 없으면 적요 앞 두 글자로 거래처, 상대계정 출금=미지급금·입금=외상매출금
+    ② 가능 줄 전부 체크 → #TRANSDATA → 확인 → 전표전송(Tab) → 확인. dry 는 ①② 모두 세기만."""
+    cards = sa.locator("a.data_svc_card")
+    hit = [k for k, t in enumerate(cards.all_inner_texts()) if parse_card(t)[0] == "통장"]
+    if len(hit) != 1:
+        raise Fail(f"통장 카드 {len(hit)}개")
+    with ctx.expect_page(timeout=20000) as np:
+        cards.nth(hit[0]).click()
+    sc = np.value
+    out = []
+    try:
+        sc.wait_for_load_state("domcontentloaded"); sc.wait_for_timeout(5000)
+        if is_login(sc):
+            raise SystemExit("로그인 화면 — 중단")
+        set_start(sc, mmdd)
+        sel = sc.locator("select:visible")
+        if sel.count() != 1:
+            raise Fail(f"계좌 선택칸 {sel.count()}개")
+        oi, n_acc = 0, 1
+        while oi < n_acc:
+            with sc.expect_response(lambda r: "saac0107/tab1/top/search/select" in r.url, timeout=20000):
+                if oi:
+                    sel.first.select_option(index=oi)
+                else:
+                    sc.locator("button:visible", has_text=re.compile(r"^\s*조회\s*$")).first.click()
+            sc.wait_for_timeout(2000)
+            if not oi:  # 조회 뒤 계좌 목록이 그 기간에 자료 있는 계좌만으로 줄어든다(6번: 20→6)
+                n_acc = sel.first.locator("option").count()
+            if sel.first.evaluate("s=>s.selectedIndex") != oi:
+                raise Fail(f"계좌{oi + 1} 선택이 안 됨")
+            if f".{mmdd[:2]}.{mmdd[2:]}" not in sc.locator("div.period_wrap").first.inner_text():
+                raise Fail(f"계좌{oi + 1} 시작일이 풀림")
+            # ① 미추천
+            bank_filter(sc, "미추천")
+            mi = sc.evaluate(BANK_ROWS, "5") or []
+            fixed = nocode = bad = gone = 0
+            if apply:
+                for r in mi:
+                    if not r["code"] and r["good2"]:
+                        got = bank_cell(sc, r["key"], "cd_trade", r["good2"])
+                        if got is None:
+                            gone += 1; continue
+                        if not got:
+                            nocode += 1
+                    want = BANK_SANG.get(r["io"])
+                    if not want:
+                        bad += 1; continue
+                    if bank_cell(sc, r["key"], "nm_sang_acctit", want) is None:
+                        gone += 1; continue
+                    now = sc.evaluate("k=>{const g=Grids.getActiveGrid();for(let i=0;i<g.getItemCount();i++){const v=g.getValues(i);"
+                                      "if(v.da_sbook+'-'+v.sq_sbook===k)return String(v.nm_sang_acctit)}return ''}", r["key"])
+                    if now == want:
+                        fixed += 1
+                    else:
+                        bad += 1
+            else:
+                nocode = sum(1 for r in mi if not r["code"])
+            io = {d: sum(1 for r in mi if r["io"] == d) for d in ("입금", "출금")}
+            msg = f"계좌{oi + 1} 미추천 {len(mi)}줄(입금{io['입금']}·출금{io['출금']}, " + (
+                f"상대계정 넣음 {fixed}, 거래처 못찾음 {nocode}, 목록에서 빠짐 {gone}, 실패 {bad})" if apply else f"코드없음 {nocode})")
+            # ② 가능
+            bank_filter(sc, "가능")
+            ok = [r["i"] for r in (sc.evaluate(BANK_ROWS, "1") or [])]
+            if ok:
+                sc.evaluate("ids=>{const g=Grids.getActiveGrid(); g.checkAll(false); if(g.checkRows) g.checkRows(ids,true); else ids.forEach(i=>g.checkRow(i,true,false,true))}", ok)
+                chk = sc.evaluate("()=>Grids.getActiveGrid().getCheckedRows().length")
+                if chk != len(ok):
+                    raise Fail(f"계좌{oi + 1} 체크 {chk}줄 ≠ 가능 {len(ok)}줄 — 멈춤")
+                if apply:
+                    sc.locator("button#TRANSDATA:visible").click()
+                    click_dialog(sc, r"^\s*확인\s*$"); click_dialog(sc, r"^\s*전표전송\(Tab\)\s*$"); click_dialog(sc, r"^\s*확인\s*$")
+                    bank_filter(sc, "가능")
+                    left = len(sc.evaluate(BANK_ROWS, "1") or [])
+                    msg += f" / 가능 {len(ok)}줄 전송 → 남은 가능 {left}줄"
+                else:
+                    sc.evaluate("()=>Grids.getActiveGrid().checkAll(false)")
+                    msg += f" / 가능 {len(ok)}줄 (dry: 체크만 하고 풂)"
+            else:
+                msg += " / 가능 0줄"
+            out.append(msg)
+            oi += 1
+        return "통장 " + " ; ".join(out)
+    finally:
+        if not sc.is_closed():
+            sc.close()
+
+
+# ── 카드·현금영수증 (사용자 지정 2026-12-05) ──
+# 매입: 같은 거래처명 확정 전표가 있으면 그 유형·차변계정을 따른다. 없으면 구분(간이·면세)·업종(없으면 상호)으로 공제 판단,
+#       공제 = 유형 57(카드)/61(현금), 불공제 = 3. 미추천 차변계정은 아래 묶음 → 회사 확정 전표 최다 계정 → 소모품비.
+# 매출: 현금영수증은 확정 전표 최다 (Code·품명·차변·대변) 으로 맞춤. 카드 매출은 가능 그대로.
+CARDCASH = ("신용카드", "신용카드(국세청)", "신용카드(카드사)", "현금영수증")
+NOGONG_KW = ["주유", "LPG", "엘피지", "충전소", "정비", "카센터", "공업사", "세차", "타이어", "자동차", "주차",  # 차량유지비
+             "택시", "버스", "지하철", "철도", "코레일", "항공", "고속도로", "톨게이트", "하이패스", "숙박", "호텔", "모텔", "여관", "여행",  # 여비·대중교통
+             "유흥", "주점", "골프",  # 접대비
+             "약국", "우체국", "정부", "시청", "구청", "군청", "주민센터", "행정복지", "공단", "세무서", "관공서",  # 약국·국가 등
+             "미용", "이용원", "헤어", "네일", "세탁"]  # 이미용·세탁
+ACCT_KW = [("82200", ["주유", "LPG", "엘피지", "충전소", "정비", "카센터", "공업사", "세차", "타이어", "자동차", "주차"]),
+           ("81200", ["택시", "버스", "지하철", "철도", "코레일", "항공", "고속도로", "톨게이트", "하이패스", "숙박", "호텔", "모텔", "여관", "여행"]),
+           ("81100", ["음식", "식당", "한식", "중식", "일식", "분식", "치킨", "피자", "카페", "커피", "제과", "베이커리", "편의점",
+                      "마트", "슈퍼", "약국", "병원", "의원"]),
+           ("83000", ["문구", "사무", "철물", "다이소", "생활용품"])]
+DEFAULT_ACCT = "83000"  # 소모품비
+NOGONG_ACCT = {"82200", "81200", "81300"}  # 차량유지비·여비교통비·접대비 → 불공제
+
+
+def decide_buy(r, is_card, hist, default_cd):
+    """매입 한 줄 → (유형, 차변계정코드 또는 None=그대로). r: nm 상호, biz 구분글씨, cate 업종, cha 차변계정 이름."""
+    if r["nm"] in hist:
+        return hist[r["nm"]]
+    txt = f"{r['cate']} {r['nm']}"
+    cha = None
+    if r["cha"] in ("", "미추천", "None"):
+        cha = next((cd for cd, kws in ACCT_KW if any(k in txt for k in kws)), default_cd or DEFAULT_ACCT)
+    acct_nogong = re.search("차량유지|여비교통|접대", r["cha"]) or cha in NOGONG_ACCT
+    gong = not re.search("간이|면세", r["biz"]) and not any(k in txt for k in NOGONG_KW) and not acct_nogong
+    return ("57" if is_card else "61") if gong else "3", cha
+
+
+CC_ROWS = """()=>{const g=Grids.getActiveGrid(); if(!g) return null; const r=[];
+  for(let i=0;i<g.getItemCount();i++){const v=g.getValues(i); let biz='';
+    try{biz=String((g.getDisplayValues(i)||{}).ty_biz||'')}catch(e){}
+    r.push({i, key:v.da_sbook+'-'+v.sq_sbook, da:String(v.da_sbook), st:String(v.ty_jungstat), nm:String(v.nm_trade||'').trim(),
+      biz, cate:String(v.bizcate||''), mth:String(v.ty_mth2), cha:String(v.nm_acctit_cha||''), chacd:String(v.cd_acctit_cha||''),
+      gj:String(v.ty_gongjea), total:Number(v.mn_total)||0, dae:String(v.nm_acctit_dae||''), daecd:String(v.cd_acctit_dae||''), code:String(v.cd_trade||'').trim(), remark:String(v.nm_remark||'')})}
+  return r}"""
+
+
+# 현금 매출 이력(확정 전표)이 없는 회사의 대변계정 — 사람이 정함. 76번: 2026-12-05 사용자 '대변 상품매출(40100)', 품명=거래처명
+SALES_ACCT = {76: "40100"}
+# 올해 개업한 회사는 개업일부터(사용자 2026-12-05 '로드28 문정점은 개업일부터'). 76번 기수 2026.02.26~
+OPEN_DAY = {76: "0226"}
+
+
+def plan_cardcash(rows, item, side, since, sales_acct=None):
+    """조회한 전체 줄 → (보낼 줄 목록, 고칠 칸 [(key, col, 값)], 요약). since = 'YYYYMMDD' 이후만 대상."""
+    done = [r for r in rows if r["st"] == "2"]
+    todo = [r for r in rows if r["st"] in ("1", "5") and r["da"] >= since]
+    edits = []
+    if side == "매입":
+        hist = {}
+        for nm in {r["nm"] for r in done}:
+            c = collections.Counter((r["mth"], r["chacd"]) for r in done if r["nm"] == nm).most_common(1)[0][0]
+            hist[nm] = c
+        accts = collections.Counter(r["chacd"] for r in done if r["chacd"] not in ("", "None"))
+        default_cd = accts.most_common(1)[0][0] if accts else None
+        daes = collections.Counter(r["daecd"] for r in done if r["daecd"] not in ("", "None"))
+        dae_cd = daes.most_common(1)[0][0] if daes else None  # 사용자 2026-12-06(29번): 미추천 대변 빈칸 → 확정 전표 대변(미지급금 25300)
+        for r in todo:
+            mth, cha = decide_buy(r, item != "현금영수증", hist, default_cd)
+            if mth != r["mth"]:
+                edits.append((r["key"], "ty_mth2", mth))
+            if cha and cha != r["chacd"]:
+                edits.append((r["key"], "nm_acctit_cha", cha))
+            if r["st"] == "5" and r["daecd"] in ("", "None") and dae_cd:
+                edits.append((r["key"], "nm_acctit_dae", dae_cd))
+            if r["nm"] and r["remark"].strip() != r["nm"]:  # 사용자 2026-12-05: 매입 품명 = 거래처명
+                edits.append((r["key"], "nm_remark", r["nm"]))
+    elif item == "현금영수증" and not done and sales_acct:
+        for r in todo:
+            if r["daecd"] != sales_acct:
+                edits.append((r["key"], "nm_acctit_dae", sales_acct))
+            if r["nm"] and r["remark"].strip() != r["nm"]:
+                edits.append((r["key"], "nm_remark", r["nm"]))
+    elif item == "현금영수증" and done:
+        # 계정은 확정 전표 최다. Code·품명은 거래처마다 달라서(임대: 호실·세입자) 합계가 같은 확정 줄이 한 곳일 때만.
+        cha, dae = collections.Counter((r["chacd"], r["daecd"]) for r in done).most_common(1)[0][0]
+        for r in todo:
+            same = {(d["code"], d["remark"]) for d in done if d["total"] == r["total"] and d["code"]}
+            pairs = [("nm_acctit_cha", r["chacd"], cha), ("nm_acctit_dae", r["daecd"], dae)]
+            if len(same) == 1:
+                code, remark = same.pop()
+                pairs = [("cd_trade", r["code"], code), ("nm_remark", r["remark"], remark)] + pairs
+            elif not r["code"]:
+                r["check"] = "확인필요: 같은 금액 확정 거래처 " + ("없음" if not same else f"{len(same)}곳")
+            for col, now, val in pairs:
+                if val and val != "None" and now != val:
+                    edits.append((r["key"], col, val))
+    return todo, edits
+
+
+REPORT = []  # 카드·현금 줄별 결과 → 끝에 엑셀 (35만원 이상 공제 = 노란색)
+YELLOW_MIN = 350000
+
+
+CC_STATES = {"확정가능", "전표확정", "중복전표", "미추천"}
+
+
+def cc_prepare(sc, side, mmdd):
+    """카드·현금 화면 조건 맞추고 조회. '데이터 없음' 창은 닫는다."""
+    def close_nodata():
+        """불러오기 끝까지 기다린 뒤 아는 창만 닫는다: '데이터 없음', 봉사료→비과세 통합 안내(16번, LUXDialog 아님)."""
+        for _ in range(60):
+            if not sc.locator(".WSC_LUXFCircularProgress:visible").count():
+                break
+            sc.wait_for_timeout(500)
+        sc.wait_for_timeout(500)
+        for _ in range(3):
+            b = sc.locator("button:visible", has_text=re.compile(r"^\s*확인\s*$"))
+            if not b.count():
+                return
+            box = b.first.evaluate("e=>{let n=e;for(let i=0;i<8&&n.parentElement;i++){n=n.parentElement;if(n.innerText.length>30)break}return n.innerText}")
+            if "조회 조건에 맞는 데이터가 없습니다" not in box and "비과세 항목으로 통합" not in box:
+                raise Fail(f"모르는 창: {mask(box)[:80]}")
+            b.first.click(); sc.wait_for_timeout(1000)
+    close_nodata()
+    slot = lambda t: sc.locator("div.bx_slice", has=sc.locator("strong.inquiry_tit", has_text=re.compile(f"^{t}$"))).first
+    g = slot("구분").locator(".fake_inputbox").first
+    want = {"매출": "1", "매입": "2"}[side]
+    if not g.inner_text().strip().startswith(want + "."):
+        g.click(); sc.wait_for_timeout(400); sc.keyboard.type(want); sc.keyboard.press("Enter"); sc.wait_for_timeout(1500)
+        close_nodata()
+        if not g.inner_text().strip().startswith(want + "."):
+            raise Fail(f"구분이 안 바뀜 ({g.inner_text().strip()})")
+    try:
+        set_start(sc, "0101")
+    except Fail:  # 시작일 칸이 1월을 안 받는 회사(7·76번) → 대상 시작월부터(이력은 그 뒤 확정 전표만)
+        set_start(sc, mmdd)
+    slot("전표상태").locator(".fake_inputbox, [class*=select]").first.click(); sc.wait_for_timeout(800)
+    for name in CC_STATES:
+        cb = sc.locator("label:visible, li:visible", has_text=re.compile(f"^\\s*{name}\\s*$")).last
+        on = cb.evaluate("e=>{const i=e.querySelector('input')||e.parentElement.querySelector('input');return i?i.checked:null}")
+        if on is None:
+            raise Fail(f"전표상태 '{name}' 칸을 못 찾음")
+        if not on:
+            cb.click(); sc.wait_for_timeout(300)
+    sc.locator("button:visible", has_text=re.compile(r"^\s*확인\s*$")).last.click(); sc.wait_for_timeout(800)
+    sc.locator("button:visible", has_text=re.compile(r"^\s*조회\s*$")).first.click(); sc.wait_for_timeout(5000)
+    close_nodata()
+
+
+SEND_BATCH = 200
+
+
+def send_checked(sc, fix_ok=True):
+    """체크된 줄 전표전송(오류검증 창이 '원본 부가세 0원' 이면 걸린 줄 목록을 돌려줌): #SendSlip → 확인 → 둘째 창('분개포함 전송' 골라짐 확인) → 전표전송(Tab) → 완료 '확인'. 완료 창 글을 돌려준다."""
+    sc.locator("button#SendSlip:visible").click()
+    click_dialog(sc, r"^\s*확인\s*$")
+    opt = []
+    for _ in range(16):  # 둘째 창이 늦게 뜰 수 있음(75번)
+        sc.wait_for_timeout(500)
+        opt = sc.evaluate(r"""()=>[...document.querySelectorAll('input[type=checkbox],input[type=radio]')].filter(i=>i.offsetParent)
+          .map(i=>((i.closest('label')||i.parentElement).innerText.trim().slice(0,8))+'='+i.checked)""")
+        if any(o.startswith("분개포함") for o in opt):
+            break
+    if sc.get_by_text("자동전표 오류검증").count():
+        txt = sc.evaluate(r"""()=>{const ds=[...document.querySelectorAll('div')].filter(d=>d.offsetParent&&/자동전표 오류검증/.test(d.innerText)&&d.querySelectorAll('button').length>=2);
+            const d=ds.sort((a,b)=>a.innerText.length-b.innerText.length)[0]; return d?d.innerText:''}""")
+        # 사용자 2026-12-06: '원본 부가세 0원인데 과세유형' 창이면 걸린 줄을 불공제(3)로 고쳐 보낸다(모든 회사). 다른 오류(사업자번호·합계)는 사람.
+        if not fix_ok or not re.search(r"원본에는\s*부가가치세\s*금액이\s*0원", txt):
+            raise Fail("'자동전표 오류검증' 창(유형·사업자번호·합계 검증 오류) — 보내지 않고 멈춤, 사람 확인: " + mask(txt[-200:]))
+        errs = sc.evaluate("""()=>{const g=Grids.getActiveGrid();const r=[];for(let i=0;i<g.getItemCount();i++){const v=g.getValues(i);
+            r.push({da:String(v.da_sbook),nm:String(v.nm_trade||'').trim(),total:Number(v.mn_total)||0})}return r}""")  # 창이 떠 있으면 활성 그리드 = 창 목록(CashBillErrorgrid)
+        b = sc.locator("button:visible", has_text=re.compile(r"^\s*닫기\(esc\)\s*$"))
+        if b.count() != 1:
+            raise Fail("오류검증 창 '닫기' 버튼을 못 찾음")
+        b.click(); sc.wait_for_timeout(1000)  # Esc 키는 쓰지 않는다
+        return errs
+    if "분개포함 전송=true" not in opt:
+        raise Fail(f"'분개포함 전송' 이 안 골라짐 {opt} — 멈춤")
+    click_dialog(sc, r"^\s*전표전송\(Tab\)\s*$", must="전송 대상 전표상태")
+    return click_dialog(sc, r"^\s*확인\s*$", secs=120)
+
+
+def send_cardcash(ctx, sa, idx, firm, item, side, mmdd, apply):
+    cards = sa.locator("a.data_svc_card")
+    hit = [k for k, t in enumerate(cards.all_inner_texts()) if parse_card(t)[:2] == (item, side)]
+    if len(hit) != 1:
+        raise Fail(f"{item}{side} 카드 {len(hit)}개")
+    with ctx.expect_page(timeout=20000) as np:
+        cards.nth(hit[0]).click()
+    sc = np.value
+    try:
+        sc.wait_for_load_state("domcontentloaded"); sc.wait_for_timeout(5000)
+        if is_login(sc):
+            raise SystemExit("로그인 화면 — 중단")
+        # 화면이 마지막 조건을 기억한다 → 구분·시작일(1월, 이전 확정 전표를 이력으로)·전표상태(전표확정 포함)를 매번 맞춘다. 대상은 since 이후만.
+        cc_prepare(sc, side, mmdd)
+        sc.locator("#GRID_TOP").click(position={"x": 300, "y": 50}); sc.wait_for_timeout(400)
+        rows = sc.evaluate(CC_ROWS)
+        if rows is None:
+            raise Fail("그리드를 못 잡음")
+        since = f"{datetime.date.today().year}{mmdd}"
+        todo, edits = plan_cardcash(rows, item, side, since, SALES_ACCT.get(idx))
+        before = {r["key"]: r for r in rows}
+        bad = 0
+        if apply:
+            groups = collections.defaultdict(list)
+            for key, col, val in edits:
+                groups[(col, val)].append(key)
+            one = []
+            for (col, val), keys in groups.items():
+                if len(keys) >= BULK_MIN and (item, side) == ("현금영수증", "매출"):  # 일괄변경은 현금 매출에서만 확인됨(카드 화면은 창이 안 뜸, 76번)
+                    bad += bulk_set(sc, col, val, keys)
+                else:
+                    one += [(k, col, val) for k in keys]
+            for n_ed, (key, col, val) in enumerate(one, 1):
+                if n_ed % 20 == 0:
+                    print(f"    고치는 중 {n_ed}/{len(one)} (못 고침 {bad})", flush=True)
+                got = bank_cell(sc, key, col, val, grid="GRID_TOP")
+                now = sc.evaluate(ROW_VAL, [key, EDIT_FIELD[col]])
+                if got is None or now != str(val).strip():
+                    bad += 1
+        after = {r["key"]: r for r in sc.evaluate(CC_ROWS) or []} if apply else {}
+        for r in todo:
+            a_ = after.get(r["key"], r)
+            plan_m = next((v for k2, c, v in edits if k2 == r["key"] and c == "ty_mth2"), r["mth"])
+            plan_c = next((v for k2, c, v in edits if k2 == r["key"] and c == "nm_acctit_cha"), r["chacd"])
+            fin_m = a_["mth"] if apply else plan_m
+            REPORT.append([idx, firm, f"{item}{side}", r["da"], r["nm"], r["biz"], r["cate"], r["total"], r["gj"],
+                           r["mth"], fin_m, r["cha"], a_["cha"] if apply else plan_c,
+                           r.get("check") or ("고침" if any(k2 == r["key"] for k2, _, _ in edits) else "")])
+        n_gong = sum(1 for k2, c, v in edits if c == "ty_mth2" and v != "3")
+        n_ngong = sum(1 for k2, c, v in edits if c == "ty_mth2" and v == "3")
+        n_cha = sum(1 for k2, c, v in edits if c != "ty_mth2")
+        msg = f"{item}{side} 대상 {len(todo)}줄, 고칠 칸 {len(edits)}(공제로 {n_gong}·불공제로 {n_ngong}·기타 {n_cha})"
+        if not apply:
+            return msg + " (dry: 고치지 않음)"
+        msg += f", 못 고침 {bad}"
+        keys = {t["key"] for t in todo}
+        ok_keys = [r["key"] for r in after.values() if r["key"] in keys and r["st"] == "1"]
+        if not ok_keys:
+            return msg + " / 보낼 가능 줄 0"
+        sent, msgs, fixed = 0, [], 0
+        while ok_keys:  # 1천 줄 넘게 한 번에 보내면 위하고 탭이 멈춘다(76번 1,475줄) → SEND_BATCH 줄씩 나눠 보낸다
+            part = ok_keys[:SEND_BATCH]
+            chk = sc.evaluate(CHECK_KEYS, part)
+            if chk != len(part):
+                raise Fail(f"체크 {chk}줄 ≠ 가능 {len(part)}줄 — 멈춤")
+            res = send_checked(sc)
+            if isinstance(res, list):  # 오류검증: 원본 부가세 0원인데 과세유형 → 그 줄만 불공제(3)로 고치고 다시 체크·전송
+                sc.locator("#GRID_TOP").click(position={"x": 300, "y": 50}); sc.wait_for_timeout(400)  # 활성 그리드를 본 화면으로 되돌림
+                cur = sc.evaluate(CC_ROWS) or []
+                for e in res:
+                    hit = [r for r in cur if r["key"] in part and r["da"] == e["da"] and r["nm"] == e["nm"] and r["total"] == e["total"]]
+                    if len(hit) != 1:
+                        raise Fail(f"오류검증 줄과 맞는 줄 {len(hit)}개 — 멈춤")
+                    got = bank_cell(sc, hit[0]["key"], "ty_mth2", "3", grid="GRID_TOP")
+                    if got is None or sc.evaluate(ROW_VAL, [hit[0]["key"], "ty_mth2"]) != "3":
+                        raise Fail("오류검증 줄 불공제로 못 고침 — 멈춤")
+                print(f"    오류검증(원본 부가세 0원) {len(res)}줄 → 불공제(3)로 고침", flush=True)
+                fixed += len(res)
+                if sc.evaluate(CHECK_KEYS, part) != len(part):
+                    raise Fail("다시 체크 실패 — 멈춤")
+                res = send_checked(sc, fix_ok=False)
+            msgs.append(res)
+            sent += len(part)
+            if len(ok_keys) > SEND_BATCH:
+                print(f"    전송 {sent}/{sent + len(ok_keys) - len(part)}줄", flush=True)
+            sc.locator("button:visible", has_text=re.compile(r"^\s*조회\s*$")).first.click(); sc.wait_for_timeout(4000)
+            sc.locator("#GRID_TOP").click(position={"x": 300, "y": 50}); sc.wait_for_timeout(400)
+            now_ok = [r["key"] for r in sc.evaluate(CC_ROWS) or [] if r["key"] in keys and r["st"] == "1"]
+            if set(part) & set(now_ok):
+                raise Fail(f"보낸 줄이 아직 가능으로 남음 — 멈춤 (보낸 {sent}줄)")
+            ok_keys = now_ok
+        return msg + (f" / 오류검증 불공제로 {fixed}줄" if fixed else "") + f" / 가능 {sent}줄 전송, 남은 가능 0 | 완료창: {msgs[-1][:60]}"
+    finally:
+        if not sc.is_closed():
+            sc.close()
+
+
+def write_report(tag):
+    """카드·현금 줄별 결과 엑셀. 공제(57·61)이고 합계 35만원 이상이면 줄 전체 노란색."""
+    if not REPORT:
+        return None
+    from openpyxl.styles import PatternFill
+    wb = openpyxl.Workbook(); ws = wb.active; ws.title = "카드현금"
+    ws.append(["명단번호", "회사", "항목", "일자", "거래처", "구분", "업종", "합계", "국세청(1공제)", "유형 전", "유형 후",
+               "차변 전", "차변 후", "고침"])
+    yellow = PatternFill("solid", fgColor="FFFF00")
+    for r in REPORT:
+        ws.append(r)
+        if r[10] in ("57", "61") and r[7] >= YELLOW_MIN:
+            for c in ws[ws.max_row]:
+                c.fill = yellow
+    out = rf"C:\hometax-axtax\자동전표전송_카드현금_{tag}_{datetime.date.today():%Y%m%d}.xlsx"
+    wb.save(out)
+    return out
+
+
 def selftest():
+    r = dict(nm="OO주유소", biz="법인", cate="주유소", cha="미추천")
+    assert decide_buy(r, True, {}, None) == ("3", "82200")
+    assert decide_buy(dict(r, nm="OO문구", cate="문구", cha="(판)소모품비"), True, {}, None) == ("57", None)
+    assert decide_buy(dict(r, nm="OO문구", cate="문구", biz="간이"), False, {}, None) == ("3", "83000")
+    assert decide_buy(dict(r, nm="OO상사", cate=""), False, {}, "81100") == ("61", "81100")
+    assert decide_buy(dict(r, nm="OO상회", cate="", cha="(판)접대비(기업업무추진비)"), True, {}, None) == ("3", None)
+    assert decide_buy(dict(r, nm="같은곳"), True, {"같은곳": ("3", "81300")}, None) == ("3", "81300")
+    row = dict(key="k", da="20261101", st="1", nm="OO문구", biz="법인", cate="문구", mth="57", cha="(판)소모품비", chacd="83000", remark="다른품명")
+    assert ("k", "nm_remark", "OO문구") in plan_cardcash([row], "현금영수증", "매입", "20261001")[1]
+    assert not [e for e in plan_cardcash([dict(row, remark="OO문구")], "현금영수증", "매입", "20261001")[1] if e[1] == "nm_remark"]
+    srow = dict(row, st="5", daecd="", remark="", chacd="10100")
+    assert set(e[1] for e in plan_cardcash([srow], "현금영수증", "매출", "20261001", "40100")[1]) == {"nm_acctit_dae", "nm_remark"}
+    assert plan_cardcash([srow], "현금영수증", "매출", "20261001")[1] == []
+    drow = dict(row, key="d", st="2", daecd="25300", da="20260901", remark="OO문구")
+    assert ("k", "nm_acctit_dae", "25300") in plan_cardcash([dict(row, st="5", daecd=""), drow], "신용카드(카드사)", "매입", "20261001")[1]
+    assert not [e for e in plan_cardcash([dict(row, daecd=""), drow], "신용카드(카드사)", "매입", "20261001")[1] if e[1] == "nm_acctit_dae"]
+    assert BANK_SANG == {"출금": "미지급금", "입금": "외상매출금"}
     assert parse_card("전자세금계산서 수집한 데이터가 없습니다. 매출 0건") == ("전자세금계산서", "매출", None, "", 0)
     assert parse_card("전자세금계산서 2026.12.04 2026.11.20~ 2026.11.20 매입 1건") == (
         "전자세금계산서", "매입", "2026.12.04", "2026.11.20~2026.11.20", 1)
+    assert parse_card("현금영수증 2026.12.04 2026.02.27~ 2026.12.03 매출 1,475건")[1::3] == ("매출", 1475)
     assert parse_card("통장 2026.12.04 2026.11.17~ 2026.12.02 58건") == ("통장", "", "2026.12.04", "2026.11.17~2026.12.02", 58)
     assert norm("（재）한국대학봉사회") == norm("(재)한국대학봉사회 ") == "한국대학봉사회"
     assert norm("[본점] 세무법인 역삼") == norm("세무법인역삼") != norm("세무법인 역삼(본지점통합)") + "x"
@@ -221,6 +773,7 @@ def main():
     ap.add_argument("--dry", action="store_true", help="전송 미리보기: 확정가능 줄 체크까지만")
     ap.add_argument("--apply", action="store_true", help="실제 전송 (사람이 '실제 전송' 한 뒤)")
     ap.add_argument("--rows", type=int, nargs="*", default=[])
+    ap.add_argument("--items", nargs="*", default=[], help="이 항목만 (예: 통장 / 전자세금계산서 전자계산서)")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     if a.selftest:
@@ -247,10 +800,22 @@ def main():
                 cards = survey(sa)
                 has = [c for c in cards if c[4] > 0]
                 if not a.survey and has:
-                    mmdd = f"{START_MONTH[kind]:02d}01"
+                    mmdd = OPEN_DAY.get(idx) or f"{START_MONTH[kind]:02d}01"
                     res = []
                     for c in has:
-                        if c[0] in SIMPLE and c[1]:
+                        if a.items and c[0] not in a.items:
+                            continue
+                        if c[0] == "통장":
+                            try:
+                                res.append(send_bank(ctx, sa, mmdd, a.apply))
+                            except Fail as e:
+                                res.append(f"통장 멈춤: {e}")
+                        elif c[0] in CARDCASH and c[1]:
+                            try:
+                                res.append(send_cardcash(ctx, sa, idx, name, c[0], c[1], mmdd, a.apply))
+                            except Fail as e:
+                                res.append(f"{c[0]}{c[1]} 멈춤: {e}")
+                        elif c[0] in SIMPLE and c[1]:
                             try:
                                 res.append(send_simple(ctx, sa, c[0], c[1], mmdd, a.apply))
                             except Fail as e:
@@ -275,6 +840,11 @@ def main():
                     sa.close()  # SmartA 탭은 거래처마다 닫는다
             f.flush()
             print(f"[명단 {idx}번] {msg}", flush=True)
+            if REPORT:
+                write_report(tag)  # 회사마다 덮어써서 중간에 멈춰도 남게
+    rep = write_report(tag)
+    if rep:
+        print(f"카드·현금 줄별 결과 {rep} (35만원 이상 공제 = 노란색)")
 
 
 if __name__ == "__main__":
