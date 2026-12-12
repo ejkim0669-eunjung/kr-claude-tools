@@ -1,0 +1,31 @@
+{
+ "grp2": [
+  {
+   "mn_3": 689650.0,
+   "gunsu": 1,
+   "mn_2": 6896550.0,
+   "mn_2_3_sum": 7586200.0,
+   "mn_1": 27586200.0,
+   "inwon": 1
+  }
+ ],
+ "grp1": [
+  {
+   "yn_trust": "1",
+   "yn_for": "0",
+   "nm_krname": "가든뷰인베스트먼트 유한회사",
+   "add_home2": "",
+   "no_biz": "7348702363",
+   "add_home1": "",
+   "yn_resident": "0",
+   "cd_etemp": "0000000002",
+   "dt_birth": "        ",
+   "abb_nation": "KR",
+   "yn_realnm": "실명",
+   "no_social": "1101140297778",
+   "yn_corp": "0",
+   "cd_income": "122",
+   "nm_income": "비영업대금의 이익"
+  }
+ ]
+}

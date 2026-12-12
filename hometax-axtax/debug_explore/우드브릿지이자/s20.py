@@ -1,0 +1,5 @@
+exec(open(os.path.join(HERE,"lib.py"),encoding="utf-8").read())
+inp = sa.locator("input[placeholder*='소득자구분코드']:visible")
+print("칸:", inp.count(), inp.first.input_value() if inp.count() else None)
+inp.first.click(); inp.first.fill(""); inp.first.press_sequentially("법인", delay=80); sa.wait_for_timeout(1500)
+print([t[:80] for t in sa.locator("li:visible, a:visible, td:visible").all_inner_texts() if "법인" in t][:20])

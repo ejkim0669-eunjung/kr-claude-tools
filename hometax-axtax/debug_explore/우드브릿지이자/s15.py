@@ -1,0 +1,7 @@
+exec(open(os.path.join(HERE,"lib.py"),encoding="utf-8").read())
+sa.mouse.click(620, 258); sa.wait_for_timeout(500)
+if cur()!="cd_income": raise SystemExit("칸 "+cur())
+print(dlg())
+text_cell("122")
+sa.wait_for_timeout(1200)
+print("칸:", cur(), "창:", dlg()); print(rows()[1])

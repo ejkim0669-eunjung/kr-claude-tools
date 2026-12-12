@@ -1248,6 +1248,8 @@ class TonghapScreen:
     title = SCREENS[0][1]
     menu_item_id = "menuAtag_0602190000"   # 세무대리/납세관리 > 부가가치세 신고자료 통합조회 서비스 (2026-11 메뉴 개편)
     arrival_heading = TONGHAP_TITLE
+    keep_png = False                       # 통합조회.png·통합조회.xlsx 는 안 만든다 (사용자 결정 2026-12-09) — _인쇄.pdf 만
+    done_file = f"{TONGHAP_KEY}_인쇄.pdf"   # 이어하기 판정은 이 파일로
 
     @staticmethod
     def add_arguments(p):
@@ -1272,12 +1274,7 @@ class TonghapScreen:
         return tables, {"과세기간": f"{rb['year']}년 {rb['ki']}", "신고구분": rb["rtn"]}
 
     def after_save(self, page, frame, client_dir, tables, cond, ctx):
-        name = save_print_pdf(page, client_dir, self.key)
-        # 매입 대조(wehago_card_cash_match_axtax.py)가 값을 읽도록 표도 엑셀로 남긴다. 맨 위 줄 = 조회 조건.
-        head = {"caption": None, "rows": [[{"tag": "th", "text": "조회조건", "colspan": 1, "rowspan": 1},
-                                           {"tag": "td", "text": self.describe(cond), "colspan": 1, "rowspan": 1}]]}
-        write_xlsx(client_dir / f"{self.key}.xlsx", self.key, [head] + tables)
-        return [name, f"{self.key}.xlsx"] if name else [f"{self.key}.xlsx"]
+        return [save_print_pdf(page, client_dir, self.key)]
 
 
 def _is_done(rec, desc, redo_before):
@@ -1384,7 +1381,7 @@ def run_batch(args, screen):
                 client_dir = out_root / folder_of[c["bizno"]]
                 prev = status[screen.key].get(c["bizno"])
                 if (_is_done(prev, desc, redo_before) and not args.redo
-                        and (prev.get("결과") == "자료없음" or (client_dir / f"{screen.key}.png").exists())):
+                        and (prev.get("결과") == "자료없음" or (client_dir / getattr(screen, "done_file", f"{screen.key}.png")).exists())):
                     log(f"{label} → 이미 끝난 거래처라 건너뜀 (다시 하려면 --redo)")
                     skipped += 1
                     continue
@@ -1396,7 +1393,8 @@ def run_batch(args, screen):
                     screen.apply(page, frame, cond)
                     tables, _basis = screen.query(page, frame, c["bizno"], cond, run_ctx)
                     png = capture_work_area(page, frame)
-                    save_screen_result(client_dir, screen.key, png)
+                    if getattr(screen, "keep_png", True):
+                        save_screen_result(client_dir, screen.key, png)
                     files = []
                     after = getattr(screen, "after_save", None)
                     if after:   # 화면이 따로 저장할 파일(예: 엑셀 내려받기)이 있으면 받는다
@@ -1407,7 +1405,7 @@ def run_batch(args, screen):
                         status[screen.key][c["bizno"]]["파일"] = files
                     done += 1
                     streak_reason, streak_n = None, 0
-                    log(f"{label} → 성공 ({desc})" + (f" + 엑셀 {len(files)}개" if files else ""))
+                    log(f"{label} → 성공 ({desc})" + (f" + 파일 {len(files)}개" if files else ""))
                 except NoDataForClient as e:
                     status[screen.key][c["bizno"]] = {
                         "결과": "자료없음", "조건": desc, "근거": str(e), "시각": datetime.now().isoformat(timespec="seconds")}

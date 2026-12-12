@@ -3,6 +3,7 @@ import sys, re, collections; sys.path.insert(0, r"C:\hometax-axtax")
 import wehago_autoslip_send_axtax as w
 from playwright.sync_api import sync_playwright
 row, item, side = int(sys.argv[1]), sys.argv[2], sys.argv[3]
+keep = "keep" in sys.argv[4:]
 SHOT = r"C:\Users\admin\AppData\Local\Temp\claude\s\567584062600\scratchpad\dup.png"
 t = w.load_targets({row})[0]
 mmdd = w.OPEN_DAY.get(row) or f"{w.START_MONTH[t[1]]:02d}01"
@@ -29,6 +30,7 @@ with sync_playwright() as p:
         if dup:
             sc.evaluate("i=>{const g=Grids.getActiveGrid();g.setTopItem(Math.max(0,i-2));g.setCurrent({itemIndex:i})}", dup[0]["i"]); sc.wait_for_timeout(800)
         sc.screenshot(path=SHOT)
+        if keep: sc.bring_to_front()
     finally:
-        for x in ctx.pages:
+        for x in ctx.pages if not keep else []:  # keep = 사람이 보도록 화면 열어 둠(사람이 닫음)
             if "smarta" in x.url: x.close()

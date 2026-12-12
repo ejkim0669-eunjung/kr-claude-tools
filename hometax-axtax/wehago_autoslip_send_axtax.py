@@ -11,13 +11,14 @@
 결과 파일: C:\\hometax-axtax\\자동전표전송_현황_YYYYMMDD.txt (상호 들어 있음 — PC 안에만)
 위하고 Esc 키는 절대 쓰지 않는다.
 """
-import sys, re, time, random, argparse, datetime, collections
+import os, sys, re, time, random, argparse, datetime, collections
 import openpyxl
+from openpyxl.styles import PatternFill
 
 sys.stdout.reconfigure(encoding="utf-8")
 CDP = "http://127.0.0.1:9333"
 LIST = r"C:\Users\admin\Desktop\2. 거래처 인수인계\김은정 부가세신고 거래처.xlsx"
-EXCLUDE = ["한미식품", "대광건화"]  # 대광건화: 사용자 제외 2026-12-05
+EXCLUDE = ["한미식품", "대광건화", "주식회사치치앤코"]  # 대광건화: 사용자 제외 2026-12-05, 명단 87번: 기수 확인 뒤 그대로 두기(사용자 2026-12-06)
 START_MONTH = {"법인": 10, "개인": 7}
 
 
@@ -63,7 +64,11 @@ def norm(s):
     return re.sub(r"[\s㈜\-·.,]", "", s.replace("주식회사", "")).lower()
 
 
-def pick_quick(main, biz, name):
+# 같은 사업자번호 회사가 여럿일 때 고를 줄(사용자 2026-12-06): 명단번호 → (줄 글에 있어야 할 말, 없어야 할 말)
+PICK_MARK = {48: ("메인", None), 68: ("대표50%", "비대표")}
+
+
+def pick_quick(main, biz, name, list_no=None):
     """'회계' 버튼이 여럿이면(같은 사업자번호로 본점·지점·정리용 회사) 상호가 맞는 줄 하나만. 아니면 Fail."""
     btns = main.locator("button.btn_quick:visible", has_text="회계")
     n = btns.count()
@@ -77,13 +82,17 @@ def pick_quick(main, biz, name):
             hit.append((i, "김은정" in row))
     if len(hit) > 1:  # 같은 이름이 둘 이상이면 담당자 꼬리표 '김은정' 붙은 줄만
         hit = [h for h in hit if h[1]]
+    if len(hit) > 1 and list_no in PICK_MARK:
+        need, avoid = PICK_MARK[list_no]
+        rows_txt = {i: btns.nth(i).evaluate("e=>{let n=e;for(let k=0;k<8&&n;k++){n=n.parentElement;if(n&&n.innerText&&n.innerText.length>30)break}return n?n.innerText:''}") for i, _ in hit}
+        hit = [h for h in hit if need in rows_txt[h[0]] and not (avoid and avoid in rows_txt[h[0]])]
     hit = [h[0] for h in hit]
     if len(hit) != 1:
         raise Fail(f"검색 결과 '회계' 버튼 {n}개, 상호 맞는 줄 {len(hit)}개")
     return btns.nth(hit[0])
 
 
-def open_smarta(ctx, main, biz, name):
+def open_smarta(ctx, main, biz, name, row=None):
     """wehago_collect_axtax.run_one 앞부분 복사 — 메인 검색 → '회계' → SmartA 새 탭."""
     if is_login(main):
         raise SystemExit("위하고 로그인 화면 — 중단 (사람이 로그인)")
@@ -92,7 +101,7 @@ def open_smarta(ctx, main, biz, name):
         promo.first.click(); main.wait_for_timeout(1000)
     box = main.get_by_placeholder("회사명, 사업자등록번호, 대표자명으로 검색하세요.")
     box.fill(biz); box.press("Enter"); main.wait_for_timeout(3000)
-    btn = pick_quick(main, biz, name)
+    btn = pick_quick(main, biz, name, row)
     with ctx.expect_page(timeout=20000) as np:
         btn.click()
     sa = np.value
@@ -287,6 +296,37 @@ CHECK_KEYS = """ks=>{const g=Grids.getActiveGrid();const s=new Set(ks);g.checkAl
   return g.getCheckedRows().length}"""
 
 
+def name_to_good(sc, keys, names):
+    """사용자 시연(2026-12-06): 줄 체크 → '일괄변경기능' → '거래처명을품명으로일괄변경' → 창 '확인' = 체크한 줄 품명을 그 줄 거래처명으로.
+    매입 품명을 한 칸씩(칸마다 3~5초) 넣지 않으려고. 다시 읽어 안 맞은 줄 키 목록을 돌려준다(그 줄은 한 칸씩으로)."""
+    if sc.evaluate(CHECK_KEYS, keys) != len(keys):
+        return list(keys)
+    b = sc.locator("button", has_text=re.compile(r"^\s*일괄변경기능\s*$")).filter(visible=True)
+    if b.count() != 1:
+        sc.evaluate("()=>Grids.getActiveGrid().checkAll(false)")
+        return list(keys)
+    b.first.click(timeout=8000); sc.wait_for_timeout(1200)  # 좌표 클릭은 버튼 끝을 눌러 안 열림 → locator.click
+    m = sc.locator("span:visible", has_text=re.compile(r"^\s*거래처명을품명으로일괄변경\s*$"))
+    if m.count() != 1:
+        b.first.click(); sc.evaluate("()=>Grids.getActiveGrid().checkAll(false)")
+        return list(keys)
+    m.first.click(timeout=8000); sc.wait_for_timeout(1500)
+    click_dialog(sc, r"^\s*확인\s*$", must="품명으로 일괄")
+    sc.wait_for_timeout(2500)
+    done = sc.locator("button:visible", has_text=re.compile(r"^\s*확인\s*$"))
+    if done.count() == 1:  # 완료 안내 창
+        click_dialog(sc, r"^\s*확인\s*$")
+    sc.locator("#GRID_TOP").click(position={"x": 300, "y": 50}); sc.wait_for_timeout(400)
+    sc.evaluate("()=>Grids.getActiveGrid().checkAll(false)")
+    left = [k for k in keys if (sc.evaluate(ROW_VAL, [k, "nm_remark"]) or "").strip() != names[k]]
+    print(f"    품명 일괄(거래처명→품명): {len(keys)}줄 중 안 맞는 줄 {len(left)}", flush=True)
+    return left
+
+
+class BulkSkip(Exception):
+    """일괄변경 창이 안 떠서 이 묶음은 한 칸씩 넣는다(args[0] = 줄 키)."""
+
+
 def bulk_set(sc, col, val, keys):
     """사용자 시연(2026-12-05): 값이 맞는 줄의 그 칸을 누르고 '일괄변경' → '전체일괄변경' 창(변경항목·변경내용·건수) '확인'
     = 체크한 줄 중 값이 다른 줄 전부에 그 칸 값을 넣는다. 맞는 줄이 없으면 한 줄을 먼저 고쳐 본보기로. 안 맞는 줄 수를 돌려준다."""
@@ -308,12 +348,36 @@ def bulk_set(sc, col, val, keys):
     sc.locator("button#AllChange:visible").click()
     dlg = sc.locator("div:visible", has_text="전체일괄변경").filter(
         has=sc.locator("button:visible", has_text=re.compile(r"^\s*확인\s*$"))).last
-    dlg.wait_for(timeout=10000)
+    for _try in range(2):
+        try:
+            dlg.wait_for(timeout=10000)
+            break
+        except Exception:
+            pass
+        sc.screenshot(path=os.path.join(os.environ.get("TEMP", r"C:\hometax-axtax"), "bulk_nodialog.png"))
+        box = sc.evaluate(r"""()=>[...document.querySelectorAll('button')].filter(b=>b.offsetParent&&/^\s*(확인|취소)\s*$/.test(b.innerText))
+            .map(x=>{let n=x;for(let i=0;i<6&&n;i++){n=n.parentElement;if(n&&n.innerText.length>15)break}return n?n.innerText:''})""")
+        box = box[0] if box else ""
+        if _try == 0 and "인 데이터를 제외하고 일괄변경" in box:  # 18번: 본보기가 전표확정 줄이면 먼저 이 창 → 확인(확정 줄은 위하고가 뺌) → 원래 창
+            click_dialog(sc, r"^\s*확인\s*$", must="제외하고 일괄변경")
+            continue
+        if box:
+            c = sc.locator("button:visible", has_text=re.compile(r"^\s*취소\s*$"))
+            if c.count() != 1:
+                raise Fail(f"일괄변경 뒤 알 수 없는 창 — 멈춤: {mask(box)}")
+            c.first.click(); sc.wait_for_timeout(800)
+        print(f"    일괄변경 창 안 뜸({HEADER[col]}) → 한 칸씩: {mask(box) or '안내 없음'}", flush=True)
+        sc.evaluate("()=>Grids.getActiveGrid().checkAll(false)")
+        raise BulkSkip(rest + [model])
     txt = dlg.inner_text()
     m = re.search(r"([\d,]+)\s*건", txt)
     cnt = int(m.group(1).replace(",", "")) if m else -1
     disp = sc.evaluate(ROW_VAL, [model, col])  # 본보기 줄 화면 글씨(계정 이름·품명) = 창 '변경내용'
-    if HEADER[col] not in txt or not disp or disp not in txt or not (0 < cnt <= len(rest)):
+    same = bool(disp) and disp in txt
+    if col == "cd_trade":  # 창은 거래처 코드를 앞 0 을 줄여 보여 줌(71번: 5자리) → 숫자로 비교
+        mc = re.search(r"거래처\s+(\d+)\s+[\d,]+\s*건", txt)
+        same = bool(mc) and str(val).strip().isdigit() and int(mc.group(1)) == int(str(val).strip())
+    if HEADER[col] not in txt or not same or not (0 < cnt <= len(rest)):
         sc.locator("button:visible", has_text=re.compile(r"^\s*취소\s*$")).last.click()
         raise Fail(f"일괄변경 창이 예상과 다름({HEADER[col]}, {cnt}건 / 대상 {len(rest)}줄) — 취소 [{mask(txt).replace(chr(10), ' / ')[:200]}]")
     dlg.locator("button:visible", has_text=re.compile(r"^\s*확인\s*$")).last.click()
@@ -373,6 +437,13 @@ def send_bank(ctx, sa, mmdd, apply):
         sc.wait_for_load_state("domcontentloaded"); sc.wait_for_timeout(5000)
         if is_login(sc):
             raise SystemExit("로그인 화면 — 중단")
+        bad = sc.locator(".WSC_LUXDraggableDialog:visible").filter(has_text="통장 이상 데이터 확인")
+        if bad.count():  # 69번(2026-12-06): 지난해 이상 내역 안내 창. 사용자 '2025년분은 건드리지마' → '삭제' 말고 '확인'만(창만 닫힘, 다시 열면 그대로 뜸 확인)
+            if str(datetime.date.today().year) in bad.first.inner_text():
+                raise Fail("'통장 이상 데이터 확인' 창에 올해 자료가 있음 — 멈춤, 사람 확인")
+            bad.first.locator("button", has_text=re.compile(r"^\s*확인\s*$")).click(); sc.wait_for_timeout(1500)
+            if bad.count():
+                raise Fail("'통장 이상 데이터 확인' 창이 안 닫힘 — 멈춤")
         set_start(sc, mmdd)
         sel = sc.locator("select:visible")
         if sel.count() != 1:
@@ -561,6 +632,11 @@ def cc_prepare(sc, side, mmdd):
             if not b.count():
                 return
             box = b.first.evaluate("e=>{let n=e;for(let i=0;i<8&&n.parentElement;i++){n=n.parentElement;if(n.innerText.length>30)break}return n.innerText}")
+            if "현금매출명세서 신고분" in box:  # '확인하시겠습니까? 취소/확인' (2026-12-08 2번 현금영수증) — 보지 않고 '취소'
+                c = sc.locator("button:visible", has_text=re.compile(r"^\s*취소\s*$"))
+                if c.count() != 1:
+                    raise Fail(f"Z9 창 '취소' 버튼 {c.count()}개")
+                c.first.click(); sc.wait_for_timeout(1000); continue
             if "조회 조건에 맞는 데이터가 없습니다" not in box and "비과세 항목으로 통합" not in box:
                 raise Fail(f"모르는 창: {mask(box)[:80]}")
             b.first.click(); sc.wait_for_timeout(1000)
@@ -586,6 +662,7 @@ def cc_prepare(sc, side, mmdd):
         if not on:
             cb.click(); sc.wait_for_timeout(300)
     sc.locator("button:visible", has_text=re.compile(r"^\s*확인\s*$")).last.click(); sc.wait_for_timeout(800)
+    close_nodata()  # 조건만 바꿔도 저절로 조회돼 Z1 신고분 창이 '조회'를 가린다(2026-12-08 2번 현금매입)
     sc.locator("button:visible", has_text=re.compile(r"^\s*조회\s*$")).first.click(); sc.wait_for_timeout(5000)
     close_nodata()
 
@@ -652,9 +729,16 @@ def send_cardcash(ctx, sa, idx, firm, item, side, mmdd, apply):
             one = []
             for (col, val), keys in groups.items():
                 if len(keys) >= BULK_MIN and (item, side) == ("현금영수증", "매출"):  # 일괄변경은 현금 매출에서만 확인됨(카드 화면은 창이 안 뜸, 76번)
-                    bad += bulk_set(sc, col, val, keys)
+                    try:
+                        bad += bulk_set(sc, col, val, keys)
+                    except BulkSkip as e:
+                        one += [(k, col, val) for k in e.args[0]]
                 else:
                     one += [(k, col, val) for k in keys]
+            nm_keys = [k for k, c, v in one if c == "nm_remark" and k in before and v == before[k]["nm"]]
+            if len(nm_keys) >= BULK_MIN:  # 매입 품명=거래처명 은 메뉴 한 번으로(2026-12-06), 안 맞은 줄만 한 칸씩
+                left_nm = set(name_to_good(sc, nm_keys, {k: before[k]["nm"] for k in nm_keys}))
+                one = [e for e in one if not (e[1] == "nm_remark" and e[0] in nm_keys and e[0] not in left_nm)]
             for n_ed, (key, col, val) in enumerate(one, 1):
                 if n_ed % 20 == 0:
                     print(f"    고치는 중 {n_ed}/{len(one)} (못 고침 {bad})", flush=True)
@@ -734,7 +818,7 @@ def write_report(tag):
         if r[10] in ("57", "61") and r[7] >= YELLOW_MIN:
             for c in ws[ws.max_row]:
                 c.fill = yellow
-    out = rf"C:\hometax-axtax\자동전표전송_카드현금_{tag}_{datetime.date.today():%Y%m%d}.xlsx"
+    out = rf"C:\hometax-axtax\자동전표전송_카드현금_{tag}_{datetime.datetime.now():%Y%m%d_%H%M}.xlsx" if tag == "전송결과" else rf"C:\hometax-axtax\자동전표전송_카드현금_{tag}_{datetime.date.today():%Y%m%d}.xlsx"
     wb.save(out)
     return out
 
@@ -764,7 +848,78 @@ def selftest():
     assert parse_card("통장 2026.12.04 2026.11.17~ 2026.12.02 58건") == ("통장", "", "2026.12.04", "2026.11.17~2026.12.02", 58)
     assert norm("（재）한국대학봉사회") == norm("(재)한국대학봉사회 ") == "한국대학봉사회"
     assert norm("[본점] 세무법인 역삼") == norm("세무법인역삼") != norm("세무법인 역삼(본지점통합)") + "x"
+    mc = re.search(r"거래처\s+(\d+)\s+[\d,]+\s*건", "변경항목 변경내용 건수 거래처 12345 11 건 위의 항목")  # 일괄변경 창 거래처 코드 비교(71번)
+    assert mc and int(mc.group(1)) == int("012345")
+    assert PICK_MARK[68][0] in "대표50%,김은정" and PICK_MARK[68][1] in "비대표50%,김은정개인"  # 68번: 줄2('비대표50%')는 빼야 함
+    assert left_counts("통장 계좌1 미추천 2줄(입금0·출금2, 코드없음 0) / 가능 3줄 ; 계좌2 미추천 0줄 / 가능 1줄") == ("통장", 6)
+    assert left_counts("신용카드(카드사)매입 대상 15줄, 고칠 칸 28") == ("신용카드(카드사)매입", 15)
+    assert left_counts("전자세금계산서매입 확정가능 62줄 (dry)") == ("전자세금계산서매입", 62)
+    import tempfile
+    global LEFT_XLSX
+    keep, LEFT_XLSX = LEFT_XLSX, os.path.join(tempfile.mkdtemp(), "left_{d}.xlsx")
+    write_left([(1, "법인", "가", {"통장": 2}, ""), (2, "개인", "나", {}, "자료 없음")])
+    write_left([(2, "개인", "나", {"현금영수증매출": 5}, "")], merge=True)
+    assert load_left() == {1, 2}
+    write_left([(2, "개인", "나", {}, "")], merge=True)
+    assert load_left() == {1}
+    write_left([(2, "개인", "나", {}, "")])  # 전체 조회는 통째로 새로
+    assert load_left() == set()
+    LEFT_XLSX = keep
     print("selftest 통과")
+
+
+LEFT_ITEMS = ["전자세금계산서매출", "전자세금계산서매입", "전자계산서매출", "전자계산서매입", "통장", "신용카드매출",
+              "신용카드(국세청)매입", "신용카드(카드사)매입", "현금영수증매출", "현금영수증매입"]
+LEFT_XLSX = r"C:\hometax-axtax\자동전표전송_남은줄_{d}.xlsx"
+
+
+def left_counts(msg):
+    """미리보기 한 항목 글 → (항목, 남은 줄). 통장 = 가능+미추천, 카드·현금 = 대상, 전자 = 확정가능."""
+    it = next((i for i in sorted(LEFT_ITEMS, key=len, reverse=True) if msg.startswith(i)), None)
+    if not it:
+        return None, 0
+    if it == "통장":
+        return it, sum(int(x) for x in re.findall(r"(?:가능|미추천) (\d+)줄", msg))
+    m = re.search(r"(?:확정가능|대상) (\d+)줄", msg)
+    return it, int(m.group(1)) if m else 0
+
+
+def write_left(rows, merge=False):
+    """--dry 끝: 회사별 남은 줄 엑셀(노란 칸 = 남음) + 남은 회사 번호. 다음 단계 = --apply --left.
+    merge(--rows 로 일부만 조회) = 오늘 엑셀의 다른 회사 줄은 그대로 두고 조회한 회사 줄만 바꿈(전체표가 몇 곳짜리로 덮이지 않게)."""
+    path = LEFT_XLSX.format(d=f"{datetime.date.today():%Y%m%d}")
+    if merge and os.path.exists(path):
+        new = {r[0] for r in rows}
+        old = [(r[0], r[1], r[2], {LEFT_ITEMS[i]: v for i, v in enumerate(r[4:4 + len(LEFT_ITEMS)]) if isinstance(v, int)}, r[3] or "")
+               for r in openpyxl.load_workbook(path, read_only=True).active.iter_rows(min_row=2, values_only=True)
+               if isinstance(r[0], int) and r[0] not in new]
+        rows = sorted(old + list(rows), key=lambda r: r[0])
+    wb = openpyxl.Workbook(); ws = wb.active; ws.title = "회사별 남은 줄"
+    ws.append(["번호", "구분", "상호", "비고"] + LEFT_ITEMS)
+    y = PatternFill("solid", fgColor="FFFF00")
+    for idx, kind, name, cnt, note in rows:
+        ws.append([idx, kind, name, note] + [cnt.get(i, "") for i in LEFT_ITEMS])
+        for c in ws[ws.max_row][4:]:
+            if isinstance(c.value, int) and c.value > 0:
+                c.fill = y
+    ws.append([]); ws.append(["합계(줄)", "", "", ""] + [sum(r[3].get(i, 0) for r in rows) for i in LEFT_ITEMS])
+    out = LEFT_XLSX.format(d=f"{datetime.date.today():%Y%m%d}")
+    try:
+        wb.save(out)
+    except PermissionError:  # 엑셀로 열려 있으면 40분 결과를 잃지 않게 다른 이름(--left 는 원래 이름만 읽음 → 닫고 이름 바꾸기)
+        out = out.replace(".xlsx", f"_{datetime.datetime.now():%H%M}.xlsx"); wb.save(out)
+    return out
+
+
+def load_left():
+    """오늘 --dry 가 만든 남은 줄 엑셀에서 남은 줄이 있거나 멈춤·오류 난 회사 번호. 오늘 것이 없으면 멈춤(자료가 바뀜)."""
+    path = LEFT_XLSX.format(d=f"{datetime.date.today():%Y%m%d}")
+    try:
+        ws = openpyxl.load_workbook(path, read_only=True).active
+    except FileNotFoundError:
+        raise SystemExit("오늘 --dry 남은 줄 엑셀이 없음 — 먼저 --dry")
+    return {r[0] for r in ws.iter_rows(min_row=2, values_only=True)
+            if isinstance(r[0], int) and (any(isinstance(v, int) and v > 0 for v in r[4:]) or re.search(r"멈춤|오류", str(r[3] or "")))}
 
 
 def main():
@@ -774,15 +929,22 @@ def main():
     ap.add_argument("--apply", action="store_true", help="실제 전송 (사람이 '실제 전송' 한 뒤)")
     ap.add_argument("--rows", type=int, nargs="*", default=[])
     ap.add_argument("--items", nargs="*", default=[], help="이 항목만 (예: 통장 / 전자세금계산서 전자계산서)")
+    ap.add_argument("--left", action="store_true", help="오늘 --dry 에서 남은 줄이 있던 회사만(--apply 와 함께)")
+    ap.add_argument("--from-month", type=int, help="법인·개인 모두 이 달부터 (기본 START_MONTH, 2026-12-08 사용자 10월)")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     if a.selftest:
         return selftest()
     if a.survey + a.dry + a.apply != 1:
         raise SystemExit("--survey / --dry / --apply 중 하나")
+    if a.left:
+        a.rows = sorted(load_left() | set(a.rows))
+        if not a.rows:
+            raise SystemExit("오늘 --dry 기준 남은 회사 없음")
     targets = load_targets(set(a.rows))
     tag = "현황" if a.survey else "미리보기" if a.dry else "전송결과"
-    out = rf"C:\hometax-axtax\자동전표전송_{tag}_{datetime.date.today():%Y%m%d}.txt"
+    stamp = f"{datetime.datetime.now():%Y%m%d_%H%M}" if tag == "전송결과" else f"{datetime.date.today():%Y%m%d}"  # 같은 날 다시 돌려도 전송 기록이 덮이지 않게(2026-12-06)
+    out = rf"C:\hometax-axtax\자동전표전송_{tag}_{stamp}.txt"
     print(f"대상 {len(targets)}곳 / {tag} / 결과 {out}")
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p, open(out, "w", encoding="utf-8") as f:
@@ -791,16 +953,17 @@ def main():
         mains = [x for x in ctx.pages if x.url.startswith("https://www.wehago.com/#/main")]
         if len(mains) != 1:
             raise SystemExit(f"위하고 메인 탭 {len(mains)}개 — 하나만 열어 두세요")
+        left_rows = []
         for k, (idx, kind, name, biz) in enumerate(targets):
             if k:
                 time.sleep(random.uniform(2, 5))
             sa = None
             try:
-                sa = open_smarta(ctx, mains[0], biz, name)
+                sa = open_smarta(ctx, mains[0], biz, name, idx)
                 cards = survey(sa)
                 has = [c for c in cards if c[4] > 0]
                 if not a.survey and has:
-                    mmdd = OPEN_DAY.get(idx) or f"{START_MONTH[kind]:02d}01"
+                    mmdd = OPEN_DAY.get(idx) or f"{(a.from_month or START_MONTH[kind]):02d}01"
                     res = []
                     for c in has:
                         if a.items and c[0] not in a.items:
@@ -824,6 +987,8 @@ def main():
                             res.append(f"{c[0]}{c[1]} {c[4]}건 — 아직 코드 없음(사람)")
                     for r_ in res:
                         f.write(f"{idx}\t{kind}\t{name}\t결과\t\t\t\t{r_}\n")
+                    cnt = dict(x for x in map(left_counts, res) if x[0])
+                    left_rows.append((idx, kind, name, cnt, " / ".join(r_[:80] for r_ in res if re.search(r"멈춤|오류|코드 없음", r_))))
                     print(f"[명단 {idx}번] {kind} " + " | ".join(res), flush=True)
                     continue
                 for c in cards:
@@ -839,9 +1004,14 @@ def main():
                 if sa and not sa.is_closed():
                     sa.close()  # SmartA 탭은 거래처마다 닫는다
             f.flush()
+            left_rows.append((idx, kind, name, {}, msg if re.search(r"멈춤|오류|건너뜀: ", msg) else "자료 없음"))
             print(f"[명단 {idx}번] {msg}", flush=True)
             if REPORT:
                 write_report(tag)  # 회사마다 덮어써서 중간에 멈춰도 남게
+    if a.dry and left_rows:
+        lx = write_left(left_rows, merge=bool(a.rows))
+        n_left = [r[0] for r in left_rows if any(v > 0 for v in r[3].values()) or re.search(r"멈춤|오류", r[4])]
+        print(f"남은 줄 엑셀 {lx} — 남은·멈춘 회사 {len(n_left)}곳 {n_left} → 다음: --apply --left")
     rep = write_report(tag)
     if rep:
         print(f"카드·현금 줄별 결과 {rep} (35만원 이상 공제 = 노란색)")

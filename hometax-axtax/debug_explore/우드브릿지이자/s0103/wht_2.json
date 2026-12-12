@@ -1,0 +1,130 @@
+[
+ {
+  "am_totincom": 0.0,
+  "num_incompay": 0.0,
+  "cd_srctax": "C71",
+  "am_specrtntax": 0,
+  "am_incomrtntax": 0.0,
+  "am_addrtntax": 0
+ },
+ {
+  "am_totincom": 0.0,
+  "num_incompay": 0.0,
+  "cd_srctax": "C72",
+  "am_specrtntax": 0,
+  "am_incomrtntax": 0.0,
+  "am_addrtntax": 0
+ },
+ {
+  "am_totincom": 0.0,
+  "num_incompay": 0.0,
+  "cd_srctax": "C73",
+  "am_specrtntax": 0,
+  "am_incomrtntax": 0.0,
+  "am_addrtntax": 0
+ },
+ {
+  "am_totincom": 0.0,
+  "num_incompay": 0.0,
+  "cd_srctax": "C74",
+  "am_specrtntax": 0,
+  "am_incomrtntax": 0.0,
+  "am_addrtntax": 0
+ },
+ {
+  "am_totincom": 27586200.0,
+  "num_incompay": 1.0,
+  "cd_srctax": "C75",
+  "am_specrtntax": 0,
+  "am_incomrtntax": 6896550.0,
+  "am_addrtntax": 0
+ },
+ {
+  "am_totincom": 0.0,
+  "num_incompay": 0.0,
+  "cd_srctax": "C76",
+  "am_specrtntax": 0,
+  "am_incomrtntax": 0.0,
+  "am_addrtntax": 0
+ },
+ {
+  "am_totincom": 0.0,
+  "num_incompay": 0.0,
+  "cd_srctax": "C81",
+  "am_specrtntax": 0,
+  "am_incomrtntax": 0.0,
+  "am_addrtntax": 0
+ },
+ {
+  "am_totincom": 0.0,
+  "num_incompay": 0.0,
+  "cd_srctax": "C82",
+  "am_specrtntax": 0,
+  "am_incomrtntax": 0.0,
+  "am_addrtntax": 0
+ },
+ {
+  "am_totincom": 0.0,
+  "num_incompay": 0.0,
+  "cd_srctax": "C83",
+  "am_specrtntax": 0,
+  "am_incomrtntax": 0.0,
+  "am_addrtntax": 0
+ },
+ {
+  "am_totincom": 0.0,
+  "num_incompay": 0.0,
+  "cd_srctax": "C84",
+  "am_specrtntax": 0,
+  "am_incomrtntax": 0.0,
+  "am_addrtntax": 0
+ },
+ {
+  "am_totincom": 0.0,
+  "num_incompay": 0.0,
+  "cd_srctax": "C85",
+  "am_specrtntax": 0,
+  "am_incomrtntax": 0.0,
+  "am_addrtntax": 0
+ },
+ {
+  "am_totincom": 0.0,
+  "num_incompay": 0.0,
+  "cd_srctax": "C86",
+  "am_specrtntax": 0,
+  "am_incomrtntax": 0.0,
+  "am_addrtntax": 0
+ },
+ {
+  "am_totincom": 0.0,
+  "num_incompay": 0.0,
+  "cd_srctax": "C87",
+  "am_specrtntax": 0,
+  "am_incomrtntax": 0.0,
+  "am_addrtntax": 0
+ },
+ {
+  "am_totincom": 0.0,
+  "num_incompay": 0.0,
+  "cd_srctax": "C89",
+  "am_specrtntax": 0,
+  "am_incomrtntax": 0.0,
+  "am_addrtntax": 0
+ },
+ {
+  "am_totincom": 0.0,
+  "num_incompay": 0.0,
+  "cd_srctax": "C88",
+  "am_specrtntax": 0,
+  "am_incomrtntax": 0.0,
+  "am_addrtntax": 0
+ },
+ {
+  "am_totincom": 27586200.0,
+  "num_incompay": 1.0,
+  "cd_srctax": "C90",
+  "am_specrtntax": 0,
+  "am_incomrtntax": 6896550.0,
+  "am_addrtntax": 0
+ }
+]

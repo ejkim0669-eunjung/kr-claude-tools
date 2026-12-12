@@ -1,0 +1,5 @@
+exec(open(os.path.join(HERE,"lib.py"),encoding="utf-8").read())
+print(dlg())
+sa.mouse.click(1016, 673); sa.wait_for_timeout(400)
+print(ev("()=>{const e=document.activeElement;return [e.tagName,e.className]}"))
+sa.keyboard.insert_text("비영업"); sa.wait_for_timeout(1500)

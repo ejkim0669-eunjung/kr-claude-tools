@@ -1,0 +1,46 @@
+BUTTON||btn btn_new_space|(주)도화구조
+INPUT|gnb_search||메뉴명을 입력해주세요.(F10)
+BUTTON||input_searchbtn|검색
+BUTTON||btn btn_weai3 btn_weai3--ani |ONE AI
+BUTTON||btn btn_mymenu|마이메뉴
+BUTTON||btn btn_notifi|알림
+BUTTON||btn btn_skypoint|SKY 포인트
+BUTTON||btn btn_helpu|이용가이드
+BUTTON||btn btn_orgz|조직도
+BUTTON||btn btn_webot v2|WE봇
+BUTTON||btn btn_userprofile|역삼세무회계 책임
+BUTTON|allmenu|WSC_LUXButton|
+BUTTON|print|WSC_LUXButton|
+BUTTON|delete|WSC_LUXButton|
+BUTTON|calc|WSC_LUXButton|
+BUTTON|collect|WSC_LUXButton|
+BUTTON||WSC_LUXButton|전체
+BUTTON||WSC_LUXButton|사원별
+BUTTON||WSC_LUXButton|부서별
+BUTTON||WSC_LUXButton|직급별
+BUTTON||WSC_LUXButton|직종별
+BUTTON||WSC_LUXButton|현장별
+SPAN||fakeinput|2026.01
+DIV||fakebutton|달력 열기
+SPAN||fakeinput|2026.12
+DIV||fakebutton|달력 열기
+SPAN||fakeinput placeholder ellipsis|직원명으로 검색
+BUTTON||WSC_LUXButton|
+INPUT||LSinput|
+BUTTON||WSC_LUXButton|
+SPAN||fakeinput placeholder ellipsis|수당코드, 수당명으로 검색
+BUTTON||WSC_LUXButton|
+INPUT||LSinput|
+BUTTON||WSC_LUXButton|
+SPAN||fakeinput|0. 코드순
+DIV||fakebutton|리스트 열기
+INPUT||LSinput|
+BUTTON||LSbutton|리스트 열기
+SPAN||fakeinput|0. 귀속기준
+DIV||fakebutton|리스트 열기
+INPUT||LSinput|
+BUTTON||LSbutton|리스트 열기
+BUTTON||LUX_basic_btn Default basic|조회
+INPUT|Grid2_line||***1-da*&23%^1//+)(lu%v\3d!#~`
+INPUT|Grid3_line||***1-da*&23%^1//+)(lu%v\3d!#~`
+BUTTON|toggle|WSC_LUXButton|

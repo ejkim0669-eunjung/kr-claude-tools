@@ -1,0 +1,62 @@
+09:30:44 기록 시작 → C:\hometax-axtax\debug_explore\시연_에이블_여신카드_1211_093044
+09:30:44 [화면] https://www.wehago.com/#/main
+09:32:34 [click] {'ev': 'click', 'x': 396, 'y': 440, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '회계'}}  frame=https://www.wehago.com/#/main
+09:32:36   → 캡처 001.png
+09:32:36 [화면] https://smarta.wehago.com/#/smarta/account?wehagoT&cNum=11246038&taxNum=1080625&taxAccounts=2&taxDate=2026010120261231&yn_private=0
+09:32:36 [요청] POST https://api.wehago.com/smarta/common/xmlconf/
+09:32:41 [요청] POST https://www.google-analytics.com/g/collect
+09:32:41 [click] {'ev': 'click', 'x': 308, 'y': 193, 'el': {'tag': 'A', 'id': 'menu_1', 'cls': '', 'text': '자동전표 수집 및 미처리 현황'}}  frame=https://smarta.wehago.com/#/smarta/account
+09:32:43   → 캡처 002.png
+09:32:45 [click] {'ev': 'click', 'x': 753, 'y': 508, 'el': {'tag': 'A', 'id': '', 'cls': 'data_svc_card', 'text': '신용카드 수집한 데이터가 없습니다. 매출 0건 오류 확인'}}  frame=https://smarta.wehago.com/#/smarta/account
+09:32:47   → 캡처 003.png
+09:32:47 [화면] https://smarta.wehago.com/#/smarta/account/SAAC0105?sao&cno=11246038&cd_com=biz202512110145067&gisu=2&yminsa=2026&searchData=2026010120261231&color=#2656C5&comp
+09:32:48 [click] {'ev': 'click', 'x': 788, 'y': 425, 'el': {'tag': 'BUTTON', 'id': 'confirm', 'cls': 'WSC_LUXButton', 'text': '확인'}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+09:32:49   → 캡처 004.png
+09:32:50 [click] {'ev': 'click', 'x': 1006, 'y': 77, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'WSC_LUXButton', 'text': '신용카드(매출) 내역 수집'}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+09:32:50 [요청] POST https://www.google-analytics.com/g/collect
+09:32:51   → 캡처 005.png
+09:32:55 [click] {'ev': 'click', 'x': 746, 'y': 573, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn SAOverConfirm basic', 'text': '자료수집하기'}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+09:32:56   → 캡처 006.png
+09:32:57 [click] {'ev': 'click', 'x': 800, 'y': 426, 'el': {'tag': 'BUTTON', 'id': 'confirm', 'cls': 'WSC_LUXButton', 'text': '확인'}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+09:32:58   → 캡처 007.png
+09:34:54 [click] {'ev': 'click', 'x': 998, 'y': 81, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'WSC_LUXButton', 'text': '신용카드(매출) 내역 수집'}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+09:34:56   → 캡처 008.png
+09:34:56 [click] {'ev': 'click', 'x': 778, 'y': 294, 'el': {'tag': 'SPAN', 'id': '', 'cls': 'fakeinput', 'text': '2026.12.11'}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+09:34:57   → 캡처 009.png
+09:34:59 [click] {'ev': 'click', 'x': 739, 'y': 575, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn SAOverConfirm basic', 'text': '자료수집하기'}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+09:35:00   → 캡처 010.png
+09:35:00 [click] {'ev': 'click', 'x': 796, 'y': 425, 'el': {'tag': 'BUTTON', 'id': 'confirm', 'cls': 'WSC_LUXButton', 'text': '확인'}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+09:35:01   → 캡처 011.png
+09:39:41 [click] {'ev': 'click', 'x': 143, 'y': 197, 'el': {'tag': 'DIV', 'id': '', 'cls': 'inquiryarea_top fluid clearfix', 'text': '기간 2026.12.01 달력 열기 ~ 2026.12.11 달력 열기 구'}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+09:39:42   → 캡처 012.png
+09:39:43 [click] {'ev': 'click', 'x': 148, 'y': 187, 'el': {'tag': 'SPAN', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+09:39:43 [click] {'ev': 'click', 'x': 133, 'y': 221, 'el': {'tag': 'LI', 'id': '', 'cls': '', 'text': '전체'}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+09:39:43 [요청] POST https://api.wehago.com/smarta/saac0105/5/
+09:39:44   → 캡처 013.png
+09:39:44 [click] {'ev': 'click', 'x': 184, 'y': 437, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'WSC_LUXButton', 'text': '확인'}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+09:39:45   → 캡처 014.png
+09:39:46 [click] {'ev': 'click', 'x': 772, 'y': 427, 'el': {'tag': 'BUTTON', 'id': 'confirm', 'cls': 'WSC_LUXButton', 'text': '확인'}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+09:39:47   → 캡처 015.png
+09:39:48 [click] {'ev': 'click', 'x': 133, 'y': 145, 'el': {'tag': 'SPAN', 'id': '', 'cls': 'fakeinput', 'text': '2026.12.01'}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+09:39:49   → 캡처 016.png
+09:39:49 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+09:39:50 [click] {'ev': 'click', 'x': 138, 'y': 146, 'el': {'tag': 'SPAN', 'id': '', 'cls': 'fakeinput', 'text': '2026.10.01'}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+09:39:51   → 캡처 017.png
+09:39:51 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+09:39:51 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+09:39:51 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'DIV', 'id': '', 'cls': 'fake_inputbox', 'text': '2026.12.11 달력 열기'}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+09:39:51 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': 'InOutGubun', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+09:39:52 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': 'DataType', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+09:39:53 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': 'DateType', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+09:39:53 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+09:39:55 [click] {'ev': 'click', 'x': 140, 'y': 273, 'el': {'tag': 'LABEL', 'id': '', 'cls': '', 'text': '전표확정'}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+09:39:56 [요청] POST https://api.wehago.com/smarta/saac0105/5/
+09:39:56   → 캡처 018.png
+09:39:57 [click] {'ev': 'click', 'x': 178, 'y': 427, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'WSC_LUXButton', 'text': '확인'}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+09:39:58   → 캡처 019.png
+09:39:58 [요청] POST https://api.wehago.com/smarta/saac0105/5/
+09:39:58 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'BUTTON', 'id': 'confirm', 'cls': 'WSC_LUXButton', 'text': '확인'}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+09:39:58 [click] {'ev': 'click', 'x': 1222, 'y': 144, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic grey', 'text': '조회'}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+09:39:59   → 캡처 020.png
+09:39:59 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'BUTTON', 'id': 'confirm', 'cls': 'WSC_LUXButton', 'text': '확인'}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+09:40:07 STOP 파일 — 기록 끝

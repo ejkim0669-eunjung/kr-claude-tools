@@ -1,0 +1,57 @@
+{
+ "grp2": [
+  {
+   "ty_total": "TOTAL1",
+   "am_inhabit": 689650.0,
+   "am_corp": 6896550.0,
+   "am_farm": 0.0,
+   "am_income": 0.0,
+   "am_sum": 7586200.0,
+   "cnt": 1,
+   "am_pay": 27586200.0
+  },
+  {
+   "ty_total": "TOTAL2",
+   "am_inhabit": 0.0,
+   "am_corp": 0.0,
+   "am_farm": 0.0,
+   "am_income": 0.0,
+   "am_sum": 0.0,
+   "cnt": 0,
+   "am_pay": 0.0
+  },
+  {
+   "ty_total": "TOTAL3",
+   "am_inhabit": 689650.0,
+   "am_corp": 6896550.0,
+   "am_farm": 0.0,
+   "am_income": 0.0,
+   "am_sum": 7586200.0,
+   "cnt": 1,
+   "am_pay": 27586200.0
+  }
+ ],
+ "grp1": [
+  {
+   "dt_modify": "2026-12-07T14:05:12.227",
+   "dd_pay": "16",
+   "key_etempinsub": 2,
+   "am_pay": 27586200.0,
+   "am_farm": 0.0,
+   "nm_ctrld": null,
+   "dt_paybegin": null,
+   "am_sum": 7586200.0,
+   "rt_interest": 4.6,
+   "am_inhabit": 689650.0,
+   "id_modify": "tax5661451",
+   "rt_tax": 25.0,
+   "dt_payend": null,
+   "ym_pay": "202611",
+   "ym_rvrs": "202611",
+   "am_income": 0.0,
+   "am_corp": 6896550.0,
+   "ty_datachg": 0,
+   "cd_bondintr": null
+  }
+ ]
+}

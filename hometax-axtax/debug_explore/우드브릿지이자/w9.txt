@@ -1,0 +1,4 @@
+창: []
+A50 {'cd_srctax': 'A50'}
+A80 {'cd_srctax': 'A80', 'num_incompay': 1, 'am_totincom': 27586200, 'am_incomrtntax': 6896550, 'am_incomaddtax': 6896550}
+A99 {'cd_srctax': 'A99', 'num_incompay': 1, 'am_totincom': 27586200, 'am_incomrtntax': 6896550, 'am_incomaddtax': 6896550}

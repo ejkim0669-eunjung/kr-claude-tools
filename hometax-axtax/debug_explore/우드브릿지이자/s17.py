@@ -1,0 +1,6 @@
+exec(open(os.path.join(HERE,"lib.py"),encoding="utf-8").read())
+sa.mouse.click(1180, 502); sa.wait_for_timeout(800)
+opt = sa.get_by_text("0. 법인", exact=True).locator("visible=true")
+print("보기 수:", opt.count())
+if opt.count() == 1: opt.click(); sa.wait_for_timeout(1500)
+print("창:", dlg()); print(rows()[1])

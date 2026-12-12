@@ -1,0 +1,10 @@
+09:30:17 기록 시작 → C:\hometax-axtax\debug_explore\시연_에이블_여신카드_1211_093016
+09:30:17 [화면] https://www.wehago.com/#/main
+09:30:17 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:30:17 [change] {'ev': 'change', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}, 'val': '입력됨'}  frame=https://www.wehago.com/#/main
+09:30:17 [click] {'ev': 'click', 'x': 401, 'y': 439, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '회계'}}  frame=https://www.wehago.com/#/main
+09:30:17 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+09:30:17 [click] {'ev': 'click', 'x': 401, 'y': 439, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '회계'}}  frame=https://www.wehago.com/#/main
+09:30:20   → 캡처 001.png
+09:30:20 [화면] https://smarta.wehago.com/#/smarta/account?wehagoT&cNum=11246038&taxNum=1080625&taxAccounts=2&taxDate=2026010120261231&yn_private=0
+09:30:23 ★비밀번호 칸 감지 — 기록을 멈춥니다. 로그인·인증은 사람이 하세요.

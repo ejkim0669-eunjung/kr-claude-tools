@@ -1,0 +1,8 @@
+exec(open(os.path.join(HERE,"lib.py"),encoding="utf-8").read())
+sp = sa.locator("span.fakeinput:visible", has_text="1. 개인")
+print("칸 수:", sp.count())
+sp.first.locator("xpath=..").locator("div.fakebutton").first.click(); sa.wait_for_timeout(700)
+a = sa.locator("a:visible", has_text="0. 법인"); print("보기:", a.count())
+a.first.click(); sa.wait_for_timeout(1500)
+print("창:", dlg()); print(rows()[1])
+print(sa.locator("span.fakeinput:visible").all_inner_texts()[:10])

@@ -1,0 +1,23 @@
+{
+ "grp2": [
+  {
+   "yn_close": 0,
+   "yn_editlock": 0,
+   "dt_modify": "2026-12-07T14:03:43.692",
+   "id_modify": "tax5661451"
+  }
+ ],
+ "grp1": [
+  {
+   "nm_krname": "가든뷰인베스트먼트 유한회사",
+   "yn_for": "0",
+   "no_social": "1101140297778",
+   "nm_for": "내",
+   "yn_corp": "0",
+   "nm_income": "비영업대금의 이익",
+   "yn_resident": "0",
+   "cd_income": "122 ",
+   "cd_etemp": "0000000002"
+  }
+ ]
+}

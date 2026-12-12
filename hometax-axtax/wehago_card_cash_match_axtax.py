@@ -192,7 +192,18 @@ def read_tonghap(folder, tmp):
     return {"cond": cond, "kind": kind, "card": after("사업용신용카드", 0), "cash": after("현금영수증", 1)}
 
 
-def query_wehago(ctx, main, biz):
+def pick_quick(main, label, name=None):
+    """검색 결과 '회계'/'급여' 버튼. 같은 사업자번호에 회사가 여럿(예: 재단 + 비영리 사업장)이면 카드 글자에 name 이 든 것 하나."""
+    btn = main.locator("button.btn_quick:visible", has_text=label)
+    if btn.count() > 1 and name:
+        hit = [i for i in range(btn.count()) if name in btn.nth(i).evaluate(
+            "b => { let e = b; for (let k = 0; k < 6 && e.innerText.length < 40; k++) e = e.parentElement; return e.innerText.split('\\n')[0]; }")]
+        if len(hit) == 1:
+            return btn.nth(hit[0])
+    return btn
+
+
+def query_wehago(ctx, main, biz, name=None):
     if main.locator("input[type=password]").count():
         raise SystemExit("위하고 로그인 화면 — 멈춤 (사람이 로그인)")
     promo = main.locator("button.mainDialog2__close:visible")
@@ -203,7 +214,7 @@ def query_wehago(ctx, main, biz):
     box.fill(biz)
     box.press("Enter")
     main.wait_for_timeout(3000)
-    btn = main.locator("button.btn_quick:visible", has_text="회계")
+    btn = pick_quick(main, "회계", name)
     if btn.count() != 1:
         raise Fail(f"위하고 검색 결과 '회계' 버튼 {btn.count()}개")
     with ctx.expect_page(timeout=20000) as np:

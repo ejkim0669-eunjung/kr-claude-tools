@@ -153,10 +153,14 @@ def positions(detail):
 
 def fix_code(sa, side, row, old, new):
     """Code 칸을 눌러 편집칸 값이 old 인지 확인한 뒤에만 new 를 넣고 Enter → PUT 저장 응답 확인."""
-    sa.mouse.click(CODE_X[side], CODE_Y0 + ROW_H * row); sa.wait_for_timeout(1000)
-    el = sa.evaluate("() => { const e = document.activeElement; return {tag: e.tagName, id: e.id, type: e.type || '', v: e.tagName === 'INPUT' && e.type !== 'password' ? e.value : null}; }")
+    # 첫 줄 Code 칸을 눌러 그 표를 잡고, 그리드 기능으로 row 줄로 옮긴다 (줄이 많으면 아래 줄은 표 밖으로 스크롤돼 좌표로 못 누름, 2026-12-07 도화구조)
+    sa.mouse.click(CODE_X[side], CODE_Y0); sa.wait_for_timeout(1000)
+    sa.evaluate(f"""() => {{ const g = Grids.getActiveGrid(), col = g.getCurrent().column; g.cancel();
+        g.setCurrent({{itemIndex: {row}, column: col}}); g.showEditor(); }}"""); sa.wait_for_timeout(800)
+    el =sa.evaluate("() => { const e = document.activeElement; return {tag: e.tagName, id: e.id, type: e.type || '', v: e.tagName === 'INPUT' && e.type !== 'password' ? e.value : null}; }")
     if el["tag"] != "INPUT" or (el["v"] or "").strip() != old:
-        raise Fail(f"Code 칸 편집 확인 실패 ({el['tag']} {el['id']}, 값이 {old} 아님) — 아무것도 안 씀")
+        sa.screenshot(path=os.path.join(os.path.dirname(os.path.abspath(__file__)), "debug_explore", "전표추가", "code_fail.png"))
+        raise Fail(f"Code 칸 편집 확인 실패 ({el['tag']} {el['id']}, 값 {el['v']!r} ≠ {old}) — 아무것도 안 씀")
     sa.keyboard.press("Control+A"); sa.keyboard.type(new, delay=80)
     sa.wait_for_timeout(1500)   # 추천 목록(코드 계정명)이 뜬 뒤에 Enter 해야 저장된다 (바로 Enter 는 PUT 안 나감, 2026-12-04 확인)
     with sa.expect_response(lambda x: "/swsa0106/" in x.url and x.request.method == "PUT", timeout=15000) as rr:

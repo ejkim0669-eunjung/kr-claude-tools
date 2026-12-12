@@ -1,0 +1,3 @@
+am_pay: 입력칸='27,586,200' → 다음칸=rt_tax 창=[]
+rt_tax: 입력칸='25' → 다음칸=am_corp 창=[]
+{'am_pay': 27586200, 'rt_tax': 25, 'am_income': 0, 'am_corp': 6896550, 'am_inhabit': 689650, 'am_farm': None, 'am_sum': 7586200, 'rt_interest': None}

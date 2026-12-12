@@ -1,0 +1,5 @@
+exec(open(os.path.join(HERE,"lib.py"),encoding="utf-8").read())
+print("칸:", cur())
+sa.keyboard.press("F2"); sa.wait_for_timeout(2000); print(dlg())
+print(ev("()=>Object.keys(Grids)"))
+print(ev("()=>{const out=[];for(const k of Object.keys(Grids)){try{const g=Grids[k];if(g&&g.getDataProvider){const d=g.getDataProvider();out.push([k,d.getRowCount()])}}catch(e){}}return out}"))

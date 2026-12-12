@@ -1,0 +1,811 @@
+{
+ "grp2": [
+  {
+   "cd_env": 11,
+   "choice": "0"
+  },
+  {
+   "cd_env": 13,
+   "choice": "0"
+  },
+  {
+   "cd_env": 17,
+   "choice": "1"
+  },
+  {
+   "cd_env": 42,
+   "choice": "1"
+  },
+  {
+   "cd_env": 45,
+   "choice": "2"
+  },
+  {
+   "cd_env": 48,
+   "choice": "0"
+  },
+  {
+   "cd_env": 49,
+   "choice": "0"
+  },
+  {
+   "cd_env": 50,
+   "choice": "1"
+  },
+  {
+   "cd_env": 51,
+   "choice": "1"
+  },
+  {
+   "cd_env": 52,
+   "choice": "0"
+  },
+  {
+   "cd_env": 53,
+   "choice": "1"
+  },
+  {
+   "cd_env": 54,
+   "choice": "2"
+  },
+  {
+   "cd_env": 55,
+   "choice": "1"
+  },
+  {
+   "cd_env": 56,
+   "choice": "1"
+  },
+  {
+   "cd_env": 57,
+   "choice": "1"
+  },
+  {
+   "cd_env": 58,
+   "choice": "1"
+  },
+  {
+   "cd_env": 59,
+   "choice": "1"
+  },
+  {
+   "cd_env": 60,
+   "choice": "0"
+  },
+  {
+   "cd_env": 61,
+   "choice": "0"
+  },
+  {
+   "cd_env": 62,
+   "choice": "0"
+  },
+  {
+   "cd_env": 63,
+   "choice": "2"
+  },
+  {
+   "cd_env": 64,
+   "choice": "1"
+  },
+  {
+   "cd_env": 65,
+   "choice": "1"
+  },
+  {
+   "cd_env": 66,
+   "choice": "1"
+  },
+  {
+   "cd_env": 68,
+   "choice": "1"
+  },
+  {
+   "cd_env": 70,
+   "choice": "0"
+  },
+  {
+   "cd_env": 71,
+   "choice": "0"
+  },
+  {
+   "cd_env": 72,
+   "choice": "1"
+  },
+  {
+   "cd_env": 73,
+   "choice": "1"
+  },
+  {
+   "cd_env": 101,
+   "choice": "1"
+  },
+  {
+   "cd_env": 102,
+   "choice": "0"
+  },
+  {
+   "cd_env": 103,
+   "choice": "1"
+  },
+  {
+   "cd_env": 104,
+   "choice": "1"
+  },
+  {
+   "cd_env": 105,
+   "choice": "1"
+  },
+  {
+   "cd_env": 108,
+   "choice": ""
+  },
+  {
+   "cd_env": 109,
+   "choice": "0"
+  },
+  {
+   "cd_env": 110,
+   "choice": "1"
+  },
+  {
+   "cd_env": 129,
+   "choice": ""
+  },
+  {
+   "cd_env": 1001,
+   "choice": "6"
+  },
+  {
+   "cd_env": 1002,
+   "choice": "6"
+  },
+  {
+   "cd_env": 128,
+   "choice": "0"
+  },
+  {
+   "cd_env": 131,
+   "choice": "0"
+  },
+  {
+   "cd_env": 127,
+   "choice": ""
+  },
+  {
+   "cd_env": 151,
+   "choice": "0"
+  },
+  {
+   "cd_env": 1009,
+   "choice": "0"
+  },
+  {
+   "cd_env": 41,
+   "choice": "1"
+  },
+  {
+   "cd_env": 43,
+   "choice": "2"
+  },
+  {
+   "cd_env": 44,
+   "choice": "1"
+  },
+  {
+   "cd_env": 67,
+   "choice": "0"
+  },
+  {
+   "cd_env": 69,
+   "choice": "1"
+  },
+  {
+   "cd_env": 123,
+   "choice": "0"
+  }
+ ],
+ "grp1": [
+  {
+   "cd_env": 1,
+   "choice": "0"
+  },
+  {
+   "cd_env": 2,
+   "choice": "0"
+  },
+  {
+   "cd_env": 3,
+   "choice": "0"
+  },
+  {
+   "cd_env": 4,
+   "choice": "1"
+  },
+  {
+   "cd_env": 5,
+   "choice": "1"
+  },
+  {
+   "cd_env": 6,
+   "choice": "3"
+  },
+  {
+   "cd_env": 7,
+   "choice": "2"
+  },
+  {
+   "cd_env": 8,
+   "choice": "2"
+  },
+  {
+   "cd_env": 9,
+   "choice": "2"
+  },
+  {
+   "cd_env": 10,
+   "choice": "2"
+  },
+  {
+   "cd_env": 11,
+   "choice": "0"
+  },
+  {
+   "cd_env": 12,
+   "choice": "0"
+  },
+  {
+   "cd_env": 13,
+   "choice": "0"
+  },
+  {
+   "cd_env": 14,
+   "choice": "0"
+  },
+  {
+   "cd_env": 15,
+   "choice": "1"
+  },
+  {
+   "cd_env": 16,
+   "choice": "2"
+  },
+  {
+   "cd_env": 19,
+   "choice": "40100"
+  },
+  {
+   "cd_env": 20,
+   "choice": "10800"
+  },
+  {
+   "cd_env": 21,
+   "choice": "14600"
+  },
+  {
+   "cd_env": 22,
+   "choice": "25100"
+  },
+  {
+   "cd_env": 23,
+   "choice": "1"
+  },
+  {
+   "cd_env": 24,
+   "choice": "0"
+  },
+  {
+   "cd_env": 25,
+   "choice": "2"
+  },
+  {
+   "cd_env": 26,
+   "choice": "0"
+  },
+  {
+   "cd_env": 27,
+   "choice": "0"
+  },
+  {
+   "cd_env": 28,
+   "choice": "40400"
+  },
+  {
+   "cd_env": 29,
+   "choice": "10800"
+  },
+  {
+   "cd_env": 30,
+   "choice": "15300"
+  },
+  {
+   "cd_env": 31,
+   "choice": "25100"
+  },
+  {
+   "cd_env": 32,
+   "choice": null
+  },
+  {
+   "cd_env": 34,
+   "choice": null
+  },
+  {
+   "cd_env": 35,
+   "choice": null
+  },
+  {
+   "cd_env": 36,
+   "choice": null
+  },
+  {
+   "cd_env": 37,
+   "choice": null
+  },
+  {
+   "cd_env": 38,
+   "choice": null
+  },
+  {
+   "cd_env": 39,
+   "choice": null
+  },
+  {
+   "cd_env": 40,
+   "choice": null
+  },
+  {
+   "cd_env": 66,
+   "choice": "0"
+  },
+  {
+   "cd_env": 67,
+   "choice": "0"
+  },
+  {
+   "cd_env": 68,
+   "choice": "0"
+  },
+  {
+   "cd_env": 69,
+   "choice": "0"
+  },
+  {
+   "cd_env": 70,
+   "choice": "12000"
+  },
+  {
+   "cd_env": 71,
+   "choice": "25300"
+  },
+  {
+   "cd_env": 72,
+   "choice": "0"
+  },
+  {
+   "cd_env": 73,
+   "choice": "1"
+  },
+  {
+   "cd_env": 74,
+   "choice": "임대주택자산"
+  },
+  {
+   "cd_env": 75,
+   "choice": "1"
+  },
+  {
+   "cd_env": 76,
+   "choice": "0"
+  },
+  {
+   "cd_env": 77,
+   "choice": "1"
+  },
+  {
+   "cd_env": 78,
+   "choice": "0"
+  },
+  {
+   "cd_env": 79,
+   "choice": "0"
+  },
+  {
+   "cd_env": 80,
+   "choice": "1"
+  },
+  {
+   "cd_env": 81,
+   "choice": "0"
+  },
+  {
+   "cd_env": 82,
+   "choice": "1"
+  },
+  {
+   "cd_env": 83,
+   "choice": "0"
+  },
+  {
+   "cd_env": 84,
+   "choice": "0"
+  },
+  {
+   "cd_env": 85,
+   "choice": "0"
+  },
+  {
+   "cd_env": 87,
+   "choice": "0"
+  },
+  {
+   "cd_env": 88,
+   "choice": "2"
+  },
+  {
+   "cd_env": 89,
+   "choice": "1"
+  },
+  {
+   "cd_env": 90,
+   "choice": "2"
+  },
+  {
+   "cd_env": 91,
+   "choice": "1"
+  },
+  {
+   "cd_env": 92,
+   "choice": "0"
+  },
+  {
+   "cd_env": 93,
+   "choice": "6"
+  },
+  {
+   "cd_env": 94,
+   "choice": "1"
+  },
+  {
+   "cd_env": 95,
+   "choice": "0"
+  },
+  {
+   "cd_env": 96,
+   "choice": "0"
+  },
+  {
+   "cd_env": 97,
+   "choice": null
+  },
+  {
+   "cd_env": 98,
+   "choice": null
+  },
+  {
+   "cd_env": 99,
+   "choice": null
+  },
+  {
+   "cd_env": 100,
+   "choice": null
+  },
+  {
+   "cd_env": 101,
+   "choice": null
+  },
+  {
+   "cd_env": 102,
+   "choice": null
+  },
+  {
+   "cd_env": 103,
+   "choice": "0"
+  },
+  {
+   "cd_env": 104,
+   "choice": "1"
+  },
+  {
+   "cd_env": 105,
+   "choice": "0"
+  },
+  {
+   "cd_env": 106,
+   "choice": "0"
+  },
+  {
+   "cd_env": 107,
+   "choice": "0"
+  },
+  {
+   "cd_env": 108,
+   "choice": "0"
+  },
+  {
+   "cd_env": 109,
+   "choice": null
+  },
+  {
+   "cd_env": 110,
+   "choice": "1"
+  },
+  {
+   "cd_env": 111,
+   "choice": "2"
+  },
+  {
+   "cd_env": 112,
+   "choice": "년월일 Text 저장"
+  },
+  {
+   "cd_env": 113,
+   "choice": "년월 Text 저장"
+  },
+  {
+   "cd_env": 117,
+   "choice": "0"
+  },
+  {
+   "cd_env": 118,
+   "choice": "4"
+  },
+  {
+   "cd_env": 119,
+   "choice": "2"
+  },
+  {
+   "cd_env": 121,
+   "choice": "1"
+  },
+  {
+   "cd_env": 122,
+   "choice": ""
+  },
+  {
+   "cd_env": 123,
+   "choice": "1"
+  },
+  {
+   "cd_env": 124,
+   "choice": "1"
+  },
+  {
+   "cd_env": 126,
+   "choice": "1"
+  },
+  {
+   "cd_env": 127,
+   "choice": "0"
+  },
+  {
+   "cd_env": 128,
+   "choice": null
+  },
+  {
+   "cd_env": 129,
+   "choice": "0"
+  },
+  {
+   "cd_env": 130,
+   "choice": "1"
+  },
+  {
+   "cd_env": 131,
+   "choice": "0"
+  },
+  {
+   "cd_env": 133,
+   "choice": "0"
+  },
+  {
+   "cd_env": 134,
+   "choice": "0"
+  },
+  {
+   "cd_env": 141,
+   "choice": "0"
+  },
+  {
+   "cd_env": 142,
+   "choice": "0"
+  },
+  {
+   "cd_env": 143,
+   "choice": "0"
+  },
+  {
+   "cd_env": 501,
+   "choice": "1"
+  },
+  {
+   "cd_env": 502,
+   "choice": "1"
+  },
+  {
+   "cd_env": 503,
+   "choice": ""
+  },
+  {
+   "cd_env": 504,
+   "choice": "1"
+  },
+  {
+   "cd_env": 505,
+   "choice": "1"
+  },
+  {
+   "cd_env": 506,
+   "choice": "1"
+  },
+  {
+   "cd_env": 507,
+   "choice": "3"
+  },
+  {
+   "cd_env": 508,
+   "choice": "1"
+  },
+  {
+   "cd_env": 509,
+   "choice": "2"
+  },
+  {
+   "cd_env": 510,
+   "choice": "2"
+  },
+  {
+   "cd_env": 1001,
+   "choice": "0"
+  },
+  {
+   "cd_env": 1002,
+   "choice": "0"
+  },
+  {
+   "cd_env": 1003,
+   "choice": "4"
+  },
+  {
+   "cd_env": 1004,
+   "choice": "4"
+  },
+  {
+   "cd_env": 1005,
+   "choice": "4"
+  },
+  {
+   "cd_env": 1006,
+   "choice": "6"
+  },
+  {
+   "cd_env": 1007,
+   "choice": "4"
+  },
+  {
+   "cd_env": 1008,
+   "choice": "0"
+  },
+  {
+   "cd_env": 1009,
+   "choice": "0"
+  },
+  {
+   "cd_env": 1026,
+   "choice": "0"
+  },
+  {
+   "cd_env": 1010,
+   "choice": "1"
+  },
+  {
+   "cd_env": 1012,
+   "choice": "0"
+  },
+  {
+   "cd_env": 1013,
+   "choice": "0"
+  },
+  {
+   "cd_env": 1014,
+   "choice": "2"
+  },
+  {
+   "cd_env": 1015,
+   "choice": "0"
+  },
+  {
+   "cd_env": 1016,
+   "choice": "0"
+  },
+  {
+   "cd_env": 1017,
+   "choice": "0"
+  },
+  {
+   "cd_env": 1019,
+   "choice": "0"
+  },
+  {
+   "cd_env": 1020,
+   "choice": "1"
+  },
+  {
+   "cd_env": 1023,
+   "choice": "1"
+  },
+  {
+   "cd_env": 144,
+   "choice": "0"
+  },
+  {
+   "cd_env": 1018,
+   "choice": "1"
+  },
+  {
+   "cd_env": 523,
+   "choice": "1"
+  },
+  {
+   "cd_env": 1034,
+   "choice": "0"
+  },
+  {
+   "cd_env": 1035,
+   "choice": "1"
+  },
+  {
+   "cd_env": 1040,
+   "choice": "1"
+  },
+  {
+   "cd_env": 1041,
+   "choice": "0"
+  },
+  {
+   "cd_env": 1042,
+   "choice": "1"
+  },
+  {
+   "cd_env": 1025,
+   "choice": "0"
+  },
+  {
+   "cd_env": 33,
+   "choice": "1"
+  },
+  {
+   "cd_env": 137,
+   "choice": "1"
+  },
+  {
+   "cd_env": 138,
+   "choice": "1"
+  },
+  {
+   "cd_env": 139,
+   "choice": "0"
+  },
+  {
+   "cd_env": 1014,
+   "choice": "2"
+  },
+  {
+   "cd_env": 1030,
+   "choice": "0"
+  },
+  {
+   "cd_env": 1031,
+   "choice": "0"
+  },
+  {
+   "cd_env": 1037,
+   "choice": "1"
+  },
+  {
+   "cd_env": 1039,
+   "choice": "1"
+  }
+ ],
+ "grp3": []
+}

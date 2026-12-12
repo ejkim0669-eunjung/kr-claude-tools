@@ -1,0 +1,5 @@
+sa.mouse.click(226, 258); sa.wait_for_timeout(500)
+sa.keyboard.type("가든뷰인베스트먼트 유한회사", delay=30); sa.wait_for_timeout(300)
+sa.keyboard.press("Enter"); sa.wait_for_timeout(1500)
+d = sa.locator(".WSC_LUXDialog:visible, .WSC_LUXDraggableDialog:visible")
+print("창:", [t[:150].replace("\n"," / ") for t in d.all_inner_texts()])

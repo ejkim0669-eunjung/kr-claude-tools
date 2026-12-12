@@ -1,0 +1,159 @@
+{
+ "n": 15,
+ "st": [
+  "none",
+  "none",
+  "none",
+  "none",
+  "none",
+  "none",
+  "none",
+  "none",
+  "none",
+  "none",
+  "none",
+  "none",
+  "none",
+  "none",
+  "created"
+ ],
+ "cols": [
+  [
+   "slipcolorCopy",
+   "slipcolorCopy",
+   " "
+  ],
+  [
+   "year",
+   "year",
+   "년"
+  ],
+  [
+   "month",
+   "month",
+   "월"
+  ],
+  [
+   "day",
+   "day",
+   "일"
+  ],
+  [
+   "cd_trade",
+   "cd_trade",
+   "Code"
+  ],
+  [
+   "nm_trade",
+   "nm_trade",
+   "거래처"
+  ],
+  [
+   "ty_gubn",
+   "ty_gubn",
+   "구분"
+  ],
+  [
+   "cd_remark",
+   "cd_remark",
+   "Code"
+  ],
+  [
+   "nm_remark",
+   "nm_remark",
+   "적요"
+  ],
+  [
+   "cd_acctit",
+   "cd_acctit",
+   "Code"
+  ],
+  [
+   "nm_acctit",
+   "nm_acctit",
+   "계정과목"
+  ],
+  [
+   "mn_bungae1",
+   "mn_bungae1",
+   "차변(출금)"
+  ],
+  [
+   "mn_bungae2",
+   "mn_bungae2",
+   "대변(입금)"
+  ],
+  [
+   "gj_gubun",
+   "gj_gubun",
+   "관리"
+  ]
+ ],
+ "last": {
+  "sq_acttax2": null,
+  "no_acct": null,
+  "slipcolorCopy": null,
+  "slipcolor": null,
+  "da_date": null,
+  "year": 2026,
+  "month": null,
+  "day": null,
+  "cd_trade": null,
+  "nm_trade": null,
+  "cd_remark": null,
+  "nm_remark": null,
+  "ty_gubn": null,
+  "cd_acctit": null,
+  "key_acctit": null,
+  "nm_acctit": null,
+  "mn_bungae1": null,
+  "mn_bungae2": null,
+  "mn_bungae": null,
+  "mn_bal": null,
+  "cd_dept": null,
+  "nm_dept": null,
+  "cd_emp": null,
+  "nm_krname": null,
+  "cd_field": null,
+  "nm_field": null,
+  "cd_finance": null,
+  "nm_finance": null,
+  "cd_pjt": null,
+  "nm_project": null,
+  "cd_jepum": null,
+  "nm_jepum": null,
+  "yn_card": null,
+  "nm_cardgb": null,
+  "nm_reason": null,
+  "cd_bjoh": null,
+  "gj_gubun": null,
+  "nm_bjoh": null,
+  "yn_use": null,
+  "ty_copy": null,
+  "no_exter2": null,
+  "ty_bungae": null,
+  "nm_memot": null,
+  "nm_memo": null,
+  "sq_bungae": null,
+  "no_car": null,
+  "no_carbody": null,
+  "user_id": null,
+  "sq_sbguid": null,
+  "yn_holiday": null,
+  "no_biz": null,
+  "nm_bizcond": null,
+  "nm_item": null,
+  "sa_addr": null,
+  "dt_time": null,
+  "dt_modify": null,
+  "dt_insert": null,
+  "lineInsert": null,
+  "ty_mark": null,
+  "mn_sum_dae": null,
+  "mn_sum_cha": null,
+  "nm_linecolor": null,
+  "ty_bizgb1": null,
+  "ty_bizgb2": null,
+  "dummyForSort": "1"
+ }
+}

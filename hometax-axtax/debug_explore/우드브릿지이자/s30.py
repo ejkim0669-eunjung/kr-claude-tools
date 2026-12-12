@@ -1,0 +1,6 @@
+exec(open(os.path.join(HERE,"lib.py"),encoding="utf-8").read())
+a = ev("()=>{const e=document.activeElement;return [e.tagName,e.maxLength,e.closest('tr')&&e.closest('tr').innerText.trim().slice(0,10)]}")
+print(a)
+if a[1] != 13: raise SystemExit("법인번호 칸이 아님")
+sa.keyboard.type("1101140297778", delay=40); sa.wait_for_timeout(300); sa.keyboard.press("Tab"); sa.wait_for_timeout(1000)
+print("창:", dlg()); print(rows()[1])

@@ -1,0 +1,148 @@
+{
+ "data": [
+  {
+   "str_1": null,
+   "sum_mn_2": null,
+   "sum_mn_3": null,
+   "str_5": null,
+   "total_sum": 0.0,
+   "sum_mn_4": null,
+   "str_3": null,
+   "dt_notice": null,
+   "noti_month": "1월",
+   "sum_mn_1": null
+  },
+  {
+   "str_1": null,
+   "sum_mn_2": null,
+   "sum_mn_3": null,
+   "str_5": null,
+   "total_sum": 0.0,
+   "sum_mn_4": null,
+   "str_3": null,
+   "dt_notice": null,
+   "noti_month": "2월",
+   "sum_mn_1": null
+  },
+  {
+   "str_1": null,
+   "sum_mn_2": null,
+   "sum_mn_3": null,
+   "str_5": null,
+   "total_sum": 0.0,
+   "sum_mn_4": null,
+   "str_3": null,
+   "dt_notice": null,
+   "noti_month": "3월",
+   "sum_mn_1": null
+  },
+  {
+   "str_1": null,
+   "sum_mn_2": null,
+   "sum_mn_3": null,
+   "str_5": null,
+   "total_sum": 0.0,
+   "sum_mn_4": null,
+   "str_3": null,
+   "dt_notice": null,
+   "noti_month": "4월",
+   "sum_mn_1": null
+  },
+  {
+   "str_1": null,
+   "sum_mn_2": null,
+   "sum_mn_3": null,
+   "str_5": null,
+   "total_sum": 0.0,
+   "sum_mn_4": null,
+   "str_3": null,
+   "dt_notice": null,
+   "noti_month": "5월",
+   "sum_mn_1": null
+  },
+  {
+   "str_1": null,
+   "sum_mn_2": null,
+   "sum_mn_3": null,
+   "str_5": null,
+   "total_sum": 0.0,
+   "sum_mn_4": null,
+   "str_3": null,
+   "dt_notice": null,
+   "noti_month": "6월",
+   "sum_mn_1": null
+  },
+  {
+   "str_1": null,
+   "sum_mn_2": null,
+   "sum_mn_3": null,
+   "str_5": null,
+   "total_sum": 0.0,
+   "sum_mn_4": null,
+   "str_3": null,
+   "dt_notice": null,
+   "noti_month": "7월",
+   "sum_mn_1": null
+  },
+  {
+   "str_1": null,
+   "sum_mn_2": null,
+   "sum_mn_3": null,
+   "str_5": null,
+   "total_sum": 0.0,
+   "sum_mn_4": null,
+   "str_3": null,
+   "dt_notice": null,
+   "noti_month": "8월",
+   "sum_mn_1": null
+  },
+  {
+   "str_1": null,
+   "sum_mn_2": null,
+   "sum_mn_3": null,
+   "str_5": null,
+   "total_sum": 0.0,
+   "sum_mn_4": null,
+   "str_3": null,
+   "dt_notice": null,
+   "noti_month": "9월",
+   "sum_mn_1": null
+  },
+  {
+   "str_1": 0,
+   "sum_mn_2": 499700.0,
+   "sum_mn_3": 65660.0,
+   "str_5": 1,
+   "total_sum": 878380.0,
+   "sum_mn_4": 0.0,
+   "str_3": 0,
+   "dt_notice": "202610",
+   "noti_month": "10월",
+   "sum_mn_1": 313020.0
+  },
+  {
+   "str_1": 0,
+   "sum_mn_2": 499700.0,
+   "sum_mn_3": 65660.0,
+   "str_5": 1,
+   "total_sum": 878380.0,
+   "sum_mn_4": 0.0,
+   "str_3": 0,
+   "dt_notice": "202611",
+   "noti_month": "11월",
+   "sum_mn_1": 313020.0
+  },
+  {
+   "str_1": null,
+   "sum_mn_2": null,
+   "sum_mn_3": null,
+   "str_5": null,
+   "total_sum": 0.0,
+   "sum_mn_4": null,
+   "str_3": null,
+   "dt_notice": null,
+   "noti_month": "12월",
+   "sum_mn_1": null
+  }
+ ]
+}

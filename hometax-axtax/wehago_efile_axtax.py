@@ -169,8 +169,12 @@ def make(sa, log):
     while sa.evaluate(PW_JS):  # 값은 읽지 않고 창이 사라질 때까지만 본다
         if time.time() - t0 > 600: raise RuntimeError("10분 안에 제작이 안 됨")
         sa.wait_for_timeout(1000)
-    sa.wait_for_timeout(5000)
-    new = [p.name for p in DESK.iterdir() if p.is_file() and p.stat().st_mtime > t0]
+    for _ in range(30):   # 파일이 창 닫힌 뒤 몇 초 늦게 생김(일용 SWER0106 2026-12-11, 5초로는 못 봄)
+        sa.wait_for_timeout(1000)
+        new = [p.name for p in DESK.iterdir() if p.is_file() and p.stat().st_mtime > t0 and not p.name.startswith("~$")
+               and not p.suffix.lower().startswith(".xls")]
+        if new:
+            break
     return new
 
 
@@ -180,10 +184,14 @@ def main():
     ap.add_argument("--half", type=int, choices=[1, 2], help="근로간이 1=상반기 2=하반기")
     ap.add_argument("--forms", nargs="+", default=list(FORMS), choices=list(FORMS))
     ap.add_argument("--dry", action="store_true", help="조회·체크·누락검사만, 제작 안 함")
+    ap.add_argument("--firms", nargs="+", help="시트 명단 대신 이 상호들만 (명단에 없는 회사 한 건 신고용)")
     a = ap.parse_args()
     if not re.fullmatch(r"\d{4}-\d{2}", a.month): ap.error("--month 는 YYYY-MM")
     if "근로" in a.forms and not a.half: ap.error("근로간이는 --half 1 또는 2 가 필요")
     names, book = load_lists()
+    if a.firms:
+        names = a.firms
+        EXTRA.clear()  # 시트용 지점 추가 체크는 --firms 때 안 함
     out = OUT / datetime.now().strftime("%Y%m%d_%H%M%S"); out.mkdir(parents=True)
     fh = (out / "결과.txt").open("w", encoding="utf-8")
     def log(s):

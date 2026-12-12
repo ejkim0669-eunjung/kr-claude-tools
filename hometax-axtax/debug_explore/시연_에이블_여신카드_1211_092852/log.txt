@@ -1,0 +1,4 @@
+09:28:52 기록 시작 → C:\hometax-axtax\debug_explore\시연_에이블_여신카드_1211_092852
+09:28:52 [화면] https://www.wehago.com/#/main
+09:28:52 [화면] https://smarta.wehago.com/#/smarta/account?wehagoT&cNum=4383090&taxNum=1080625&taxAccounts=63&taxDate=2026010120261231&yn_private=0
+09:28:52 ★비밀번호 칸 감지 — 기록을 멈춥니다. 로그인·인증은 사람이 하세요.

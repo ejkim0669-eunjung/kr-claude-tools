@@ -1,0 +1,11 @@
+10월 전표 번호 13, 80400 줄 25, 다음 줄 26 26200 (80400 16784610, 넣을 4038460)
+Insert 뒤 새 줄 [26], 줄 수 37→38, 초점 26 ty_gubn
+새 줄 칸: {'ty_gubn': None, 'cd_acctit': None, 'cd_trade': None, 'mn_bungae1': None, 'nm_remark': None, 'sq_bungae': None}
+  ty_gubn 넣음 → 줄 3 None None 금액없음 lineInsert=1 | 요청 []
+  cd_acctit 넣음 → 줄 3 80400 None 금액없음 lineInsert=1 | 요청 []
+  cd_trade 넣음 → 줄 3 80400 0000003706 금액없음 lineInsert=1 | 요청 []
+  mn_bungae1 넣음 → 줄 3 80400 0000003706 금액있음 lineInsert=1 | 요청 ['POST s://api.wehago.com/smarta/sabk0102/line/']
+  nm_remark 넣음 → 줄 3 80400 0000003706 금액있음 lineInsert=1 | 요청 ['PUT https://api.wehago.com/smarta/sabk0102/']
+재조회: 정광열 80400 줄 [26], 금액 같음 [True]
+원래 80400 줄 금액 줄임 | 요청 ['PUT https://api.wehago.com/smarta/sabk0102/']
+최종: 전표 13 차변 합 == 대변 합 True, 80400 줄 [(None, 8), ('0000003706', 7)]

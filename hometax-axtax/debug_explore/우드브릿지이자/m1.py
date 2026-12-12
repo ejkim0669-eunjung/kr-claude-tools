@@ -1,0 +1,15 @@
+exec(open(os.path.join(HERE,"lib.py"),encoding="utf-8").read())
+VALS = """() => [...document.querySelectorAll('div[tabindex="0"]')].filter(e=>{const b=e.getBoundingClientRect();return b.top>170&&b.top<210&&b.width>0}).map(e=>e.innerText.trim())"""
+sa.mouse.click(202,189); sa.wait_for_timeout(1000); sa.mouse.click(175,454); sa.wait_for_timeout(800)
+sa.mouse.click(574,189); sa.wait_for_timeout(1000); sa.mouse.click(547,454); sa.wait_for_timeout(800)
+if sa.evaluate(VALS) != ['2026','11']*4: raise SystemExit("기간 안 맞음")
+sa.get_by_role("button", name="조회", exact=True).click(); sa.wait_for_timeout(3000)
+d = sa.locator(".WSC_LUXDialog:visible, .WSC_LUXDraggableDialog:visible").filter(has_text="저장된 데이터를 불러오시겠습니까")
+if d.count()!=1: raise SystemExit("저장본 창 없음")
+with sa.expect_response(lambda r: r.url.split("?")[0].rstrip("/").endswith("swta0101"), timeout=30000) as rr:
+    d.get_by_role("button", name="확인", exact=True).click()
+j = rr.value.json(); sa.wait_for_timeout(2500)
+x = {r['cd_srctax']:r for r in j['grp1']}.get('A80',{})
+print("A80 저장본 같음:", x.get('am_totincom')==27586200 and x.get('am_incomrtntax')==6896550)
+print("헤더 마감:", {k:v for k,v in j['header'].items() if 'close' in k or 'magam' in k})
+print("버튼:", [t for t in sa.locator("button:visible").all_inner_texts() if t.strip()][:15])
