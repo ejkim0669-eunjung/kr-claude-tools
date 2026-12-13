@@ -1,5 +1,6 @@
-# C:\hometax-axtax 파이썬 라이브러리 (2026-12-11, 지금 PC 버전 그대로)
-# 설치: python -m pip install -r requirements.txt
+# C:\hometax-axtax 파이썬 라이브러리 (2026-12-12 확인 — 모든 .py 의 import 를 검사, 외부 패키지는 이 둘뿐)
+# 파이썬: 3.15.2 (64비트)
+# 설치: python -m pip install -r C:\hometax-axtax\requirements.txt
 # playwright install(브라우저 내려받기)은 하지 않는다 — 설치된 크롬에 9333 으로 붙는다.
 playwright==1.65.2
 openpyxl==3.1.5

@@ -1,0 +1,73 @@
+18:38:08 기록 시작 → C:\hometax-axtax\debug_explore\시연_통장확정제외_1212_183807
+18:38:08 [화면] https://www.wehago.com/#/main
+18:38:08 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+18:38:08 [change] {'ev': 'change', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}, 'val': '입력됨'}  frame=https://www.wehago.com/#/main
+18:38:08 [click] {'ev': 'click', 'x': 297, 'y': 439, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '회계'}}  frame=https://www.wehago.com/#/main
+18:38:08 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+18:38:08 [click] {'ev': 'click', 'x': 297, 'y': 439, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '회계'}}  frame=https://www.wehago.com/#/main
+18:38:08 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+18:38:08 [click] {'ev': 'click', 'x': 297, 'y': 439, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '회계'}}  frame=https://www.wehago.com/#/main
+18:38:08 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+18:38:08 [click] {'ev': 'click', 'x': 297, 'y': 439, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '회계'}}  frame=https://www.wehago.com/#/main
+18:38:08 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+18:38:08 [click] {'ev': 'click', 'x': 297, 'y': 439, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '회계'}}  frame=https://www.wehago.com/#/main
+18:38:08 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+18:38:08 [click] {'ev': 'click', 'x': 297, 'y': 439, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '회계'}}  frame=https://www.wehago.com/#/main
+18:38:08 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+18:38:08 [click] {'ev': 'click', 'x': 297, 'y': 439, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '회계'}}  frame=https://www.wehago.com/#/main
+18:38:08 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+18:38:08 [click] {'ev': 'click', 'x': 297, 'y': 439, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '회계'}}  frame=https://www.wehago.com/#/main
+18:38:08 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+18:38:08 [click] {'ev': 'click', 'x': 297, 'y': 439, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '회계'}}  frame=https://www.wehago.com/#/main
+18:38:08 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+18:38:08 [click] {'ev': 'click', 'x': 297, 'y': 439, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '회계'}}  frame=https://www.wehago.com/#/main
+18:38:08 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+18:38:08 [click] {'ev': 'click', 'x': 297, 'y': 439, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '회계'}}  frame=https://www.wehago.com/#/main
+18:38:08 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+18:38:08 [click] {'ev': 'click', 'x': 297, 'y': 439, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '회계'}}  frame=https://www.wehago.com/#/main
+18:38:08 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+18:38:08 [click] {'ev': 'click', 'x': 297, 'y': 439, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '회계'}}  frame=https://www.wehago.com/#/main
+18:38:08 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+18:38:08 [click] {'ev': 'click', 'x': 297, 'y': 439, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '회계'}}  frame=https://www.wehago.com/#/main
+18:38:08 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+18:38:08 [click] {'ev': 'click', 'x': 297, 'y': 439, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '회계'}}  frame=https://www.wehago.com/#/main
+18:38:08 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+18:38:08 [click] {'ev': 'click', 'x': 297, 'y': 439, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '회계'}}  frame=https://www.wehago.com/#/main
+18:38:08 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+18:38:08 [click] {'ev': 'click', 'x': 297, 'y': 439, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '회계'}}  frame=https://www.wehago.com/#/main
+18:38:08 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+18:38:08 [click] {'ev': 'click', 'x': 297, 'y': 439, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '회계'}}  frame=https://www.wehago.com/#/main
+18:38:08 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+18:38:08 [click] {'ev': 'click', 'x': 297, 'y': 439, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '회계'}}  frame=https://www.wehago.com/#/main
+18:38:08 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+18:38:08 [click] {'ev': 'click', 'x': 297, 'y': 439, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '회계'}}  frame=https://www.wehago.com/#/main
+18:38:08 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+18:38:08 [click] {'ev': 'click', 'x': 297, 'y': 439, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '회계'}}  frame=https://www.wehago.com/#/main
+18:38:08 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+18:38:08 [change] {'ev': 'change', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}, 'val': '입력됨'}  frame=https://www.wehago.com/#/main
+18:38:08 [click] {'ev': 'click', 'x': 297, 'y': 439, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '회계'}}  frame=https://www.wehago.com/#/main
+18:38:08 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+18:38:08 [click] {'ev': 'click', 'x': 297, 'y': 439, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '회계'}}  frame=https://www.wehago.com/#/main
+18:38:08 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+18:38:08 [click] {'ev': 'click', 'x': 297, 'y': 439, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '회계'}}  frame=https://www.wehago.com/#/main
+18:38:08 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+18:38:08 [click] {'ev': 'click', 'x': 297, 'y': 439, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '회계'}}  frame=https://www.wehago.com/#/main
+18:38:08 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+18:38:08 [change] {'ev': 'change', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}, 'val': '입력됨'}  frame=https://www.wehago.com/#/main
+18:38:08 [click] {'ev': 'click', 'x': 297, 'y': 439, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '회계'}}  frame=https://www.wehago.com/#/main
+18:38:08 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+18:38:08 [change] {'ev': 'change', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}, 'val': '입력됨'}  frame=https://www.wehago.com/#/main
+18:38:08 [click] {'ev': 'click', 'x': 297, 'y': 439, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '회계'}}  frame=https://www.wehago.com/#/main
+18:38:08 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+18:38:08 [change] {'ev': 'change', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}, 'val': '입력됨'}  frame=https://www.wehago.com/#/main
+18:38:08 [click] {'ev': 'click', 'x': 297, 'y': 439, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '회계'}}  frame=https://www.wehago.com/#/main
+18:38:09   → 캡처 001.png
+18:38:09 [화면] https://smarta.wehago.com/#/smarta/account?wehagoT&cNum=4379859&taxNum=1080625&taxAccounts=32&taxDate=2026010120261231&yn_private=0
+18:38:09 [화면] https://smarta.wehago.com/#/smarta/account/SAAC0107?sao&cno=4379859&cd_com=biz202308210263351&gisu=32&yminsa=2025&searchData=2026010120261231&color=#2656C5&comp
+18:38:53 [click] {'ev': 'click', 'x': 961, 'y': 533, 'el': {'tag': 'CANVAS', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0107
+18:38:54   → 캡처 002.png
+18:38:55 [click] {'ev': 'click', 'x': 996, 'y': 533, 'el': {'tag': 'CANVAS', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0107
+18:38:56   → 캡처 003.png
+18:40:05 [click] {'ev': 'click', 'x': 960, 'y': 293, 'el': {'tag': 'CANVAS', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0107
+18:40:06   → 캡처 004.png
+18:40:09 STOP 파일 — 기록 끝

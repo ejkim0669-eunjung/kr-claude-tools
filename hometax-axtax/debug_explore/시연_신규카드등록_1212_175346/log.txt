@@ -1,0 +1,232 @@
+17:53:47 기록 시작 → C:\hometax-axtax\debug_explore\시연_신규카드등록_1212_175346
+17:53:47 [화면] https://www.wehago.com/#/main
+17:53:47 [화면] https://smarta.wehago.com/#/smarta/account/SAAC0105?sao&cno=9139104&cd_com=biz202507040044022&gisu=2&yminsa=2026&searchData=2026010120261231&color=#2656C5&compa
+17:53:47 [화면] https://smarta.wehago.com/#/smarta/account?wehagoT&cNum=9139104&taxNum=1080625&taxAccounts=2&taxDate=2026010120261231&yn_private=0
+17:54:11 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}}  frame=https://www.wehago.com/#/main
+17:54:11 [change] {'ev': 'change', 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': '회사명, 사업자등록번호, 대표자명으로 검색하세요.'}, 'val': '입력됨'}  frame=https://www.wehago.com/#/main
+17:54:11 [요청] POST https://api.wehago.com/taxagent/com/Tmain/
+17:54:12 [요청] POST https://api.wehago.com/common/nahago/al/info
+17:54:12 [요청] POST https://api.wehago.com/noti/getBadgeCountList/byCnoEntList
+17:54:12 [요청] POST https://api.wehago.com/al/wehago_t/my-suimcheo/service/salary
+17:54:12 [요청] POST https://api.wehago.com/taxagent/com/cno_ent/all/
+17:54:12 [요청] POST https://api.wehago.com/common/company/service/deploy-if/al/new
+17:54:12 [요청] POST https://api.wehago.com/al/wehago_t/my-suimcheo/service/cert/count
+17:54:12 [요청] POST https://api.wehago.com/smarta/wehago_t/poir0001/total/info/tax/slip/
+17:54:12 [요청] POST https://api.wehago.com/al/wehago_t/my-suimcheo/service/fax
+17:54:16 [click] {'ev': 'click', 'x': 297, 'y': 439, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn Default basic btn_quick', 'text': '회계'}}  frame=https://www.wehago.com/#/main
+17:54:19   → 캡처 001.png
+17:54:20 [화면] https://smarta.wehago.com/#/smarta/account?wehagoT&cNum=4379898&taxNum=1080625&taxAccounts=18&taxDate=2026010120261231&yn_private=0
+17:54:24 [요청] POST https://www.google-analytics.com/g/collect
+17:54:26 [click] {'ev': 'click', 'x': 325, 'y': 198, 'el': {'tag': 'A', 'id': 'menu_1', 'cls': '', 'text': '자동전표 수집 및 미처리 현황'}}  frame=https://smarta.wehago.com/#/smarta/account
+17:54:27   → 캡처 002.png
+17:54:30 [click] {'ev': 'click', 'x': 1027, 'y': 520, 'el': {'tag': 'A', 'id': '', 'cls': 'data_svc_card', 'text': '신용카드(국세청) 2026.12.12 2026.10.31~ 2026.11'}}  frame=https://smarta.wehago.com/#/smarta/account
+17:54:32   → 캡처 003.png
+17:54:32 [화면] https://smarta.wehago.com/#/smarta/account/SAAC0105?sao&cno=4379898&cd_com=biz202308210263760&gisu=18&yminsa=2026&searchData=2026010120261231&color=#2656C5&comp
+17:54:50 [click] {'ev': 'click', 'x': 1120, 'y': 529, 'el': {'tag': 'CANVAS', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:54:51   → 캡처 004.png
+17:54:51 [click] {'ev': 'click', 'x': 1120, 'y': 565, 'el': {'tag': 'CANVAS', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:54:53   → 캡처 005.png
+17:54:53 [click] {'ev': 'click', 'x': 512, 'y': 565, 'el': {'tag': 'CANVAS', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:54:55   → 캡처 006.png
+17:54:56 [click] {'ev': 'click', 'x': 487, 'y': 595, 'el': {'tag': 'P', 'id': '', 'cls': '', 'text': '등록(Tab)'}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:54:57   → 캡처 007.png
+17:54:58 [change] {'ev': 'change', 'el': {'tag': 'INPUT', 'id': 'GRID_INTRADE_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}, 'val': '입력됨'}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:54:59 [click] {'ev': 'click', 'x': 257, 'y': 565, 'el': {'tag': 'DIV', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:01   → 캡처 008.png
+17:55:01 [click] {'ev': 'click', 'x': 647, 'y': 375, 'el': {'tag': 'SPAN', 'id': '', 'cls': 'fakeinput ellipsis', 'text': '+'}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:03   → 캡처 009.png
+17:55:10 [click] {'ev': 'click', 'x': 568, 'y': 469, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn SAOverConfirm basic', 'text': '취소(esc)'}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:12   → 캡처 010.png
+17:55:12 [click] {'ev': 'click', 'x': 235, 'y': 574, 'el': {'tag': 'CANVAS', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:14   → 캡처 011.png
+17:55:15 [click] {'ev': 'click', 'x': 324, 'y': 569, 'el': {'tag': 'CANVAS', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:17   → 캡처 012.png
+17:55:17 [click] {'ev': 'click', 'x': 534, 'y': 565, 'el': {'tag': 'CANVAS', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:18   → 캡처 013.png
+17:55:20 [click] {'ev': 'click', 'x': 487, 'y': 593, 'el': {'tag': 'P', 'id': '', 'cls': '', 'text': '등록(Tab)'}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:21   → 캡처 014.png
+17:55:22 [change] {'ev': 'change', 'el': {'tag': 'INPUT', 'id': 'GRID_INTRADE_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}, 'val': '입력됨'}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:22 [click] {'ev': 'click', 'x': 671, 'y': 378, 'el': {'tag': 'SPAN', 'id': '', 'cls': 'fakeinput ellipsis', 'text': '0'}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:23   → 캡처 015.png
+17:55:26 [click] {'ev': 'click', 'x': 588, 'y': 378, 'el': {'tag': 'TR', 'id': '', 'cls': '', 'text': '거래처명 0'}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:27   → 캡처 016.png
+17:55:30 [key] {'ev': 'key', 'key': 'Process', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:31 [key] {'ev': 'key', 'key': 'Process', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:31 [key] {'ev': 'key', 'key': 'Process', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:31 [key] {'ev': 'key', 'key': 'Process', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:31 [key] {'ev': 'key', 'key': 'Process', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:31 [key] {'ev': 'key', 'key': 'Process', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:31 [key] {'ev': 'key', 'key': 'Process', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:32 [key] {'ev': 'key', 'key': 'Process', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:32 [key] {'ev': 'key', 'key': 'Process', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:32 [key] {'ev': 'key', 'key': 'Process', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:32 [key] {'ev': 'key', 'key': 'Process', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:32 [key] {'ev': 'key', 'key': 'Process', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:32 [key] {'ev': 'key', 'key': 'Process', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:32 [key] {'ev': 'key', 'key': 'Process', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:32 [key] {'ev': 'key', 'key': 'Process', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:33 [key] {'ev': 'key', 'key': 'Process', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:33 [key] {'ev': 'key', 'key': 'Process', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:33 [key] {'ev': 'key', 'key': 'Process', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:33 [key] {'ev': 'key', 'key': 'Process', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:35 [click] {'ev': 'click', 'x': 677, 'y': 375, 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:37   → 캡처 017.png
+17:55:38 [change] {'ev': 'change', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}, 'val': '입력됨'}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:38 [click] {'ev': 'click', 'x': 687, 'y': 405, 'el': {'tag': 'SPAN', 'id': '', 'cls': 'fakeinput placeholder ellipsis', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:39 [요청] POST https://api.wehago.com/smarta/sabk0103/new-trade/
+17:55:39 [요청] PUT https://api.wehago.com/smarta/saac0105/link/6/
+17:55:39   → 캡처 018.png
+17:55:39 [click] {'ev': 'click', 'x': 758, 'y': 482, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn SAOverConfirm basic', 'text': '등록(tab)'}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:41   → 캡처 019.png
+17:55:42 [click] {'ev': 'click', 'x': 514, 'y': 565, 'el': {'tag': 'CANVAS', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:43   → 캡처 020.png
+17:55:43 [click] {'ev': 'click', 'x': 760, 'y': 567, 'el': {'tag': 'CANVAS', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:44   → 캡처 021.png
+17:55:44 [요청] PUT https://api.wehago.com/smarta/saac0105/link/6/
+17:55:44 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': 'GRID_INTRADE_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:45 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': 'GRID_INTRADE_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:46 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': 'GRID_INTRADE_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:47 [change] {'ev': 'change', 'el': {'tag': 'INPUT', 'id': 'GRID_INTRADE_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}, 'val': '입력됨'}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:48 [click] {'ev': 'click', 'x': 955, 'y': 428, 'el': {'tag': 'CANVAS', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:49   → 캡처 022.png
+17:55:50 [click] {'ev': 'click', 'x': 950, 'y': 566, 'el': {'tag': 'CANVAS', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:51   → 캡처 023.png
+17:55:51 [click] {'ev': 'click', 'x': 998, 'y': 567, 'el': {'tag': 'CANVAS', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:52   → 캡처 024.png
+17:55:53 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:55 [click] {'ev': 'click', 'x': 606, 'y': 553, 'el': {'tag': 'SPAN', 'id': '', 'cls': 'fakeinput ellipsis', 'text': '#'}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:56   → 캡처 025.png
+17:55:56 [click] {'ev': 'click', 'x': 540, 'y': 559, 'el': {'tag': 'SPAN', 'id': '', 'cls': 'fakeinput ellipsis', 'text': '#'}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:56 [click] {'ev': 'click', 'x': 528, 'y': 559, 'el': {'tag': 'SPAN', 'id': '', 'cls': 'fakeinput ellipsis', 'text': '#'}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:56 [click] {'ev': 'click', 'x': 528, 'y': 559, 'el': {'tag': 'SPAN', 'id': '', 'cls': 'fakeinput ellipsis', 'text': '#'}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:57   → 캡처 026.png
+17:55:58 [click] {'ev': 'click', 'x': 518, 'y': 559, 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:55:59   → 캡처 027.png
+17:55:59 [click] {'ev': 'click', 'x': 526, 'y': 557, 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:56:00   → 캡처 028.png
+17:56:01 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:56:01 [change] {'ev': 'change', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}, 'val': '입력됨'}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:56:02 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': '', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:56:04 [click] {'ev': 'click', 'x': 934, 'y': 569, 'el': {'tag': 'CANVAS', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:56:05   → 캡처 029.png
+17:56:09 [click] {'ev': 'click', 'x': 932, 'y': 622, 'el': {'tag': 'DIV', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:56:10   → 캡처 030.png
+17:56:10 [요청] PUT https://api.wehago.com/smarta/saac0105/link/6/
+17:56:10 [change] {'ev': 'change', 'el': {'tag': 'INPUT', 'id': 'GRID_INTRADE_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}, 'val': '입력됨'}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:56:10 [click] {'ev': 'click', 'x': 938, 'y': 617, 'el': {'tag': 'A', 'id': '', 'cls': '', 'text': '# 롯데카드주식회사 ####-####-####-####'}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:56:12   → 캡처 031.png
+17:56:13 [요청] POST https://api.wehago.com/smarta/saac0105/card/
+17:56:13 [요청] POST https://api.wehago.com/smarta/saac0105/6/
+17:56:13 [click] {'ev': 'click', 'x': 702, 'y': 662, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn SAOverConfirm basic', 'text': '확인'}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:56:14   → 캡처 032.png
+17:56:17 [click] {'ev': 'click', 'x': 32, 'y': 252, 'el': {'tag': 'CANVAS', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:56:18   → 캡처 033.png
+17:56:19 [click] {'ev': 'click', 'x': 1184, 'y': 704, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'WSC_LUXButton', 'text': '일괄변경기능'}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:56:20   → 캡처 034.png
+17:56:20 [click] {'ev': 'click', 'x': 1163, 'y': 670, 'el': {'tag': 'BUTTON', 'id': 'RightChange_Remark', 'cls': 'WSC_LUXButton', 'text': '거래처명을품명으로일괄변경'}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:56:21 [요청] PUT https://api.wehago.com/smarta/saac0105/batch/traderemark/
+17:56:22 [요청] POST https://api.wehago.com/smarta/saac0105/6/
+17:56:22   → 캡처 035.png
+17:56:22 [click] {'ev': 'click', 'x': 698, 'y': 533, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn SAOverConfirm basic', 'text': '확인'}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:56:23   → 캡처 036.png
+17:56:25 [click] {'ev': 'click', 'x': 159, 'y': 176, 'el': {'tag': 'INPUT', 'id': '', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:56:26   → 캡처 037.png
+17:56:26 [click] {'ev': 'click', 'x': 128, 'y': 213, 'el': {'tag': 'LABEL', 'id': '', 'cls': '', 'text': '전체'}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:56:27   → 캡처 038.png
+17:56:27 [click] {'ev': 'click', 'x': 125, 'y': 268, 'el': {'tag': 'LABEL', 'id': '', 'cls': '', 'text': '전표확정'}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:56:29   → 캡처 039.png
+17:56:29 [click] {'ev': 'click', 'x': 180, 'y': 431, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'WSC_LUXButton', 'text': '확인'}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:56:30   → 캡처 040.png
+17:56:31 [요청] POST https://api.wehago.com/smarta/saac0105/6/
+17:56:31 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': 'bizCond', 'cls': 'LSinput', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:56:32 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:56:33 [click] {'ev': 'click', 'x': 36, 'y': 253, 'el': {'tag': 'CANVAS', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:56:34   → 캡처 041.png
+17:56:35 [click] {'ev': 'click', 'x': 1175, 'y': 709, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'WSC_LUXButton', 'text': '일괄변경기능'}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:56:36   → 캡처 042.png
+17:56:36 [click] {'ev': 'click', 'x': 1152, 'y': 666, 'el': {'tag': 'BUTTON', 'id': 'RightChange_Remark', 'cls': 'WSC_LUXButton', 'text': '거래처명을품명으로일괄변경'}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:56:37 [요청] PUT https://api.wehago.com/smarta/saac0105/batch/traderemark/
+17:56:37 [요청] POST https://api.wehago.com/smarta/saac0105/6/
+17:56:37   → 캡처 043.png
+17:56:38 [click] {'ev': 'click', 'x': 683, 'y': 539, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn SAOverConfirm basic', 'text': '확인'}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:56:39   → 캡처 044.png
+17:56:40 [click] {'ev': 'click', 'x': 703, 'y': 529, 'el': {'tag': 'CANVAS', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:56:41   → 캡처 045.png
+17:56:44 [click] {'ev': 'click', 'x': 906, 'y': 530, 'el': {'tag': 'CANVAS', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:56:45   → 캡처 046.png
+17:56:46 [요청] PUT https://api.wehago.com/smarta/saac0105/6/18737/
+17:56:46 [click] {'ev': 'click', 'x': 878, 'y': 274, 'el': {'tag': 'CANVAS', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:56:47   → 캡처 047.png
+17:56:47 [click] {'ev': 'click', 'x': 878, 'y': 279, 'el': {'tag': 'CANVAS', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:56:48   → 캡처 048.png
+17:56:49 [click] {'ev': 'click', 'x': 1006, 'y': 690, 'el': {'tag': 'BUTTON', 'id': 'AllChange', 'cls': 'WSC_LUXButton', 'text': '일괄변경'}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:56:50 [요청] PUT https://api.wehago.com/smarta/saac0105/batch/6/
+17:56:50   → 캡처 049.png
+17:56:50 [요청] POST https://api.wehago.com/smarta/saac0105/6/
+17:56:50 [click] {'ev': 'click', 'x': 697, 'y': 469, 'el': {'tag': 'BUTTON', 'id': '', 'cls': 'LUX_basic_btn SAOverConfirm basic', 'text': '확인'}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:56:51   → 캡처 050.png
+17:56:52 [key] {'ev': 'key', 'key': 'Enter', 'el': {'tag': 'BUTTON', 'id': 'confirm', 'cls': 'WSC_LUXButton', 'text': '확인'}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:56:54 [click] {'ev': 'click', 'x': 264, 'y': 533, 'el': {'tag': 'CANVAS', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:56:56   → 캡처 051.png
+17:56:56 [click] {'ev': 'click', 'x': 312, 'y': 255, 'el': {'tag': 'CANVAS', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:56:57   → 캡처 052.png
+17:56:58 [click] {'ev': 'click', 'x': 312, 'y': 255, 'el': {'tag': 'CANVAS', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:56:59   → 캡처 053.png
+17:57:00 [click] {'ev': 'click', 'x': 411, 'y': 423, 'el': {'tag': 'CANVAS', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:00 [key] {'ev': 'key', 'key': 'PageDown', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:01   → 캡처 054.png
+17:57:01 [key] {'ev': 'key', 'key': 'PageDown', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:01 [key] {'ev': 'key', 'key': 'PageDown', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:01 [key] {'ev': 'key', 'key': 'PageUp', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:01 [key] {'ev': 'key', 'key': 'PageUp', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:02 [key] {'ev': 'key', 'key': 'PageUp', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:02 [key] {'ev': 'key', 'key': 'PageUp', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:02 [key] {'ev': 'key', 'key': 'PageUp', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:02 [key] {'ev': 'key', 'key': 'PageUp', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:04 [key] {'ev': 'key', 'key': 'PageUp', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:04 [key] {'ev': 'key', 'key': 'PageUp', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:04 [key] {'ev': 'key', 'key': 'PageUp', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:04 [key] {'ev': 'key', 'key': 'PageUp', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:04 [key] {'ev': 'key', 'key': 'PageUp', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:04 [key] {'ev': 'key', 'key': 'PageUp', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:04 [key] {'ev': 'key', 'key': 'PageUp', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:04 [key] {'ev': 'key', 'key': 'PageUp', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:04 [key] {'ev': 'key', 'key': 'PageUp', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:04 [key] {'ev': 'key', 'key': 'PageUp', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:04 [key] {'ev': 'key', 'key': 'PageUp', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:04 [key] {'ev': 'key', 'key': 'PageUp', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:04 [key] {'ev': 'key', 'key': 'PageUp', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:04 [key] {'ev': 'key', 'key': 'PageUp', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:04 [key] {'ev': 'key', 'key': 'PageUp', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:04 [key] {'ev': 'key', 'key': 'PageUp', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:04 [key] {'ev': 'key', 'key': 'PageUp', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:04 [key] {'ev': 'key', 'key': 'PageUp', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:04 [key] {'ev': 'key', 'key': 'PageUp', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:04 [key] {'ev': 'key', 'key': 'PageUp', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:04 [key] {'ev': 'key', 'key': 'PageUp', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:04 [key] {'ev': 'key', 'key': 'PageUp', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:04 [key] {'ev': 'key', 'key': 'PageUp', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:04 [key] {'ev': 'key', 'key': 'PageUp', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:04 [key] {'ev': 'key', 'key': 'PageUp', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:04 [key] {'ev': 'key', 'key': 'PageUp', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:04 [key] {'ev': 'key', 'key': 'PageUp', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:04 [key] {'ev': 'key', 'key': 'PageUp', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:04 [key] {'ev': 'key', 'key': 'PageUp', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:04 [key] {'ev': 'key', 'key': 'PageUp', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:04 [key] {'ev': 'key', 'key': 'PageUp', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:04 [key] {'ev': 'key', 'key': 'PageUp', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:04 [key] {'ev': 'key', 'key': 'PageUp', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:04 [key] {'ev': 'key', 'key': 'PageUp', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:04 [key] {'ev': 'key', 'key': 'PageUp', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:04 [key] {'ev': 'key', 'key': 'PageUp', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:04 [key] {'ev': 'key', 'key': 'PageUp', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:04 [key] {'ev': 'key', 'key': 'PageUp', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:04 [key] {'ev': 'key', 'key': 'PageUp', 'el': {'tag': 'INPUT', 'id': 'GRID_TOP_line', 'cls': '', 'type': 'text', 'name': '', 'ph': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:07 [click] {'ev': 'click', 'x': 854, 'y': 529, 'el': {'tag': 'CANVAS', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:08 [요청] PUT https://api.wehago.com/smarta/saac0105/6/18888/
+17:57:08   → 캡처 055.png
+17:57:08 [click] {'ev': 'click', 'x': 894, 'y': 289, 'el': {'tag': 'CANVAS', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:09   → 캡처 056.png
+17:57:10 [click] {'ev': 'click', 'x': 915, 'y': 530, 'el': {'tag': 'CANVAS', 'id': '', 'cls': '', 'text': ''}}  frame=https://smarta.wehago.com/#/smarta/account/SAAC0105
+17:57:12   → 캡처 057.png
+17:57:53 STOP 파일 — 기록 끝

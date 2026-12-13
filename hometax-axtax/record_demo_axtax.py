@@ -12,7 +12,7 @@ from playwright.sync_api import sync_playwright
 INSTALL = r"""() => {
   if (window.__rec) return;
   window.__rec = [];
-  const mask = s => (s || '').replace(/\s+/g, ' ').trim().slice(0, 40).replace(/\d{5,}/g, '#');
+  const mask = s => (s || '').replace(/\s+/g, ' ').trim().slice(0, 40).replace(/\d[\d -]{6,}\d/g, '#').replace(/\d{5,}/g, '#');  // 하이픈 낀 카드·계좌번호도 가림(2026-12-12)
   const target = el => el.closest('button,a,li,[role=button],[role=tab],[role=menuitem],input,select,textarea,label') || el;
   const desc = el => {
     const d = {tag: el.tagName, id: el.id || '', cls: (typeof el.className === 'string' ? el.className : '').slice(0, 80)};
