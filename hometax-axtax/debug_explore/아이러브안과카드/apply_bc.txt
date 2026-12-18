@@ -1,0 +1,13 @@
+[화면] 367줄 / [엑셀] 367줄 → 대상 324 / 확인필요 43
+[확인필요 종류] [("확인필요: 항목 '잡비2'", 41), ("확인필요: 항목 ''", 2)]
+[고칠 칸] 계정 218 / 거래처 0
+  [일괄 중 멈춤] nm_acctit_cha 84800: 93줄 — Locator.click: Timeout 30000ms exceeded.
+  [일괄 중 멈춤] nm_acctit_cha 81100: 58줄 — Locator.click: Timeout 30000ms exceeded.
+  [일괄 중 멈춤] nm_acctit_cha 81300: 32줄 — Locator.click: Timeout 30000ms exceeded.
+  [일괄 중 멈춤] nm_acctit_cha 82000: 16줄 — Locator.click: Timeout 30000ms exceeded.
+  [일괄 중 멈춤] nm_acctit_cha 83100: 15줄 — Locator.click: Timeout 30000ms exceeded.
+[일괄 뒤 한 칸씩] 4칸
+[재확인] 고친 칸 4/4, 손 안 댄 줄 바뀜 0, 품명 바뀐 줄 0
+[재대조] 엑셀대로 아닌 대상 줄 0
+[저장] C:\Users\admin\Desktop\아이러브안과_BC카드계정고치기_20261216_1600.xlsx (367줄)
+[시간] 209초

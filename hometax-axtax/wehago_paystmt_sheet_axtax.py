@@ -87,7 +87,7 @@ def open_screen(c, main, biz, want, menu="SWSA0101"):
     """검색 → 맞는 회사 카드 하나의 '급여' → SmartA 급여자료입력. (sa, None) 또는 (None, 이유)."""
     if is_login(main):
         raise SystemExit("위하고 로그인 화면 — 중단 (사람이 로그인)")
-    box = main.get_by_placeholder("회사명, 사업자등록번호, 대표자명으로 검색하세요.")
+    box = main.get_by_placeholder(re.compile(r"^회사명, 사업자등록번호"))   # 문구 끝이 바뀜(2026-12-15)
     box.fill(biz); box.press("Enter"); main.wait_for_timeout(3000)
     # 검색 결과 카드 고르기 — 폐업[XXX]·'사용안함' 제외,
     #   사업자번호로 찾았으면 카드 사업자번호가 같은 것, 상호로 찾았으면 카드 회사명(뒤 괄호 포함)이 시트 상호(+'점')와 같은 것.

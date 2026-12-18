@@ -202,7 +202,7 @@ def run_one(c, main, idx, name, biz, outdir, explore=False):
     if is_login(main):
         raise SystemExit("위하고 로그인 화면 — 중단 (사람이 로그인)")
 
-    box = main.get_by_placeholder("회사명, 사업자등록번호, 대표자명으로 검색하세요.")
+    box = main.get_by_placeholder(re.compile(r"^회사명, 사업자등록번호"))   # 문구 끝이 바뀜(2026-12-15)
     box.fill(biz)
     box.press("Enter")
     main.wait_for_timeout(3000)

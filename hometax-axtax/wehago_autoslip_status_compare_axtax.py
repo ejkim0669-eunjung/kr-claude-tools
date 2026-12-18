@@ -54,7 +54,7 @@ def judge(collect, row):
 
 
 def pick(ctx, main, name, tag):
-    box = main.get_by_placeholder("회사명, 사업자등록번호, 대표자명으로 검색하세요.")
+    box = main.get_by_placeholder(re.compile(r"^회사명, 사업자등록번호"))   # 문구 끝이 바뀜(2026-12-15)
     box.fill(name); box.press("Enter"); main.wait_for_timeout(3000)
     btns = main.locator("button.btn_quick:visible", has_text="회계")
     hit = [i for i in range(btns.count()) if btns.nth(i).locator("xpath=ancestor::li[1]").inner_text().strip().startswith(tag)]

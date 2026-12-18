@@ -91,7 +91,7 @@ def open_screen(ctx):
     main = mains[0]
     if is_login(main):
         raise SystemExit("위하고 로그인 화면 — 사람이 로그인")
-    box = main.get_by_placeholder("회사명, 사업자등록번호, 대표자명으로 검색하세요.")
+    box = main.get_by_placeholder(re.compile(r"^회사명, 사업자등록번호"))   # 문구 끝이 바뀜(2026-12-15)
     box.fill(FIRM); box.press("Enter"); main.wait_for_timeout(3000)
     btns = main.locator("button.btn_quick:visible", has_text="회계")
     keep = [i for i in range(btns.count())

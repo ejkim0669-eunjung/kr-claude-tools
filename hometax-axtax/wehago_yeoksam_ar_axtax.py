@@ -42,7 +42,7 @@ def firm_tab(c, kind):
     if len(main) != 1 or W.is_login(main[0]):
         raise W.Stop("위하고 메인 탭 없음/로그인 화면")
     main = main[0]
-    box = main.get_by_placeholder("회사명, 사업자등록번호, 대표자명으로 검색하세요.")
+    box = main.get_by_placeholder(re.compile(r"^회사명, 사업자등록번호"))   # 문구 끝이 바뀜(2026-12-15)
     box.fill(W.biz_no()); box.press("Enter"); main.wait_for_timeout(3000)
     from wehago_card_cash_match_axtax import pick_quick
     btns = pick_quick(main, "회계", "본점")   # 같은 번호 회사 3개(본점·미수금정리용·본지점통합) — 사용자: 본점 코드만

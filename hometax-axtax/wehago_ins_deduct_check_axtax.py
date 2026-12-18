@@ -51,7 +51,7 @@ def diffs(row):
 def candidates(main, biz, name):
     """메인 검색 → '급여' 버튼 후보 인덱스들. 하나면 그것, 여럿이면 상호가 같은 줄(autoslip pick_quick 과 같은 방식),
     같은 줄이 없으면 전부(조회만 해 보고 고지 자료 있는 쪽을 씀 — 명단 4번처럼 같은 번호로 동업·임대 두 회사)."""
-    box = main.get_by_placeholder("회사명, 사업자등록번호, 대표자명으로 검색하세요.")
+    box = main.get_by_placeholder(re.compile(r"^회사명, 사업자등록번호"))   # 문구 끝이 바뀜(2026-12-15)
     box.fill(biz); box.press("Enter"); main.wait_for_timeout(3000)
     btns = main.locator("button.btn_quick:visible", has_text="급여")
     n = btns.count()

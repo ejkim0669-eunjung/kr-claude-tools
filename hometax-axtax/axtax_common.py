@@ -7,7 +7,7 @@
     from axtax_common import CDP, is_login, wehago_main, open_smarta, rest, num, Laps, excel_batch
 점검: python -I axtax_common.py --selftest
 """
-import os, sys, time, random, tempfile, subprocess, urllib.request
+import os, re, sys, time, random, tempfile, subprocess, urllib.request
 from contextlib import contextmanager
 
 CDP = "http://127.0.0.1:9333"            # localhost 로 쓰면 못 붙음
@@ -15,6 +15,8 @@ WORK = os.path.dirname(os.path.abspath(__file__))
 DESKTOP = os.path.join(os.environ.get("USERPROFILE", r"C:\Users\admin"), "Desktop")
 CHROME_EXE = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 CHROME_PROFILE = os.path.join(WORK, "chrome-profile")
+# 위하고 메인 회사 검색칸. 끝 문구가 '대표자명'→'태그'로 바뀐 적 있어(2026-12-15) 앞부분만 맞춘다.
+SEARCH_PH = re.compile(r"^회사명, 사업자등록번호")
 
 
 class Fail(Exception):
@@ -104,7 +106,7 @@ def wehago_main(ctx):
 def open_smarta(ctx, main, biz, quick="회계", wait_ms=6000):
     """메인 검색칸에 사업자번호 → 퀵 버튼('회계'/'급여'/'인사') → SmartA 새 탭. 끝나면 반드시 닫음.
     버튼이 1개가 아니면 Fail (같은 번호 회사 여럿은 autoslip_send pick_quick 참고)."""
-    box = main.get_by_placeholder("회사명, 사업자등록번호, 대표자명으로 검색하세요.")
+    box = main.get_by_placeholder(SEARCH_PH)
     box.fill(biz)
     box.press("Enter")
     main.wait_for_timeout(3000)

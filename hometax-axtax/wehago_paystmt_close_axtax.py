@@ -36,7 +36,7 @@ def open_company(c, main, biz, want, scr):
     """wehago_paystmt_sheet_axtax.open_screen 복사 — 메뉴 묶음(menu_1/menu_8)을 화면별로 고른다. (sa, None) 또는 (None, 이유)."""
     if is_login(main):
         raise SystemExit("위하고 로그인 화면 — 중단 (사람이 로그인)")
-    box = main.get_by_placeholder("회사명, 사업자등록번호, 대표자명으로 검색하세요.")
+    box = main.get_by_placeholder(re.compile(r"^회사명, 사업자등록번호"))   # 문구 끝이 바뀜(2026-12-15)
     box.fill(biz); box.press("Enter"); main.wait_for_timeout(3000)
     cards = main.locator("div.divtbl_bx:visible").filter(has=main.locator("button.btn_quick", has_text="급여"))
     ok = []

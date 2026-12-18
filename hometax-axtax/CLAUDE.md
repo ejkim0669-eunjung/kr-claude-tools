@@ -28,6 +28,7 @@
 - 사업소득자료 → saup_income_axtax.py (★파일·월, 섹션 15)
 - 연말정산 및 지급명세서 비교 → wehago_paystmt_sheet_axtax.py YYYY-MM (★월, 비교→승인→--apply, 섹션 17)
 - 회계전표처리 → wehago_slip_add_axtax.py (dry, ★'실제 추가', 섹션 18)
+- 연말정산 지급명세서로 명단 → yearend_roster_axtax.py (엑셀만 읽음, 바탕화면\연말정산 지급명세서 명단.xlsx)
 - 지급명세서 작업 → wehago_paystmt_close_axtax.py (dry, ★'실제 마감', 섹션 19)
 - 전자신고 파일제작 → wehago_efile_axtax.py --month --half (★기간, dry, ★'실제 제작', 비밀번호는 사람, 섹션 20)
 - 연말정산 전자신고 파일제작 → wehago_yearend_efile_axtax.py (dry, ★'실제 제작', 섹션 21)
@@ -55,8 +56,16 @@
 - 일용급여업로드 → wehago_daily_upload_axtax.py 노임내역.xls --apply (★파일, 섹션 46)
 - 피티솔루션 일용직 분개 → wehago_daily_upload_axtax.py --month --slip-apply (★귀속월, 묻지 않고 실제, 섹션 46-slip)
 - 큐플러스 카드분개 → card_debit_check_axtax.py (읽기만) / 고치기 wehago_card_debit_fix_axtax.py (★'실제 수정', 섹션 48)
+- 아이러브안과 카드작업 → ilove_card_axtax.py "카드엑셀" (미리보기→--apply→★'전송'→--send→--check→--payable 미지급금 결제분, 섹션 54)
+- 예수금 분개(아이러브안과 4대보험) → ilove_yesugeum_axtax.py (공단 납부내역 화면은 사람이 띄움→눈으로 CSV, 미리보기→★'실제 수정'→--apply, 섹션 55)
+- 큐플러스 수출 입력(인보이스 PDF) → debug_explore\큐플러스수출\qplus_step.py 단계별 (미리보기→★'실제 추가', smbs 환율, 섹션 53)
 - 자료 폴더로 넣어줘 → file_away_axtax.py (미리보기→--apply)
+- 입출금확인 → bank_confirm_sheet_axtax.py 거래처원장.xlsx --firm 회사 (엑셀만, 차변=출금·대변=입금, 바탕화면 <회사> 출금확인_날짜.xlsx, 명령상세)
+- 매입 자산·불공제 검토 → purchase_review_axtax.py "전자세금계산서(매입).xlsx" --firm 회사 (위하고 매입 엑셀만, 바탕화면 <회사>_원본이름_검토.xlsx, 실행 뒤 품명 한 번 더 보기, 명령상세)
 - 납부서 → hometax_napbu_axtax.py (사람이 신고내역 화면 연 뒤, 섹션 16)
+- 재무제표증명원 발급 → hometax_fs_cert_axtax.py --firm --ym (★회사·종료연월, 미리보기→--apply, 관공서제출 기본, 사용자 예외 허용 2026-12-14, 섹션 51)
+- 퇴직급여 추계액 → wehago_retire_esti_axtax.py --firm --ym (★회사·기준월, 육아휴직자 --fix, 섹션 52)
+- 메모해줘 / 일정 보여줘 → schedule_memo_axtax.py add·show·done (바탕화면\클로드 ai\일정메모.md + 추가분은 일정\기한일 제목.md 따로, 〔기한〕 표기, 형식 고정, 금액 적지 않음)
 - 공통: 실행마다 [개선점]·[시간] 보고(해당 명령), 쓰기 작업은 저장·반영 뒤 재검사.
 
 ## 안전 — 이건 예외 없다
