@@ -1,0 +1,70 @@
+# 읽기만: 한미에프앤에프 계정별원장(SABK0107) 원재료 153·부재료 162 줄 → ledger_mat_YYYY.json. 인자 = 해(기본 2026 2025).
+# 2025 는 inv.set_year 로 기수 바꿔 읽고 finally 2026 으로 돌림. 2026-12-18
+import sys, os, json, re, time; sys.stdout.reconfigure(encoding="utf-8")
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
+import wehago_research_salary_axtax as w, wehago_invest_check_axtax as inv
+from playwright.sync_api import sync_playwright
+w.FIRM = "한미에프앤에프"
+years = [int(a) for a in sys.argv[1:]] or [2026, 2025]
+t0 = time.time()
+
+def ledger_tab(c):
+    tabs = [x for x in c.pages if "/account/SABK0107" in x.url and "한미에프" in x.locator("body").inner_text()[:3000]]
+    if len(tabs) != 1: raise SystemExit(f"한미 원장 탭 {len(tabs)}개")
+    return tabs[0]
+
+def read(sa, y):
+    got, lst, out = [], [], {}
+    h = lambda r: (got if "jungi_slip" in r.url else lst if "acctit_list" in r.url else []).append(r)
+    sa.on("response", h)
+    try:
+        sa.bring_to_front()
+        sa.locator("button:visible", has_text="조회").last.click(); sa.wait_for_timeout(6000)
+        if f"{y}.01.01" not in inv.hdr(sa): raise SystemExit(f"머리가 {y} 아님: {inv.hdr(sa)}")
+        accts = [(a["cd_acctit"], a["nm_acctit"], a["cnt"]) for a in lst[-1].json()["data"] if a["cd_acctit"][:3] in ("153", "162")]
+        print(y, "계정", accts)
+        for code, nm, cnt in accts:
+            cell = sa.locator("div,td,span", has_text=re.compile(rf"^\s*{code[:3]}\s*$")).locator("visible=true")
+            sa.mouse.move(250, 600)
+            for _ in range(40):
+                if cell.count(): break
+                sa.mouse.wheel(0, -300); sa.wait_for_timeout(300)
+            if not cell.count(): raise SystemExit(f"{code} {nm} 줄 못 찾음")
+            got.clear(); cell.first.click(); sa.wait_for_timeout(3500)
+            if not got: raise SystemExit(f"{code} 응답 없음")
+            rows = got[-1].json()
+            ac = {str(r.get("cd_acctit")) for r in rows if r.get("cd_acctit")}
+            assert ac <= {code}, f"{code} 응답 계정 {ac}"
+            out[code] = {"nm": nm, "cnt": cnt, "rows": rows}
+            print(y, code, nm, "줄", len(rows), "목록건수", cnt); sa.wait_for_timeout(1500)
+    finally:
+        sa.remove_listener("response", h)
+    json.dump(out, open(os.path.join(HERE, f"ledger_mat_{y}.json"), "w", encoding="utf-8"), ensure_ascii=False, default=str)
+
+def set_year(sa, y):   # read_grid_2025.py 와 같음: 이 탭 하나만 홈 → 기수 → 원장으로
+    if f"{y}.01.01" not in inv.hdr(sa):
+        sa.mouse.click(29, 97); sa.wait_for_timeout(4000)
+        m = re.search(r"\b0?(\d+)기\b", inv.hdr(sa)); m2 = re.search(r"(\d{4})\.01\.01", inv.hdr(sa))
+        if not (m and m2): raise SystemExit(f"기수 머리 못 읽음: {inv.hdr(sa)}")
+        want = int(m.group(1)) + (y - int(m2.group(1)))
+        sa.locator("button:visible", has_text=re.compile(r"^\s*\d+기\s*$")).first.click(); sa.wait_for_timeout(1500)
+        it = sa.get_by_text(f"{want:02d}기", exact=True).locator("visible=true")
+        if it.count() != 1: raise SystemExit(f"{want:02d}기 항목 {it.count()}개")
+        it.first.click(); sa.wait_for_timeout(5000)
+        for b in sa.locator("button[class*=commonDialog][class*=__close]:visible").all(): b.click()
+        if f"{y}.01.01" not in inv.hdr(sa): raise SystemExit(f"기수 바꾼 뒤 머리 {inv.hdr(sa)}")
+    if "SABK0107" not in sa.url:
+        sa.evaluate("u=>{location.hash=u.split('#')[1]}", ORIG)
+        sa.wait_for_timeout(6000)
+    if "SABK0107" not in sa.url: raise SystemExit("원장으로 못 옮김: " + sa.url[:80])
+
+with sync_playwright() as p:
+    real = p.chromium.connect_over_cdp(w.CDP).contexts[0]
+    sa = ledger_tab(real); ORIG = sa.url
+    try:
+        for y in years:
+            set_year(sa, y); read(sa, y)
+    finally:
+        if years != [2026]:
+            set_year(sa, 2026); print("기수 돌림:", inv.hdr(sa), sa.url[30:60])
+print(f"[시간] {time.time()-t0:.0f}초")

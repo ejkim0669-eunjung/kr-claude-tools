@@ -15,7 +15,8 @@ import settlement_check_axtax as s
 N, Y = int(sys.argv[1]), 2026
 GRID = sys.argv[2]
 FIRM = "한미에프앤에프"
-OUT = os.path.join(s.DESKTOP, f"{FIRM} {N}월 귀속 결산자료입력_{datetime.date.today():%Y%m%d}.xlsx")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import outdir
+OUT = outdir.out("form", f"{FIRM} {N}월 귀속 결산자료입력_{datetime.date.today():%Y%m%d}.xlsx")
 YEL = PatternFill("solid", fgColor="FFFF00")
 
 
@@ -150,11 +151,16 @@ def main():
     assets = [r for r in fa if r.get("cd_acctit")]
     subs = [r for r in fa if not r.get("cd_acctit")]
     # 사용자 2026-12-17: 대장에 800번대(판관)로 된 생산설비는 제조로. 차량운반구·비품·이름에 '임대'(덕암임대 건물)는 판관 그대로
+    # 사용자 2026-12-18: 건물은 대장 구분과 상관없이 전부 판관, 구축물은 전부 제조
     for r in assets:
         r["ty_cost_org"] = r["ty_cost"]
-        if r["ty_cost"] == "800번대" and r["nm_acctit"] not in ("차량운반구", "비품") and "임대" not in r["nm_fixast"]:
+        if r["nm_acctit"] in ("건물", "구축물"):
+            r["ty_cost"] = "800번대" if r["nm_acctit"] == "건물" else "500번대"
+        elif r["ty_cost"] == "800번대" and r["nm_acctit"] not in ("차량운반구", "비품") and "임대" not in r["nm_fixast"]:
             r["ty_cost"] = "500번대"
-    print("판관→제조 옮긴 자산", sum(r["ty_cost"] != r["ty_cost_org"] for r in assets), "개")
+    assert all(r["ty_cost"] == ("800번대" if r["nm_acctit"] == "건물" else "500번대") for r in assets if r["nm_acctit"] in ("건물", "구축물"))
+    print("판관→제조 옮긴 자산", sum(r["ty_cost"] != r["ty_cost_org"] and r["ty_cost"] == "500번대" for r in assets), "개 · 제조→판관",
+          sum(r["ty_cost"] != r["ty_cost_org"] and r["ty_cost"] == "800번대" for r in assets), "개")
     assert not any(r.get("da_trananddisuse") for r in assets), "양도·폐기 자산 있음 — 사람 확인"
     by = collections.OrderedDict()
     for r in assets: by.setdefault(r["nm_acctit"], []).append(r)
@@ -223,13 +229,13 @@ def main():
     pair, g25, only26g, only25g = compare_grid2025(wb, grid, names, R("1. 매출액"))
     # 안분 근거 시트
     a = wb.create_sheet("감가상각 안분")
-    a.append([f"고정자산관리대장 {Y} 회사계상상각비(연) → 1~{N}월 안분 (올해 취득분 = 취득월~{N}월). 대장 800번대 생산설비는 제조로 옮김(차량·비품·임대 건물은 판관)"]); a["A1"].font = Font(bold=True)
+    a.append([f"고정자산관리대장 {Y} 회사계상상각비(연) → 1~{N}월 안분 (올해 취득분 = 취득월~{N}월). 대장 800번대 생산설비는 제조로 옮김(차량·비품은 판관), 건물은 전부 판관·구축물은 전부 제조"]); a["A1"].font = Font(bold=True)
     a.append(["계정", "경비구분", "자산명", "취득일", "상각월수(연)", "회사계상상각비(연)", f"{N}월까지 월수", f"{N}월까지 상각비", "대장 경비구분"])
     for k, rs in by.items():
         for x in sorted(rs, key=lambda x: x["ty_cost"]):
             amt, mon, m, v = share(x)
             d = str(x["da_acquire"])
-            a.append([k, x["ty_cost"], x["nm_fixast"], f"{d[:4]}-{d[4:6]}-{d[6:]}", mon, amt, m, v, x["ty_cost_org"] + (" → 제조로 옮김" if x["ty_cost"] != x["ty_cost_org"] else "")])
+            a.append([k, x["ty_cost"], x["nm_fixast"], f"{d[:4]}-{d[4:6]}-{d[6:]}", mon, amt, m, v, x["ty_cost_org"] + ((" → 제조로 옮김" if x["ty_cost"] == "500번대" else " → 판관으로 옮김") if x["ty_cost"] != x["ty_cost_org"] else "")])
         for cost in ("500번대", "800번대"):
             if any(x["ty_cost"] == cost for x in rs):
                 a.append([f"{k} 소계", cost, "", "", "", sum(share(x)[0] for x in rs if x["ty_cost"] == cost), "", dep[(cost, k)]])
