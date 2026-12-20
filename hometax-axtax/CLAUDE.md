@@ -63,6 +63,8 @@
 - 입출금확인 → bank_confirm_sheet_axtax.py 거래처원장.xlsx --firm 회사 (엑셀만, 차변=출금·대변=입금, 바탕화면 <회사> 출금확인_날짜.xlsx, 명령상세)
 - 매입 자산·불공제 검토 → purchase_review_axtax.py "전자세금계산서(매입).xlsx" --firm 회사 (위하고 매입 엑셀만, 바탕화면 <회사>_원본이름_검토.xlsx, 실행 뒤 품명 한 번 더 보기, 명령상세)
 - 납부서 → hometax_napbu_axtax.py (사람이 신고내역 화면 연 뒤, 섹션 16)
+- 고정자산 등록 → wehago_fa_register_axtax.py --firm (미리보기→줄번호 --apply, 섹션 58)
+- 아이러브안과 결산(11/30) 이어서 → 화면지도 섹션 58 '다음 할 일' 먼저
 - 재무제표증명원 발급 → hometax_fs_cert_axtax.py --firm --ym (★회사·종료연월, 미리보기→--apply, 관공서제출 기본, 사용자 예외 허용 2026-12-14, 섹션 51)
 - 퇴직급여 추계액 → wehago_retire_esti_axtax.py --firm --ym (★회사·기준월, 육아휴직자 --fix, 섹션 52)
 - 법인 결산 준비(결산자료입력·원재료부재료 비교·세무조정 준비상황·사업장 요청자료) → settlement_prep_axtax.py --firm 상호 --month N (★회사·끝 달, 읽기만, 설정\<상호>.json, 섹션 57) — 한미는 --firm 한미에프앤에프 (옛 hanmi_settlement_axtax.py 도 됨)

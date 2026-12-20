@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
 """회사(cfg, --firm) N월까지 결산자료입력 폼 (엑셀만, 위하고에 쓰지 않음). 2026-12-17.
 본보기 없음 → 위하고 결산자료입력 그리드(read_grid.py 저장본) 그대로 A~D, 1행 제목·2행 머리.
-재고 = 위하고 저장본(기말 = 기초 = 2025년 말 재고, 아니면 멈춤).
+재고 = 위하고 저장본(기말 = 기초 = 2025년 말 재고, 아니면 멈춤). 기말 칸이 비어 있으면(개인 의원 의약품 등) 결산정리사항 C = 기초(2025년 말 재고) 넣고 매출원가↓·이익↑ 식(2026-12-19).
 감가상각 = 고정자산관리대장(read_fa.py) 회사계상상각비(연)를 N월까지 월수로 안분 → 경비구분 500번대는 제조 '(2). 일반감가상각비',
 800번대는 판관 '4). 감가상각비' 아래 B칸(노랑). 위에 걸리는 합계 줄 D 는 '위하고 값 + 상각비' 계산식.
 감가상각 경비구분 규칙 = 설정 dep_fixed(계정→구분)·move800_to_500(800번대 생산설비 제조로, keep 계정·이름 제외). 제조 줄이 없는 회사는 전부 판관.
 사용: AX_FIRM=상호 python -I make_form.py 11 grid_확인_11.json
 """
-import sys, os, json, datetime, collections, calendar
+import sys, os, re, json, datetime, collections, calendar
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, ROOT); sys.stdout.reconfigure(encoding="utf-8")
 import openpyxl
@@ -37,7 +37,7 @@ def share(r):
 
 
 # 결산자료입력 과목 → 2025 과목. ("m", 이름) = 제조원가명세서(read_mfg_2025.py), 그 밖 = 손익계산서. 같은 이름은 제조 구간이면 제조원가명세서.
-MAP = {"1. 매출액": "Ⅰ. 매출액", "2. 매출원가": "Ⅱ. 매출원가", "3. 매출총이익": "Ⅲ. 매출총이익",
+MAP = {"8. 소득세차감전이익": "Ⅷ. 소득세 차감전 이익", "1. 매출액": "Ⅰ. 매출액", "2. 매출원가": "Ⅱ. 매출원가", "3. 매출총이익": "Ⅲ. 매출총이익",
        "4. 판매비와 일반관리비": "Ⅳ. 판매비와 관리비", "2). 퇴직급여(전입액)": "퇴직급여", "4). 감가상각비": "감가상각비",
        "5). 대손상각": "대손상각비", "5. 영업이익": "Ⅴ. 영업이익", "6. 영업외 수익": "Ⅵ. 영업외수익", "1). 이자수익외": "Ⅵ. 영업외수익",
        "7. 영업외 비용": "Ⅶ. 영업외비용", "1). 이자비용외": "Ⅶ. 영업외비용", "8. 법인세차감전이익": "Ⅷ. 법인세차감전이익",
@@ -202,6 +202,8 @@ def main():
         if a in row and b in row: assert G(a)["p1"] == G(b)["p1"], f"{b} ≠ {a} — 위하고 저장본 재고가 2025년 말이 아님"
     if "(4). 기말 재공품 재고액" in row: assert not (G("(4). 기말 재공품 재고액")["p1"] or 0), "기말 재공품 있음 — 사람 확인"
     has_mfg = "(2). 일반감가상각비" in row   # 제조원가 구간이 있는 회사
+    TAXR = "8. 법인세차감전이익" if "8. 법인세차감전이익" in row else "8. 소득세차감전이익"   # 개인 = 소득세
+    TAXP = "Ⅷ. 법인세차감전이익" if TAXR.startswith("8. 법인") else "Ⅷ. 소득세 차감전 이익"
     fa = cfg.load("fa_2026.json")["rows"]
     assets = [r for r in fa if r.get("cd_acctit")]
     subs = [r for r in fa if not r.get("cd_acctit")]
@@ -232,10 +234,16 @@ def main():
         dep[(r["ty_cost"], r["nm_acctit"])] += share(r)[3]
     # 위하고 그리드에 상각 줄이 이미 있으면 겹침 → 멈춤
     hm, hs = (R("(2). 일반감가상각비") if has_mfg else None), R("4). 감가상각비")
+    HDR = re.compile(r"^(\d+\)|\d+\.|\(\d+\)|\d+\))")
+    KID = {}
     for h in [x for x in (hm, hs) if x]:
-        for r in range(h + 1, h + 9):   # 머리 줄은 위하고 값 있어도 됨(매각 전표 상각 등) — 자산 줄만 비어 있어야
+        e = h + 1
+        while e < h + 9 and e - 3 < len(names) and not HDR.match(names[e - 3]): e += 1
+        KID[h] = range(h + 1, e)
+    for h in [x for x in (hm, hs) if x]:
+        for r in KID[h]:   # 머리 줄은 위하고 값 있어도 됨(매각 전표 상각 등) — 자산 줄만 비어 있어야
             g = grid[r - 3]; assert not (g["p0"] or g["p1"] or g["p2"]), f"{names[r-3]} 에 위하고 값이 이미 있음"
-    SUMD = {h: f"SUM(D{h+1}:D{h+8})" for h in (hm, hs) if h}   # 이번에 더하는 상각(자산 줄 합)
+    SUMD = {h: f"SUM(D{KID[h][0]}:D{KID[h][-1]})" for h in (hm, hs) if h}   # 이번에 더하는 상각(자산 줄 합)
     IJ = int(C.get("ij") or 0)   # 가지급금 인정이자(사람이 준 금액) → 이자수익 결산분개
 
     wb = openpyxl.Workbook(); ws = wb.active; ws.title = "Sheet1"
@@ -252,7 +260,7 @@ def main():
             ws.cell(r, c, v if v else None).number_format = "#,##0"
     # 상각 줄 B칸
     for h, cost in [x for x in ((hm, "500번대"), (hs, "800번대")) if x[0]]:
-        kids = range(h + 1, h + 9)
+        kids = KID[h]
         for r in kids:
             v = dep.get((cost, names[r - 3]))
             if v:
@@ -267,21 +275,37 @@ def main():
         r = R(n); ws.cell(r, 4).value = f"={G(n)['p2'] or 0}+{SUMD[hm]}"; ws.cell(r, 4).fill = YEL
     if has_mfg: r = R("3. 매출총이익"); ws.cell(r, 4).value = f"={G('3. 매출총이익')['p2'] or 0}-{SUMD[hm]}"; ws.cell(r, 4).fill = YEL
     r = R("4. 판매비와 일반관리비"); ws.cell(r, 4).value = f"={G('4. 판매비와 일반관리비')['p2'] or 0}+{SUMD[hs]}"; ws.cell(r, 4).fill = YEL
-    for n in ("5. 영업이익", "8. 법인세차감전이익"):
+    for n in ("5. 영업이익", TAXR):
         r = R(n); ws.cell(r, 4).value = f"={G(n)['p2'] or 0}" + (f"-{SUMD[hm]}" if hm else "") + f"-{SUMD[hs]}" + (f"+B{R('이자수익')}" if IJ and n.startswith("8") else ""); ws.cell(r, 4).fill = YEL
     if IJ:   # 인정이자 → 이자수익 결산분개(B), 위 합계 줄은 위하고 값 + B
         ri = R("이자수익"); ws.cell(ri, 2).value = IJ; ws.cell(ri, 2).fill = YEL; ws.cell(ri, 2).number_format = "#,##0"
         ws.cell(ri, 5).value = C.get("ij_note", "가지급금 인정이자(사람이 준 금액) — 미수수익/이자수익")
         for n in ("1). 이자수익외", "6. 영업외 수익"):   # 세부 줄 D 는 위하고처럼 비워 둠
             r = R(n); ws.cell(r, 4).value = f"={G(n)['p2'] or 0}+B{ri}"; ws.cell(r, 4).fill = YEL
-    ws.cell(R("8. 법인세차감전이익"), 5).value = "위하고 결산금액 − 감가상각비(제조·판관)"
+    INV, INV_ROWS = [], set()
+    for k in ("의약품", "상품"):
+        a0, b0 = f"(1). 기초 {k} 재고액", next((n for n in row if n.endswith(f"기말 {k} 재고액")), None)
+        if a0 in row and b0 and not (G(b0)["p1"] or 0) and (G(a0)["p1"] or 0):
+            assert not (G(b0)["p0"] or G(b0)["p2"]), f"{b0} 에 위하고 값 있음"
+            ra, rb = R(a0), R(b0); INV.append((k, rb, G(a0)["p1"]))
+            ws.cell(rb, 3).value = f"=C{ra}"; ws.cell(rb, 3).fill = YEL; ws.cell(rb, 3).number_format = "#,##0"
+            ws.cell(rb, 4).value = f"=C{rb}"; ws.cell(rb, 4).fill = YEL; ws.cell(rb, 4).number_format = "#,##0"
+            ws.cell(rb, 5).value = "2025년 말 재고 그대로(= 기초, 사용자 2026-12-19)"
+            INV_ROWS.add(rb)
+            for n, sg in ((f"{k}매출원가", "-"), ("2. 매출원가", "-"), ("3. 매출총이익", "+"), ("5. 영업이익", "+"), (TAXR, "+")):
+                if n not in row: continue
+                r = R(n); cur = ws.cell(r, 4).value
+                ws.cell(r, 4).value = (cur if isinstance(cur, str) and cur.startswith("=") else f"={G(n)['p2'] or 0}") + f"{sg}C{rb}"
+                ws.cell(r, 4).fill = YEL; INV_ROWS.add(r)
+    INV_AMT = sum(v for _, _, v in INV)
+    ws.cell(R(TAXR), 5).value = "위하고 결산금액 − 감가상각비(제조·판관)" + (" + 기말재고" if INV else "")
     # 이익율: 올해 = 세전이익 D ÷ 매출액 D(식), 2025 = read_pl_2025.py 저장본(손익계산서 전기 칸) 세전이익 ÷ 매출액
     pl = cfg.load("pl_2025.json")[0]["body"]
     pg = lambda n: [x for x in pl if x["nm_acctit"].strip() == n]
-    ps, pe = pg("Ⅰ. 매출액"), pg("Ⅷ. 법인세차감전이익"); assert len(ps) == len(pe) == 1
+    ps, pe = pg("Ⅰ. 매출액"), pg(TAXP); assert len(ps) == len(pe) == 1
     rate25 = round(float(pe[0]["mn_btotal2"]) / float(ps[0]["mn_btotal2"]), 4)
     assert abs(rate25 * 100 - float(pe[0]["percent2"])) < 0.01, "2025 이익율 ≠ 위하고 비율 칸"
-    re_ = R("8. 법인세차감전이익")
+    re_ = R(TAXR)
     ws.cell(re_, 6, f"{Y}년 이익율({N}월까지)").font = Font(bold=True)
     ws.cell(re_, 7, f"=D{re_}/D{R('1. 매출액')}").number_format = "0.00%"; ws.cell(re_, 7).fill = YEL
     ws.cell(re_ + 1, 6, f"{Y-1}년 이익율").font = Font(bold=True)
@@ -318,34 +342,35 @@ def main():
     # 재검사: 다시 열어 위하고 값·상각 칸·합계 대조
     b = openpyxl.load_workbook(OUT).active
     bad = []
-    edited = {R(n) for n in up_m + (["3. 매출총이익"] if has_mfg else []) + ["4. 판매비와 일반관리비", "5. 영업이익", "8. 법인세차감전이익"] + (["이자수익", "1). 이자수익외", "6. 영업외 수익"] if IJ else [])} | {hm, hs}
+    edited = {R(n) for n in up_m + (["3. 매출총이익"] if has_mfg else []) + ["4. 판매비와 일반관리비", "5. 영업이익", TAXR] + (["이자수익", "1). 이자수익외", "6. 영업외 수익"] if IJ else [])} | {hm, hs}
     for i, g in enumerate(grid):
         r = 3 + i
         if b.cell(r, 1).value != g["nm_item"]: bad.append(f"{r}행 과목")
-        if (b.cell(r, 3).value or 0) != (g.get("p1") or 0): bad.append(f"C{r} 위하고와 다름")
-        if r not in edited and not ((hm and hm < r <= hm + 8) or hs < r <= hs + 8) and (b.cell(r, 4).value or 0) != (g.get("p2") or 0): bad.append(f"D{r} 위하고와 다름")
+        if r not in INV_ROWS and (b.cell(r, 3).value or 0) != (g.get("p1") or 0): bad.append(f"C{r} 위하고와 다름")
+        if r not in edited and not ((hm and r in KID[hm]) or r in KID[hs]) and r not in INV_ROWS and (b.cell(r, 4).value or 0) != (g.get("p2") or 0): bad.append(f"D{r} 위하고와 다름")
     for h, cost in [x for x in ((hm, "500번대"), (hs, "800번대")) if x[0]]:
-        got = sum(b.cell(r, 2).value or 0 for r in range(h + 1, h + 9))
+        got = sum(b.cell(r, 2).value or 0 for r in KID[h])
         want = sum(v for (c, _), v in dep.items() if c == cost)
         if got != want: bad.append(f"{cost} 상각 칸 합 다름")
     if sum(dep.values()) != sum(share(x)[3] for x in assets): bad.append("상각 합계")
     if b.cell(re_ + 1, 7).value != rate25 or not str(b.cell(re_, 7).value).startswith("=D"): bad.append("이익율 칸")
-    for n, k in ((("8. 법인세차감전이익", "Ⅷ. 법인세차감전이익"), ("1. 매출액", "Ⅰ. 매출액")) if cmp_rows else ()):
+    for n, k in (((TAXR, TAXP), ("1. 매출액", "Ⅰ. 매출액")) if cmp_rows else ()):
         if b.cell(R(n), 10).value != int(float(pg(k)[0]["mn_btotal2"])): bad.append(f"2025 {n} 칸")
     cg = openpyxl.load_workbook(OUT)["2025 결산자료입력 비교"] if pair else None
-    for n, k in ((("1. 매출액", "Ⅰ. 매출액"), ("8. 법인세차감전이익", "Ⅷ. 법인세차감전이익")) if pair else ()):
+    for n, k in ((("1. 매출액", "Ⅰ. 매출액"), (TAXR, TAXP)) if pair else ()):
         if cg.cell(R(n), 3).value != int(float(pg(k)[0]["mn_btotal2"])): bad.append(f"2025 결산자료입력 {n} ≠ 손익계산서 전기")
     if pair and len(pair) < len(grid) - 3: bad.append(f"2025 줄 맞춤 {len(pair)}/{len(grid)}")
     errs = excel_errors(OUT)
     print(f"2025 비교: {cmp_rows}줄에 값, 2025에만 있는 과목: {only25 or '없음'}")
     print(f"2025 결산자료입력 비교: {len(pair)}줄 맞춤, 2026만 {only26g}, 2025만(값) {only25g}")
     # 올해 이익율 값(식 계산): 위하고 세전 − 상각 ÷ 매출
-    rate26 = ((G("8. 법인세차감전이익")["p2"] or 0) - sum(dep.values()) + IJ) / G("1. 매출액")["p2"]
+    rate26 = ((G(TAXR)["p2"] or 0) - sum(dep.values()) + IJ + INV_AMT) / G("1. 매출액")["p2"]
     print(f"이익율 {Y}({N}월까지, 상각 반영) {rate26:.2%} / {Y-1} {rate25:.2%}")
     tm = sum(v for (c, _), v in dep.items() if c == "500번대"); ts = sum(v for (c, _), v in dep.items() if c == "800번대")
     yr = sum(share(x)[0] for x in assets)
     print(f"자산 {len(assets)}개, 연 회사계상상각비 {s.dig(yr)} → {N}월까지 제조 {s.dig(tm)} / 판관 {s.dig(ts)} / 합 {s.dig(tm+ts)}")
     if prev_n is not None: print(f"이전 파일 비교: B·C 입력이 다른 줄 {prev_n}개 (시트 '이전 파일 비교', D 차이는 엑셀 열면 계산)")
+    print(f"기말재고(2025년 말 = 기초) 넣은 줄 {[k for k, _, _ in INV] or '없음'}")
     print("[재검사]", bad or "통과", "[엑셀 오류]", errs or "없음")
     print("저장:", OUT)
 

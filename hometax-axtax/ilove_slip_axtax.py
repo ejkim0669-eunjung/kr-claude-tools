@@ -13,6 +13,9 @@
 규칙(화면지도 섹션 22): 그 달 말일, 유형 20.면건, 금액=공급가액.
   표(의료수입금액 최종 2026, 행=6+월) 열 → 품명/거래처/분개/수입계정
   환수금은 항상 음수(2026-12-04 사람 결정). 의료급여는 자동 분개 41400 을 41500 으로 고친다.
+★본인부담 중복(2026-12-19 사람 결정): 본인부담은 카드·현영(일반의료수입)에 이미 들어 있다.
+  1~10월 (본인) 전표 중복분은 11/30 일반전표 29번으로 조정함 → BONIN_FROM(11월)부터 B·G열 (본인) 전표를 만들지 않고,
+  그 달에 (본인) 전표가 있으면 확인필요. 1~10월 (본인) 금액이 바뀌면 조정분개도 고쳐야 하므로 '수정' 대신 확인필요.
 안전: 확인필요 줄이 하나라도 있는 달은 그 달 전체를 손대지 않는다(중복·엉뚱한 수정 방지).
       바꾼 달은 다시 조회해 줄·금액·분개 계정을 대조, 틀리면 멈춤. 금액은 화면에 자릿수만 찍는다.
       로그인 화면이면 멈춤. Esc 키·F2 는 쓰지 않는다('화면구성' 창은 취소 버튼으로만 닫음).
@@ -39,6 +42,7 @@ LINES = [
     ("I", "장애인의료비", "586", "2", "+", "41500"),        # 의료급여(공단)과 같게(2026-12-04 사람 지정)
 ]
 TRADES = ("583", "584", "585", "586")
+BONIN_COLS, BONIN_FROM = ("B", "G"), 11   # (본인) 열, 이 달부터 (본인) 전표 안 만듦(중복 방지)
 ONLY = {"요양": ("B", "C", "E", "D"), "의료": ("G", "H"), "장애인": ("I",)}   # --only: 표 열로 거름
 G = "Grids.getActiveGrid()"
 
@@ -54,6 +58,8 @@ def plan_month(ws, m, only=None):
     out = []
     for col, good, trade, bun, sign, acct in LINES:
         if only and col not in ONLY[only]:
+            continue
+        if col in BONIN_COLS and m >= BONIN_FROM:   # 본인부담은 카드·현영에 들어 있음 — 중복 전표 안 만듦
             continue
         v = ws[f"{col}{r}"].value
         if v in (None, "", 0):
@@ -266,12 +272,16 @@ def classify(plan, rows, m, last):
             acts.append(("확인필요", ln, None, "날짜가 말일 아님"))
         elif hit[0]["mn_sum"] == ln["amt"]:
             acts.append(("같음", ln, hit[0], ""))
+        elif ln["col"] in BONIN_COLS and m < BONIN_FROM:
+            acts.append(("확인필요", ln, hit[0], "본인부담 금액 바뀜 — 11/30 조정분개(전표29)도 같이 고쳐야 함"))
         else:
             acts.append(("수정", ln, hit[0], "금액 다름"))
     for r in mine:   # 표에 없는 전표 줄
         if key(r) in plan_keys:
             continue
         why = "표 빈칸인데 전표 있음" if key(r) in known else "모르는 품명"
+        if "(본인)" in (r["nm_good"] or "") and m >= BONIN_FROM:
+            why = "본인부담 전표 — 카드·현영 매출과 중복(지울지 사람 확인)"
         acts.append(("확인필요", None, r, why))
     return acts
 
@@ -289,6 +299,16 @@ def selftest():
     want = [("같음", "B"), ("수정", "C"), ("추가", "E"), ("확인필요", "G"),
             ("확인필요", "환수금"), ("확인필요", "이상한품명")]
     assert got == want, got
+    # 본인부담 중복 방지: 11월부터 (본인) 전표 있으면 확인필요, 1~10월 (본인) 금액 바뀌면 확인필요
+    got = [(w, why) for w, _, _, why in classify([], [row("요양급여(본인)", "583", 10, "20261130")], 11, 30)]
+    assert got == [("확인필요", "본인부담 전표 — 카드·현영 매출과 중복(지울지 사람 확인)")], got
+    got = [w for w, *_ in classify([ln("B", "요양급여(본인)", "583", 11)], [row("요양급여(본인)", "583", 10)], 3, 31)]
+    assert got == ["확인필요"], got
+    class W:   # 표 흉내: 11월 B·G 값 있어도 계획에 안 들어감
+        def cell(self, r, c): return type("C", (), {"value": 11})()
+        def __getitem__(self, k): return type("C", (), {"value": 100})()
+    assert [x["col"] for x in plan_month(W(), 11)] == ["C", "E", "D", "H", "I"], plan_month(W(), 11)
+    assert "B" in [x["col"] for x in plan_month(type("W2", (W,), {"cell": lambda s, r, c: type("C", (), {"value": 3})()})(), 3)]
     print("selftest 통과")
 
 

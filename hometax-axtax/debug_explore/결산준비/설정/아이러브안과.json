@@ -1,0 +1,17 @@
+{
+ "name": "아이러브안과의원",
+ "full": "아이러브안과의원",
+ "biz": "1399961707",
+ "outdir": "안과검토한 엑셀자료",
+ "dep_fixed": {},
+ "move800_to_500": false,
+ "car_exclude": [
+  "지게차"
+ ],
+ "adj2025": [],
+ "adj2025_note": "개인사업자 — 2025 종합소득 조정계산서 아직 안 넣음",
+ "notes": {},
+ "req_hint": {},
+ "req_extra": [],
+ "extra_rows": []
+}

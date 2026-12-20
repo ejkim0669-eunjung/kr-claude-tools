@@ -4,6 +4,8 @@
   python -I purchase_review_axtax.py "전자세금계산서(매입)_YYYYMMDD.xlsx" --firm 회사명 [--out 경로] [--no-open] [--selftest]
 
 읽는 칸: 일자·Code·거래처·유형·품명·공급가액·…·차변계정 (머리글 이름으로 찾음, 없으면 멈춤).
+위하고 매입매출장(전체) 엑셀도 됨(2026-12-19): 전표일자→일자, 사업자(주민)번호→Code(거래처), 54.불공→불공, 계정과목→차변계정,
+  매출 줄·중간의 월계/누계 줄은 손대지 않고 그 자리에 둠. 매입이 전부 불공(면세사업자·병의원)이면 불공 판정은 끔.
 표시(M 검토구분 · N 검토내용 · O 원래행), 정렬 = 자산 → 자산? → 계정 → 불공 → 불공? → 나머지(원래 순서), 소계·합계 줄은 맨 아래.
 색: 노랑 = 자산·자산? / 파랑 = 계정 / 주황 = 불공·불공?.  ★규칙으로 잡는 후보일 뿐 — 실행 뒤 사람이(클로드가) 품명을 한 번 더 본다.
 저장: 바탕화면\<회사>_<원본이름>_검토.xlsx, 저장 뒤 원래행 기준으로 원본과 줄마다 대조. 원본 파일은 안 고침. 위하고·홈택스 안 씀.
@@ -19,7 +21,9 @@ COLS = ('일자', 'Code', '거래처', '유형', '품명', '공급가액', '부�
 ORDER = {'자산': 0, '자산?': 1, '계정': 2, '불공': 3, '불공?': 4}
 FILL = {'자산': 'FFFF99', '자산?': 'FFFF99', '계정': 'CCE5FF', '불공': 'FFCC99', '불공?': 'FFCC99'}
 ASSET_ACCTS = ('기계장치', '비품', '차량운반구', '공구와기구', '공구와 기구', '건물', '구축물', '시설장치',
-               '소프트웨어', '건설중인자산', '토지')
+               '소프트웨어', '건설중인자산', '토지', '의료기기')
+LEDGER = {'Code': '계정코드', '전표일자': '일자', '사업자(주민)번호': 'Code', '매입/매출유형': '유형', '계정과목': '차변계정'}
+INTERIOR = re.compile(r'인테리어|공사')
 REPAIR_LIMIT = 6_000_000        # 법인세법 시행령 31③1: 개별자산별 연 수선비 600만원 미만은 비용
 EQUIP = re.compile(r'저울|컴퓨터|노트북|모니터|프린터|복합기|에어컨|냉난방기|냉장고|책상|의자|금고|카메라 설치|CCTV 설치')
 REPAIR_WORD = re.compile(r'공사|수리|교체|교환|용접|수선|정비|청소')
@@ -38,9 +42,11 @@ def key(s):
 def classify(rows):
     """rows: [(행번호, {칸이름: 값})] (데이터 줄만) → {행번호: (구분, 메모)}. 앞 규칙이 먼저."""
     out = {}
+    exempt = bool(rows) and all(d['유형'] == '불공' for _, d in rows)   # 면세사업자: 불공 표시는 소음
 
     def put(r, kind, memo):
-        out.setdefault(r, (kind, memo))
+        if not (exempt and kind.startswith('불공')):
+            out.setdefault(r, (kind, memo))
 
     # 수선비는 거래처(Code)별 한 해 합으로 600만원 판단 — 같은 기계인지는 사람이 확인
     repair = {}
@@ -50,7 +56,7 @@ def classify(rows):
     # 같은 품명이 서로 다른 계정
     acct_by_item = {}
     for r, d in rows:
-        if key(d['품명']):
+        if key(d['품명']) and key(d['차변계정']) not in ('', '복수거래분개'):   # 매입매출장 복수분개 줄은 계정 비교 안 함
             acct_by_item.setdefault(key(d['품명']), {}).setdefault(key(d['차변계정']), []).append(r)
     has_bulgong_car = any(d['유형'] == '불공' and '차량' in key(d['차변계정']) for _, d in rows)
 
@@ -75,12 +81,15 @@ def classify(rows):
                 put(r, '자산?', memo)
         if DISPOSE.search(item):
             put(r, '자산?', '처분·철거 비용 - 장부에 그 자산 남아 있으면 처분 처리')
-        if EQUIP.search(item) and not REPAIR_WORD.search(item) and a != '상품' and a not in ASSET_ACCTS:
+        if (EQUIP.search(item) and not REPAIR_WORD.search(item) and not re.search(r'임대|렌탈|리스', item)
+                and a != '상품' and a not in ASSET_ACCTS):
             put(r, '계정', '장비 구입으로 보임 - 비품 또는 소모품비(100만원 이하·측정기기 등은 비용 가능, 시행령31④⑥)')
         if a == '상품' and REPAIR_WORD.search(item):
             put(r, '계정', '수리·공사로 보임 - 상품→수선비 검토')
         if a == '소모품비' and REPAIR_WORD.search(item):
             put(r, '계정', '수리·청소로 보임 - 소모품비→수선비 검토')
+        if INTERIOR.search(item) and a not in ('상품', '소모품비', '수선비') and a not in ASSET_ACCTS:
+            put(r, '자산?', '인테리어·공사 - 비용 계정 아님, 시설장치(자산) 검토')
         accts = acct_by_item.get(key(item), {})
         if len(accts) > 1:
             other = '; '.join(f'{k} {",".join(map(str, v[:4]))}행' for k, v in accts.items() if k != acct)
@@ -103,17 +112,25 @@ def read(path):
     wb = openpyxl.load_workbook(path)
     ws = wb.active
     head = [str(c.value or '').strip() for c in ws[1]]
+    ledger = '전표일자' in head      # 위하고 매입매출장(전체)
+    if ledger:
+        head = [LEDGER.get(key(h), h) for h in head]
     miss = [c for c in COLS if c not in head]
     if miss:
-        raise SystemExit(f'머리글에 없음: {miss} — 위하고 매입 전자세금계산서 엑셀이 맞는지 확인')
+        raise SystemExit(f'머리글에 없음: {miss} — 위하고 매입 전자세금계산서 엑셀 또는 매입매출장이 맞는지 확인')
     idx = {c: head.index(c) for c in COLS}
+    gubun = head.index('구분') if ledger and '구분' in head else None
     data, tail = [], []
     for r in range(2, ws.max_row + 1):
         v = [c.value for c in ws[r]]
-        if re.fullmatch(r'\d{2}-\d{2}', str(v[idx['일자']] or '').strip()):
-            if tail:
+        is_buy = gubun is None or str(v[gubun] or '').strip() == '매입'
+        if is_buy and re.fullmatch(r'(\d{4}-)?\d{2}-\d{2}', str(v[idx['일자']] or '').strip()):
+            if tail and not ledger:
                 raise SystemExit(f'{r}행: 소계·합계 줄 뒤에 일자 줄이 또 있음 — 멈춤')
-            data.append((r, {c: v[i] for c, i in idx.items()}))
+            d = {c: v[i] for c, i in idx.items()}
+            if ledger:
+                d['유형'] = re.sub(r'^\d+\.', '', str(d['유형'] or '').strip())
+            data.append((r, d))
         elif any(x not in (None, '') for x in v):
             tail.append(r)
     return wb, ws, data, tail
@@ -131,7 +148,8 @@ def write(wb, ws, data, tail, marks, dst):
             ws.cell(r, c).fill = PatternFill('solid', fgColor=FILL[kind])
     rows = [(r, [(c.value, copy(c._style)) for c in ws[r][:cN]]) for r, _ in data]
     rows.sort(key=lambda t: (ORDER.get(marks.get(t[0], ('',))[0], 9), t[0]))
-    for new, (old, cells) in enumerate(rows, 2):
+    slots = [r for r, _ in data]     # 데이터 줄 자리에만 다시 씀 — 중간에 낀 월계·매출 줄은 그 자리 그대로
+    for new, (old, cells) in zip(slots, rows):
         for c, (v, st) in enumerate(cells, 1):
             cell = ws.cell(new, c)
             cell.value = v          # ws.cell(.., None) 은 빈 값을 안 덮어써서 따로 넣음
@@ -142,7 +160,7 @@ def write(wb, ws, data, tail, marks, dst):
     L = openpyxl.utils.get_column_letter
     ws.column_dimensions[L(cM)].width = 10
     ws.column_dimensions[L(cN)].width = 80
-    ws.auto_filter.ref = f'A1:{L(cO)}{len(data) + 1}'
+    ws.auto_filter.ref = f'A1:{L(cO)}{slots[-1] if slots else 1}'
     try:
         wb.save(dst)
     except PermissionError:
@@ -150,15 +168,16 @@ def write(wb, ws, data, tail, marks, dst):
     return ncol
 
 
-def recheck(src, dst, ncol, marks, ndata):
+def recheck(src, dst, ncol, marks, slots):
     f = lambda r: tuple(None if v == '' else v for v in r[:ncol])
     a = list(openpyxl.load_workbook(src, read_only=True, data_only=True).active.iter_rows(values_only=True))
     b = list(openpyxl.load_workbook(dst, data_only=True).active.iter_rows(values_only=True))
-    body = b[1:ndata + 1]
+    ndata, ss = len(slots), set(slots)
+    body = [b[s - 1] for s in slots]
     olds = [r[ncol + 2] for r in body]
-    ok = (len(a) == len(b) and len(set(olds)) == ndata
+    ok = (len(a) == len(b) and set(olds) == ss
           and all(f(a[o - 1]) == f(r) for o, r in zip(olds, body))
-          and all(f(x) == f(y) for x, y in zip(a[ndata + 1:], b[ndata + 1:]))
+          and all(f(a[i]) == f(b[i]) for i in range(1, len(a)) if i + 1 not in ss)
           and sum(1 for r in body if r[ncol]) == len(marks))
     if not ok:
         raise SystemExit('재검사 실패 — 저장본이 원본과 다름. 결과 쓰지 말 것')
@@ -190,6 +209,9 @@ def selftest():
             13: '계정', 14: '계정', 15: '자산?'}
     got = {r: k for r, (k, _) in m.items()}
     assert got == want, (got, want)
+    ex = classify(list(enumerate([D('1', '불공', '인테리어 공사', 3e6, '지급수수료'), D('2', '불공', '렌즈', 9e6, '의료기기'),
+                                  D('3', '불공', '선물', 1e5, '복리후생비')], 2)))   # 면세: 불공 표시 없음
+    assert {r: k for r, (k, _) in ex.items()} == {2: '자산?', 3: '자산'}, ex
     print('selftest OK')
 
 
@@ -212,10 +234,12 @@ def main():
     stem = re.sub(r'\s*\(\d+\)$', '', os.path.splitext(os.path.basename(a.xlsx))[0])
     dst = a.out or os.path.join(os.path.expanduser('~'), 'Desktop', f'{a.firm}_{stem}_검토.xlsx')
     ncol = write(wb, ws, data, tail, marks, dst)
-    recheck(a.xlsx, dst, ncol, marks, len(data))
+    recheck(a.xlsx, dst, ncol, marks, [r for r, _ in data])
     t.lap('저장·재검사')
     names = {r: str(d['품명'] or '') for r, d in data}
     print(f'데이터 {len(data)}줄 중 표시 {len(marks)}줄')
+    if data and all(d['유형'] == '불공' for _, d in data):
+        print('  매입 전부 불공 — 면세사업자로 보고 불공 판정은 껐음')
     for k in ORDER:
         rs = sorted(r for r, (kk, _) in marks.items() if kk == k)
         if rs:
