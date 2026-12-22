@@ -16,8 +16,12 @@
 ## 명령 색인 (상세 = 명령상세.md, 모두 `python -I`)
 ★표시 = 먼저 물을 것 / 승인 말. "dry" = --dry·미리보기 먼저 보이기.
 - 홈택스 조회해줘 → hometax_axtax.py scheduled --config 홈택스_조회.json (끝나면 합계표 되묻기)
-- 사회보험 조회해줘 → social_insurance_axtax.py
+- 사회보험 조회해줘 → social_insurance_list_axtax.py YYYY-MM (★연월만 묻기, 세 사이트 로그인만 사람, 명단 전체·플레이모도 제외, 건강·연금·고용 → 바탕화면\사회보험_YYYY년M월\<상호>, 받은 곳 건너뜀(--redo), 빈 지원금 휴지통, _점검표.xlsx, 산재 안 받음, 섹션 61) — 옛 social_insurance_axtax.py 는 안 씀
+  (한 보험만: 건강 nhis_edi_list · 연금 nps_edi_list · 고용 comwel_gy_list _axtax.py YYYY-MM [번호] [--redo])
 - 4대보험 고지내역 → wehago_notice + comwel_gy + nps_by_list (★연월)
+- 4대보험 화면 한 회사씩 열기 → wehago_ins_open_axtax.py [명단번호|next] (사회보험 조회명단, 열기만)
+- 급여대장 → wehago_payroll_ledger_axtax.py YYYY-MM (★귀속월, 점검→승인 뒤 --copy·--reflect[--nps]→--pdf→--also-slip, 섹션 62)
+- 급여대장 출력 → wehago_payroll_ledger_axtax.py YYYY-MM --print (--dry 먼저, 사회보험 회사 폴더 pdf·xlsx, 삼성 1부·한 장 맞춤, 섹션 62)
 - 급여대장 4대보험 대조 → wehago_ins_deduct_check_axtax.py YYYY-MM (★귀속월, 읽기만, 섹션 47)
 - 원천세 신고전 점검 → wehago_payroll_check_axtax.py YYYY-MM (★귀속월)
 - 원천세 신고(법인 이자) → wehago_interest_wht_axtax.py (점검→--apply→--close, 섹션 31)
@@ -63,13 +67,21 @@
 - 입출금확인 → bank_confirm_sheet_axtax.py 거래처원장.xlsx --firm 회사 (엑셀만, 차변=출금·대변=입금, 바탕화면 <회사> 출금확인_날짜.xlsx, 명령상세)
 - 매입 자산·불공제 검토 → purchase_review_axtax.py "전자세금계산서(매입).xlsx" --firm 회사 (위하고 매입 엑셀만, 바탕화면 <회사>_원본이름_검토.xlsx, 실행 뒤 품명 한 번 더 보기, 명령상세)
 - 납부서 → hometax_napbu_axtax.py (사람이 신고내역 화면 연 뒤, 섹션 16)
+- 새 수임처 등록(위하고) → wehago_new_client_axtax.py --cert --form --open-date (미리보기→--apply, 법인 개업=등기부 설립일·12월결산 1기=설립일~12/31, 태그 김은정법인사업자, 섹션 60)
 - 고정자산 등록 → wehago_fa_register_axtax.py --firm (미리보기→줄번호 --apply, 섹션 58)
 - 아이러브안과 결산(11/30) 이어서 → 화면지도 섹션 58 '다음 할 일' 먼저
 - 재무제표증명원 발급 → hometax_fs_cert_axtax.py --firm --ym (★회사·종료연월, 미리보기→--apply, 관공서제출 기본, 사용자 예외 허용 2026-12-14, 섹션 51)
+- 지방세 과세증명 발급(위택스) → wetax_tax_cert_axtax.py --name --biz --sido --sgg (★누구·사업장·관할·연도, 미리보기→승인→--resume(그 신청서 제출+PDF), 이미 발급분 PDF만 --pdf, 여러 건은 바탕화면 '지방세 과세증명 명단.xlsx' --list(점검)→--list --apply, 보안문자는 사람, 사용자 예외 허용 2026-12-20, 섹션 59)
 - 퇴직급여 추계액 → wehago_retire_esti_axtax.py --firm --ym (★회사·기준월, 육아휴직자 --fix, 섹션 52)
 - 법인 결산 준비(결산자료입력·원재료부재료 비교·세무조정 준비상황·사업장 요청자료) → settlement_prep_axtax.py --firm 상호 --month N (★회사·끝 달, 읽기만, 설정\<상호>.json, 섹션 57) — 한미는 --firm 한미에프앤에프 (옛 hanmi_settlement_axtax.py 도 됨)
 - 메모해줘 / 일정 보여줘 → schedule_memo_axtax.py add·show·done (바탕화면\클로드 ai\일정메모.md + 추가분은 일정\기한일 제목.md 따로, 〔기한〕 표기, 형식 고정, 금액 적지 않음)
 - 공통: 실행마다 [개선점]·[시간] 보고(해당 명령), 쓰기 작업은 저장·반영 뒤 재검사.
+
+## ★제외 거래처 — 모든 작업 (사용자 지정 2026-12-21)
+- 플레이모도클럽·플레이모도클럽 정자점은 어떤 명령에서도 조회·작성·수정 대상에서 뺀다.
+  명단·엑셀·화면 목록에 있어도 건너뛰고, 미리보기·결과 보고에 '제외'로 적는다.
+  스크립트가 스스로 못 거르면 --firm/--firms 로 빼고 돌리거나 실행 전 멈춰 묻는다.
+  (하드코딩돼 있던 nhis/nps EDI 목록·wehago_efile EXTRA 는 주석 처리함, 백업\플레이모도제외_20261221)
 
 ## 안전 — 이건 예외 없다
 - 로그인은 사람이 한다. 아이디·비밀번호·인증서·보안 절차를 절대 다루지 않는다.

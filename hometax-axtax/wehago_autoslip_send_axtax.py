@@ -18,7 +18,7 @@ from openpyxl.styles import PatternFill
 sys.stdout.reconfigure(encoding="utf-8")
 CDP = "http://127.0.0.1:9333"
 LIST = r"C:\Users\admin\Desktop\2. 거래처 인수인계\김은정 부가세신고 거래처.xlsx"
-EXCLUDE = ["한미식품", "대광건화", "주식회사치치앤코"]  # 대광건화: 사용자 제외 2026-12-05, 명단 87번: 기수 확인 뒤 그대로 두기(사용자 2026-12-06)
+EXCLUDE = ["한미식품", "대광건화", "주식회사치치앤코", "플레이모도"]  # 플레이모도클럽·정자점 전 작업 제외(2026-12-21)  # 대광건화: 사용자 제외 2026-12-05, 명단 87번: 기수 확인 뒤 그대로 두기(사용자 2026-12-06)
 START_MONTH = {"법인": 10, "개인": 7}
 
 
@@ -234,8 +234,8 @@ BANK_ROWS = """st=>{const g=Grids.getActiveGrid(); if(!g) return null; const r=[
   return r}"""
 BANK_ALL = """()=>{const g=Grids.getActiveGrid(); if(!g) return null; const r=[];
   for(let i=0;i<g.getItemCount();i++){const v=g.getValues(i);
-    r.push({key:v.da_sbook+'-'+v.sq_sbook, d:String(v.da_sbook||''), st:String(v.ty_jungstat),
-            dep:Number(v.deposit_amount)||0, wd:Number(v.withdraw_amount)||0,
+    r.push({key:v.da_sbook+'-'+v.sq_sbook, d:String(v.da_sbook||''), st:String(v.ty_jungstat), t:String(v.s_date2||'').trim(),
+            nm:String(v.nm_trade||'').trim(), dep:Number(v.deposit_amount)||0, wd:Number(v.withdraw_amount)||0,
             good:String(v.nm_good||'').trim(), code:String(v.cd_trade||'').trim(), sang:String(v.nm_sang_acctit||'').trim()})}
   return r}"""
 
@@ -275,18 +275,30 @@ def pick_sang(io, code, good, sh):
 def transfer_dups(accts):
     """같은 회사 다른 통장으로 이체(사용자 2026-12-12 시연): 계좌 a 입금 = 같은 날 다른 계좌 출금 같은 금액 → 받은 쪽 입금 줄이 중복.
     보낸 쪽 출금(지급) 전표는 전송하고, 입금 줄은 확정제외. accts = 계좌별 BANK_ALL 줄 목록.
-    돌려줌 = 계좌 번호별 확정제외할 입금 줄 열쇠(1 가능·4 중복·5 미추천만). 짝 출금은 1·2·5(3 제외·4 중복 출금은 짝 아님).
-    같은 날 같은 금액이 여럿이면 출금 하나에 입금 하나씩만 짝."""
-    used, out = set(), {}
+    돌려줌 = (계좌 번호별 확정제외할 입금 줄 열쇠(1 가능·4 중복·5 미추천만), 계좌 번호별 [(짝 출금 열쇠, 받은 계좌 번호)]).
+    짝 출금은 1·2·5(3 제외·4 중복 출금은 짝 아님). ★거래시각(s_date2 '10-12 09:27')도 같아야 짝(2026-12-21 18번:
+    날짜·금액만 보면 하이패스·카드대금 출금이 엉뚱하게 짝이 됨). 같은 날 같은 금액이 여럿이면 출금 하나에 입금 하나씩만 짝."""
+    used, out, wds = set(), {}, {}
     for a, ra in enumerate(accts):
         for r in ra:
             if r["dep"] <= 0 or r["st"] not in ("1", "4", "5"):
                 continue
             hit = next(((b, x["key"]) for b, rb in enumerate(accts) if b != a for x in rb
-                        if x["d"] == r["d"] and x["wd"] == r["dep"] and x["st"] in ("1", "2", "5") and (b, x["key"]) not in used), None)
+                        if x["d"] == r["d"] and x["wd"] == r["dep"] and x["st"] in ("1", "2", "5") and (b, x["key"]) not in used
+                        and (not r.get("t") or not x.get("t") or r["t"] == x["t"])), None)
             if hit:
-                used.add(hit); out.setdefault(a, []).append(r["key"])
-    return out
+                used.add(hit); out.setdefault(a, []).append(r["key"]); wds.setdefault(hit[0], []).append((hit[1], a))
+    return out, wds
+
+
+def acct_codes(opts):
+    """계좌 선택칸 글 '(코드)은행 이름[계좌번호]' → 계좌 번호별 금융거래처 코드(선택칸 글 그대로, 넣을 때 이대로 침). 못 읽으면 None.
+    그리드 cd_trade 는 같은 숫자를 10자리로 0 채움(2026-12-21 18번 계좌 5곳 확인) → 비교는 same_code."""
+    return [m.group(1) if (m := re.match(r"\s*\((\d+)\)", o)) else None for o in opts]
+
+
+def same_code(a, b):
+    return bool(a) and bool(b) and str(a).lstrip("0") == str(b).lstrip("0")
 
 
 BANK_CHECK = """ks=>{const g=Grids.getActiveGrid(); const s=new Set(ks);
@@ -545,9 +557,12 @@ def send_bank(ctx, sa, mmdd, apply):
                 sc.wait_for_timeout(2000)
             bank_filter(sc, "전체")
             allrows.append(sc.evaluate(BANK_ALL) or [])
+        opts = sel.first.evaluate("s=>[...s.options].map(o=>o.text)")
         if len(allrows) > 1:  # 본 순서가 계좌1부터 '조회'로 시작하도록 되돌림
             sel.first.select_option(index=0); sc.wait_for_timeout(2000)
-        dups = transfer_dups(allrows)
+        dups, wpairs = transfer_dups(allrows)
+        codes = acct_codes(opts)
+        curs = [{r["key"]: r for r in ra} for ra in allrows]
         hist = trade_hist(allrows)
         shist = sang_hist(allrows)
         oi, n_acc = 0, 1
@@ -578,7 +593,30 @@ def send_bank(ctx, sa, mmdd, apply):
                         sc.evaluate(BANK_CHECK, [])
                 else:
                     exmsg = f" / 이체중복 입금 {len(dup)}줄 (dry: 확정제외 대상)"
-            mi = [r for r in (sc.evaluate(BANK_ROWS, "5") or []) if r["key"] not in dup]
+            # 이체 보낸 쪽 출금: 거래처 = 받은 계좌 금융거래처 코드, 상대계정 = 보통예금(사용자 2026-12-21, 18번 확정 전표 꼴)
+            cur = curs[oi] if oi < len(curs) else {}
+            tw = {k: b for k, b in wpairs.get(oi, []) if cur.get(k, {}).get("st") in ("1", "5")}
+            twfix = 0
+            hold = {k for k, b in tw.items() if not codes[b]}  # 못 고친 이체 출금은 안 보냄(미지급금으로 나가지 않게)
+            need = {k: b for k, b in tw.items() if codes[b] and not (same_code(cur[k]["code"], codes[b]) and cur[k]["sang"] == "보통예금")}
+            if need and apply:
+                bank_filter(sc, "전체")
+                for k, b in need.items():
+                    ok1 = same_code(cur[k]["code"], codes[b]) or bank_cell(sc, k, "cd_trade", codes[b]) is True
+                    ok2 = ok1 and (cur[k]["sang"] == "보통예금" or bank_cell(sc, k, "nm_sang_acctit", "보통예금") is True)
+                    now = (sc.evaluate(ROW_VAL, [k, "cd_trade"]), sc.evaluate(ROW_VAL, [k, "nm_sang_acctit"]))
+                    if ok2 and same_code(now[0], codes[b]) and now[1] == "보통예금":
+                        twfix += 1
+                    else:
+                        hold.add(k)
+                bank_filter(sc, "미추천")
+            elif need:
+                hold |= set(need)  # dry: 아직 안 고쳤으니 보낼 줄로 세지 않음
+            twbad = len(hold) if apply else len([k for k in tw if not codes[tw[k]]])
+            if tw:
+                exmsg += (f" / 이체 출금 {len(tw)}줄(고칠 {len(need)}" + (f", 고침 {twfix}" if apply else ", dry") +
+                          (f", 받은계좌 코드 못찾음·실패 {twbad}" if twbad else "") + ")")
+            mi = [r for r in (sc.evaluate(BANK_ROWS, "5") or []) if r["key"] not in dup and r["key"] not in tw]
             fixed = nocode = bad = gone = 0
             if apply:
                 for r in mi:
@@ -607,9 +645,19 @@ def send_bank(ctx, sa, mmdd, apply):
             msg = f"계좌{oi + 1} 미추천 {len(mi)}줄(입금{io['입금']}·출금{io['출금']}, " + (
                 f"상대계정 넣음 {fixed}, 거래처 못찾음 {nocode}, 목록에서 빠짐 {gone}, 실패 {bad})" if apply else f"코드없음 {nocode}, 이력코드 {byhist})")
             msg += exmsg
-            # ② 가능, ③ 이체가 아닌 중복(사용자 2026-12-12: 확정·제외 말고 숫자 있는 탭은 보냄)
-            for fname, st in (("가능", "1"), ("중복", "4")):
-                msg += send_bank_tab(sc, oi, fname, st, dup, apply)
+            # ② 중복(4): 전송하지 않고 확정제외(3)로 표기(사용자 2026-12-21 '중복분은 제외로', 12-12 '중복도 전송'을 바꿈)
+            bank_filter(sc, "중복")
+            dk = [r["key"] for r in (sc.evaluate(BANK_ROWS, "4") or []) if r["key"] not in dup]
+            if dk:
+                if apply:
+                    try:
+                        msg += f" / 중복 {len(dk)}줄 → 확정제외 {bank_exclude(sc, dk)}줄"
+                    except Fail as e:
+                        msg += f" / 중복 {len(dk)}줄 확정제외 실패({e})"
+                else:
+                    msg += f" / 중복 {len(dk)}줄 (dry: 확정제외 대상)"
+            # ③ 가능 전송 (못 고친 이체 출금은 빼고)
+            msg += send_bank_tab(sc, oi, "가능", "1", dup | hold, apply)
             out.append(msg)
             oi += 1
         return "통장 " + " ; ".join(out)
@@ -1061,10 +1109,15 @@ def selftest():
     assert pick_sang("출금", "B", "", sh) == "미지급금"         # 전송완료 아닌 줄은 이력 아님 → 기본
     assert pick_sang("출금", "C", "", sh) == "미지급금"         # 허용 계정 밖 이력은 무시
     assert trade_hist([[dict(good="가", code="1", st="2"), dict(good="가", code="1", st="1"), dict(good="나", code="1", st="2"), dict(good="나", code="2", st="2"), dict(good="다", code="3", st="3")]]) == {"가": "1"}
-    R = lambda k, d, st, dep=0, wd=0: dict(key=k, d=d, st=st, dep=dep, wd=wd)
+    R = lambda k, d, st, dep=0, wd=0, t="": dict(key=k, d=d, st=st, dep=dep, wd=wd, t=t)
     assert transfer_dups([[R("a1", "20261105", "1", dep=500), R("a2", "20261105", "4", dep=500), R("a3", "20261106", "2", dep=70)],
-                          [R("b1", "20261105", "2", wd=500), R("b2", "20261106", "1", wd=70), R("b3", "20261107", "1", wd=500)]]) == {0: ["a1"]}
-    assert transfer_dups([[R("a1", "20261105", "4", dep=9)], [R("b0", "20261105", "3", wd=9), R("b4", "20261105", "4", wd=9)]]) == {}  # 이미 제외·중복인 출금은 짝 아님
+                          [R("b1", "20261105", "2", wd=500), R("b2", "20261106", "1", wd=70), R("b3", "20261107", "1", wd=500)]]) == ({0: ["a1"]}, {1: [("b1", 0)]})
+    assert transfer_dups([[R("a1", "20261105", "4", dep=9)], [R("b0", "20261105", "3", wd=9), R("b4", "20261105", "4", wd=9)]]) == ({}, {})  # 이미 제외·중복인 출금은 짝 아님
+    # 거래시각이 다르면 짝 아님(하이패스 12:04 출금 ↔ 18:56 이체 입금), 같은 시각만
+    assert transfer_dups([[R("a1", "20261012", "4", dep=5, t="10-12 18:56")],
+                          [R("h", "20261012", "1", wd=5, t="10-12 12:04"), R("x", "20261012", "5", wd=5, t="10-12 18:56")]]) == ({0: ["a1"]}, {1: [("x", 0)]})
+    assert acct_codes(["(00123)대구은행 980[5012345]", "이상한글"]) == ["00123", None]
+    assert same_code("0000000123", "00123") and not same_code("", "0") and not same_code("0000000124", "00123")
     assert parse_card("전자세금계산서 수집한 데이터가 없습니다. 매출 0건") == ("전자세금계산서", "매출", None, "", 0)
     assert parse_card("전자세금계산서 2026.12.04 2026.11.20~ 2026.11.20 매입 1건") == (
         "전자세금계산서", "매입", "2026.12.04", "2026.11.20~2026.11.20", 1)
@@ -1076,6 +1129,7 @@ def selftest():
     assert mc and int(mc.group(1)) == int("012345")
     assert PICK_MARK[68][0] in "대표50%,김은정" and PICK_MARK[68][1] in "비대표50%,김은정개인"  # 68번: 줄2('비대표50%')는 빼야 함
     assert left_counts("통장 계좌1 미추천 2줄(입금0·출금2, 코드없음 0) / 가능 3줄 ; 계좌2 미추천 0줄 / 가능 1줄") == ("통장", 6)
+    assert left_counts("통장 계좌1 미추천 0줄(입금0·출금0, 코드없음 0, 이력코드 0) / 이체중복 입금 1줄 (dry: 확정제외 대상) / 중복 2줄 (dry: 확정제외 대상) / 가능 0줄") == ("통장", 3)
     assert left_counts("신용카드(카드사)매입 대상 15줄, 고칠 칸 28") == ("신용카드(카드사)매입", 15)
     assert left_counts("전자세금계산서매입 확정가능 62줄 (dry)") == ("전자세금계산서매입", 62)
     import tempfile
@@ -1103,7 +1157,8 @@ def left_counts(msg):
     if not it:
         return None, 0
     if it == "통장":
-        return it, sum(int(x) for x in re.findall(r"(?:가능|미추천) (\d+)줄", msg))
+        # 확정제외할 중복(이체 입금·그냥 중복)도 남은 줄로 센다 — 안 세면 --left 가 그 회사를 빼먹음(2026-12-21 6번)
+        return it, sum(int(x) for x in re.findall(r"(?:가능|미추천|중복 입금|/ 중복) (\d+)줄", msg))
     m = re.search(r"(?:확정가능|대상) (\d+)줄", msg)
     return it, int(m.group(1)) if m else 0
 

@@ -5,7 +5,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     real = p.chromium.connect_over_cdp("http://127.0.0.1:9333").contexts[0]
-    t = [x for x in real.pages if cfg.mine(x)][:1]
+    t = sorted([x for x in real.pages if cfg.mine(x)], key=lambda x: "SAAS0107" not in x.url)[:1]   # 관리대장 탭이 이미 있으면 그것(다른 탭 안 건드림)
     if len(t) != 1: raise SystemExit(f"{cfg.NAME} SmartA 탭 없음")
     if "SAAS0107" not in t[0].url:
         for b in t[0].locator("button[class*=commonDialog][class*=__close]:visible").all(): b.click()

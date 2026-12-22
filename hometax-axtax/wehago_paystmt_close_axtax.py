@@ -169,6 +169,8 @@ def wait_json(sa, part, key, cond, secs=20):
 # ───────── 근로소득간이지급명세서 하반기 ─────────
 def read_geunro(sa):
     """하반기 탭 → GET swhm0101/?singo=2 → (마감여부, 지급월 목록)."""
+    if button(sa, "상반기").count():   # 이미 하반기 탭이면 눌러도 조회 안 함 → 상반기 갔다 옴 (2026-12-22 사원불러오기 뒤 멈춤)
+        button(sa, "상반기").click(); sa.wait_for_timeout(2000)
     sa._got.clear()
     button(sa, "하반기").click(); sa.wait_for_timeout(2500)
     j = wait_json(sa, "/swhm0101/?", "grp1", "singo=2")

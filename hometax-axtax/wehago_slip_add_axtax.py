@@ -290,7 +290,7 @@ def main():
             want = norm(ws.cell(3, 3).value)
             if (a.sheets and k not in a.sheets) or not want or ws.title == "양식":
                 continue
-            if ws.title in SKIP:
+            if ws.title in SKIP or "플레이모도" in ws.title.replace(" ", ""):  # 플레이모도클럽·정자점 전 작업 제외(2026-12-21)
                 log(f"[시트 {k}] {ws.title} — 제외 (사용자 지정)"); continue
             log(f"[시트 {k}] {ws.title}")
             biz, _ = biz_of(ws, roster)

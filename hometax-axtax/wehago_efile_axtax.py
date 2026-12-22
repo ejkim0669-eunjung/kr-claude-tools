@@ -21,7 +21,7 @@ BOOK = r"C:\Users\admin\Desktop\2. 거래처 인수인계\김은정 담당거래
 DESK = Path(r"C:\Users\admin\Desktop")
 OUT = Path(__file__).parent / "debug_explore" / "전자신고"
 NOT_FIRM = {"양식", "Sheet13"}          # 회사가 아닌 시트
-EXTRA = ["플레이모도클럽"]               # 시트는 본점이지만 지점 줄도 체크 (사용자 지정 2026-12-04)
+EXTRA = []  # 플레이모도클럽·정자점 제외(사용자 지정 2026-12-21)
 # 서식 → (화면ID, 간이 '구분' 목록 글자)
 FORMS = {"원천": ("SWER0101", None), "지방": ("SWER0109", None),
          "근로": ("SWHM0105", "1. 근로소득(SC)"), "사업": ("SWHM0105", "2. 거주자 사업소득(SF)"),

@@ -87,6 +87,10 @@ def run_one(c, main, idx, name, biz, y, m, dry):
         if sa.get_by_text("자료 수집 요청 가능한 시간").count():
             sa.wait_for_timeout(5000)
 
+        # 아직 수집 안 한 달은 "조회할 데이터가 존재하지 않습니다" 창이 수집 버튼을 가림 → 확인 (2026-12-21)
+        if sa.get_by_text("조회할 데이터가 존재하지 않습니다").count():
+            sa.locator("button:visible", has_text=re.compile("^확인$")).last.click(); sa.wait_for_timeout(1000)
+
         # 6) 공단EDI 수집하기: 국민연금 EDI 체크 + '급여자료가 입력 된 전체사원' (기본값은 국민연금 미체크·실패사원)
         sa.get_by_role("button", name="공단EDI 수집하기").click(); sa.wait_for_timeout(2500)
         nps = sa.locator("label:visible", has_text="국민연금 EDI")
