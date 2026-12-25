@@ -1,0 +1,93 @@
+# 11월 57.카과 매입매출전표 삭제 → 카드 화면 '삭제' 줄 유형 3(일반) → '삭제전표 포함' 재전송 → 일반전표 대조. 면세 회사용(2026-12-24)
+#   python -I kagwa_fix.py 회사 건수            : 읽기만(카드 화면 짝 확인)
+#   python -I kagwa_fix.py 회사 건수 --apply    : ★쓰기. 백업 뒤 삭제·재전송. 지운 뒤 멈추면 같은 명령이 <회사>_삭제줄.json 으로 이어 보냄
+import sys, os, re, json, collections
+sys.path.insert(0, r"C:\hometax-axtax")
+from playwright.sync_api import sync_playwright
+import wehago_card_sales_axtax as M, wehago_research_salary_axtax as W
+A, S = M.A, M.S
+sys.stdout.reconfigure(encoding="utf-8")
+FIRM, CNT, APPLY = sys.argv[1], int(sys.argv[2]), "--apply" in sys.argv
+W.FIRM = FIRM; S.YEAR = 2026; MON = 11
+HERE = os.path.dirname(os.path.abspath(__file__))
+BK = r"C:\hometax-axtax\백업\카과재전송_20261224"; os.makedirs(BK, exist_ok=True)
+KEYF, SRCF = os.path.join(BK, f"{FIRM}_삭제줄.json"), os.path.join(BK, f"{FIRM}_카과전표.json")
+A.CC_STATES = set(A.CC_STATES) | {"삭제"}
+sig = lambda da, tot, nm: (str(da), int(float(tot)), re.sub(r"\s", "", nm or ""))
+
+
+def rows_of(sc):
+    sc.locator("#GRID_TOP").click(position={"x": 300, "y": 50}); sc.wait_for_timeout(500)
+    return sc.evaluate(A.CC_ROWS) or []
+
+
+def requery(sc):
+    sc.bring_to_front(); sc.wait_for_timeout(800)   # 뒤에 있는 탭은 클릭·그리기가 멈춤
+    sc.locator("button:visible", has_text=re.compile(r"^\s*조회\s*$")).first.click(); sc.wait_for_timeout(5000)
+    return rows_of(sc)
+
+
+with sync_playwright() as p:
+    ctx = p.chromium.connect_over_cdp(W.CDP).contexts[0]
+    main = [x for x in ctx.pages if x.url.startswith("https://www.wehago.com/#/main")]
+    if len(main) != 1: raise SystemExit("위하고 메인 탭이 하나가 아님")
+    old = json.load(open(os.path.join(HERE, f"카과_{FIRM}.json"), encoding="utf-8"))["kagwa"]   # 수정 전 전표+분개(kagwa_read.py)
+    if len(old) != CNT: raise SystemExit("미리 읽은 건수와 다름 — 멈춤")
+    want = collections.Counter(sig(x["row"]["da_date"], x["row"]["mn_sum"], x["row"]["nm_trade"]) for x in old)
+    resume = os.path.exists(KEYF)
+    sa = A.open_smarta(ctx, main[0], W.biz_no(), FIRM); sc = None
+    try:
+        texts = [A.parse_card(t)[:2] for t in (A.survey(sa) and sa.locator("a.data_svc_card").all_inner_texts())]
+        k = [i for i, t in enumerate(texts) if t == ("신용카드(국세청)", "매입")]
+        if len(k) != 1: raise SystemExit(f"신용카드(국세청)매입 카드 {len(k)}개 — 멈춤")
+        with ctx.expect_page(timeout=20000) as np: sa.locator("a.data_svc_card").nth(k[0]).click()
+        sc = np.value; sc.wait_for_load_state("domcontentloaded"); sc.wait_for_timeout(5000)
+        sc.bring_to_front()
+        A.cc_prepare(sc, "매입", "1101")
+        rows = rows_of(sc)
+        print("카드 화면", len(rows), "줄, 상태", dict(collections.Counter(r["st"] for r in rows)), "유형(확정)", dict(collections.Counter(r["mth"] for r in rows if r["st"] == "2")))
+        hit = [r for r in rows if r["st"] == ("6" if resume else "2") and (resume or r["mth"] == "57") and sig(r["da"], r["total"], r["nm"]) in want]
+        same = collections.Counter(sig(r["da"], r["total"], r["nm"]) for r in hit)
+        print("짝", "맞음" if same == want else f"★다름 {len(hit)}/{CNT}")
+        for r in hit:
+            tw = [x for x in rows if x["key"] != r["key"] and x["da"] == r["da"] and x["total"] == r["total"]]
+            print("  ", r["da"], r["nm"], r["biz"], r["cate"], "차변", r["cha"], "대변", r["dae"], "공제", r["gj"], "같은날 같은금액 다른줄", len(tw))
+        if same != want: raise SystemExit("짝이 달라 멈춤")
+        if not APPLY: raise SystemExit("읽기만 — 끝")
+        keys = {r["key"] for r in hit}; info = {r["key"]: r for r in hit}
+        if not resume:
+            M.open_sabk(sa); cur = [r for r in M.sabk_month(sa, MON)[0] if str(r["ty_mth2"]) == "57"]
+            if collections.Counter(sig(r["da_date"], r["mn_sum"], r["nm_trade"]) for r in cur) != want or any(r.get("dt_modify") for r in cur): raise SystemExit("지금 카과 전표가 미리 읽은 것과 다르거나 손댄 흔적 — 멈춤")
+            json.dump(old, open(SRCF, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            json.dump(sorted(keys), open(KEYF, "w", encoding="utf-8"))
+            print("백업", SRCF)
+            M.delete_month(sa, MON, {M.skey(r) for r in cur})
+            if any(str(r["ty_mth2"]) == "57" for r in M.sabk_month(sa, MON)[0]): raise SystemExit("카과가 남아 있음 — 멈춤")
+            print("매입매출전표 카과 삭제 확인", len(cur), flush=True)
+            rows = requery(sc)
+        now = {r["key"]: r for r in rows if r["key"] in keys}
+        if len(now) != CNT or any(r["st"] != "6" for r in now.values()): raise SystemExit(f"카드 화면 상태가 '삭제'가 아님 {[r['st'] for r in now.values()]} — 멈춤(백업 있음)")
+        for key in sorted(keys):
+            for t in range(4):   # 스크롤이 늦으면 click_cell 이 쓰기 전에 Fail → 그리드를 다시 잡고 재시도
+                if sc.evaluate(A.ROW_VAL, [key, "ty_mth2"]) == "3": break
+                try: A.bank_cell(sc, key, "ty_mth2", "3", grid="GRID_TOP")
+                except A.Fail as e:
+                    if "대상 줄이 아님" not in str(e) or t == 3: raise
+                    rows_of(sc); sc.wait_for_timeout(1500)
+        now = {r["key"]: r for r in rows_of(sc) if r["key"] in keys}
+        bad = [r["nm"] for r in now.values() if r["mth"] != "3" or r["chacd"] != info[r["key"]]["chacd"] or r["daecd"] != info[r["key"]]["daecd"] or r["total"] != info[r["key"]]["total"]]
+        if bad: sc.screenshot(path=os.path.join(HERE, "카과_유형.png")); raise SystemExit(f"유형·계정·금액이 기대와 다름 {bad} — 보내지 않고 멈춤")
+        print("유형 3(일반) 확인", len(now), flush=True)
+        n, dup = M.send_deleted(sc, sorted(keys))
+        fin = {r["key"]: r for r in rows_of(sc) if r["key"] in keys}
+        print("재전송", n, "중복전표", dup, "상태", [(r["st"], r["mth"]) for r in fin.values()])
+        if not dup and all(r["st"] == "2" and r["mth"] == "3" for r in fin.values()): os.rename(KEYF, KEYF + ".done")
+    except (Exception, SystemExit) as e:
+        if sc and "읽기만" not in str(e):
+            print("멈춘 까닭:", type(e).__name__, str(e)[:300], flush=True)
+            try: sc.bring_to_front(); sc.screenshot(path=os.path.join(HERE, "카과_멈춤.png"), timeout=8000)
+            except Exception: print("(화면 사진 실패)")
+        raise
+    finally:
+        if sc: sc.close()
+        sa.close()

@@ -1,0 +1,30 @@
+[
+ {
+  "url": "https://api.wehago.com/smarta/swym0101/emplist/search/",
+  "json": {
+   "grp1": [],
+   "grp3": {},
+   "grp2": {
+    "dt_inputend_yetax": "",
+    "yn_close": 1,
+    "dt_inputbegin_yetax": "",
+    "yn_yetax": 0
+   }
+  }
+ },
+ {
+  "url": "https://api.wehago.com/smarta/swym0101/emplist/summary/?fg_yyend=2&ym_settle_start=202501&ym_settle_end=202601&ty_gb=1&timestamp=1797936524&cno_taxnum=1080625&cno=4386259&ccode=biz202308210329145&user_id=tax5661451&gisu=9&ym_insa=2025&oldview=0&wehago_s=307226275686288526369752276680706104231&locale=ko&menu_type=0",
+  "json": {
+   "magam_cnt": null,
+   "total_totpay": null,
+   "tax_hfreesum": null,
+   "tax_gamsum": null,
+   "am_curincom": null,
+   "am_bfoincom": null,
+   "total_cnt": 0,
+   "am_minusincom": null,
+   "tax_sum": null,
+   "total_decitax": null
+  }
+ }
+]

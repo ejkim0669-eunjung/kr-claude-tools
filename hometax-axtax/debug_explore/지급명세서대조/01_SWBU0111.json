@@ -1,0 +1,79 @@
+{
+ "grp_4": [
+  {
+   "yn_magam": "1"
+  }
+ ],
+ "grp_1": [
+  {
+   "ori_cd_buemp": "0000000001",
+   "cd_income": "940600",
+   "key_buempsubkey": 50,
+   "key_buempay": 51,
+   "am_pay": 155200000.0,
+   "cd_buemp": "000001",
+   "am_inhabit": 465600.0,
+   "nm_krname": "김종창",
+   "am_income": 4656000.0,
+   "gunsu": 12,
+   "no_social": "4810131000118",
+   "ym_pay": "2026",
+   "ym_rvrs": "2026",
+   "sum_income": 5121600.0,
+   "rt_pay": "3.000",
+   "yn_for": "0"
+  }
+ ],
+ "grp_3": [
+  {
+   "ty_incom": 30,
+   "yn_private": 0,
+   "no_biz": "5398802479",
+   "cd_taxoffcom": "120",
+   "nm_taxoff": "삼성",
+   "nm_krcom": "큐플러스매니지먼트 주식회사",
+   "tel_com": "010-4164-2422",
+   "nm_ceo": "박찬수",
+   "no_corpor": "1101118469276",
+   "add_com": "서울 강남구 테헤란로114길 38(대치동,동일타워) 14층"
+  }
+ ],
+ "grp_2": [
+  {
+   "sum_income": 5121600.0,
+   "cnt_pay": 12.0,
+   "str_sum": "연간소득계 : [1]",
+   "am_pay": 155200000.0,
+   "am_income": 4656000.0,
+   "am_inhabit": 465600.0,
+   "cnt_buemp": 1.0
+  },
+  {
+   "sum_income": 0.0,
+   "cnt_pay": 0.0,
+   "str_sum": "소액징수계 : [0]",
+   "am_pay": 0.0,
+   "am_income": 0.0,
+   "am_inhabit": 0.0,
+   "cnt_buemp": 0.0
+  },
+  {
+   "sum_income": 5121600.0,
+   "cnt_pay": 12.0,
+   "str_sum": "2026년01월-2026년12월 마감분 연간소득계",
+   "am_pay": 155200000.0,
+   "am_income": 4656000.0,
+   "am_inhabit": 465600.0,
+   "cnt_buemp": 1.0
+  },
+  {
+   "sum_income": 0.0,
+   "cnt_pay": 0.0,
+   "str_sum": "2026년01월-2026년12월 마감분 소액징수계",
+   "am_pay": 0.0,
+   "am_income": 0.0,
+   "am_inhabit": 0.0,
+   "cnt_buemp": 0.0
+  }
+ ]
+}

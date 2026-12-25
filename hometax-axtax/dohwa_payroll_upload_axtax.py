@@ -19,12 +19,35 @@ FIRMS = {"도화구조": dict(name="도화구조", search="도화구조", tpl=(T
                        tpl=(os.path.join(HERE, "도화건축사사무소_급여자료_2026-10_내려받기.xlsx"), None)),
          # 태이재(2026-12-10): 급여대장 한 줄 = 사원 한 명, 위하고 구분 1.급여, 사원코드는 대장 사번과 달라 이름으로 찾음
          "태이재": dict(name="태이재", search="태이재", row=True, runs=[("1", "1. 급여", "급여")],
-                     tpl=(os.path.join(os.path.dirname(HERE), "태이재", "태이재_급여자료_2026-10_내려받기.xlsx"), None))}
+                     tpl=(os.path.join(os.path.dirname(HERE), "태이재", "태이재_급여자료_2026-10_내려받기.xlsx"), None)),
+         # 대진메탈(2026-12-23): 시트 '급여대장(세무)' 사원당 3줄, 구분 2.급여+상여
+         "대진메탈": dict(name="대진메탈", search="7278103528", tax=True,
+                      tpl=(os.path.join(os.path.dirname(HERE), "대진메탈급여", "대진메탈_급여자료_2026-12_내려받기.xlsx"), None)),
+         # 도화기술·피티솔루션(2026-12-23): 시트 '급여대장' 한 줄 = 한 명, 구분 2.급여+상여. 상여·연차도 대장 안에 있음(특근 파일 없음)
+         "도화기술": dict(name="도화기술", search="도화기술", row=True,
+                      tpl=(os.path.join(os.path.dirname(HERE), "피티기술급여", "도화기술_급여자료_2026-11_내려받기.xlsx"), None)),
+         "피티솔루션": dict(name="피티솔루션", search="피티솔루션", row=True,
+                       tpl=(os.path.join(os.path.dirname(HERE), "피티기술급여", "피티솔루션_급여자료_2026-11_내려받기.xlsx"), None))}
+# '급여대장(세무)' 칸(줄 0~2, 열) → (대장 머리글, 위하고 머리글). 머리글은 5~7행에서 대조
+TAX_PAY = {(0, "C"): ("기본급", "기본급"), (0, "D"): ("식대", "식대"), (0, "E"): ("차량유지비", "차량유지비"),
+           (0, "F"): ("무급휴가", "무급휴가"), (0, "H"): ("전월소급", "전월소급"), (1, "C"): ("연장근로수당", "연장근로수당"),
+           (1, "D"): ("상여금", "상여"), (1, "E"): ("추가휴일수당", "추가휴일수당"), (2, "C"): ("휴일근로수당", "휴일근로수당"),
+           (2, "D"): ("미사용연차수당", "미사용연차수당")}
+TAX_DED = {(0, "J"): ("국민연금", "국민연금"), (0, "K"): ("건강보험", "건강보험"), (0, "L"): ("장기요양보험", "장기요양보험료"),
+           (0, "M"): ("고용보험", "고용보험"), (0, "N"): ("소득세", "소득세"), (1, "J"): ("소득세연말정산", "소득세 연말정산"),
+           (1, "K"): ("지방세연말정산", "지방세 연말정산"), (1, "L"): ("건강보험퇴직정산", "건강보험 퇴직정산"),
+           (1, "M"): ("장기요양퇴직정산", "장기요양보험 퇴직정산"), (1, "N"): ("지방소득세", "지방소득세"), (2, "J"): ("기지급금", "기지급"),
+           (2, "K"): ("국민연금두루누리", "국민연금 두루누리")}   # 지원금(마이너스)은 따로 표기 — 위하고 공제 607 (2026-12-23 새로 등록)
+TAX_TOT = {"지급": (2, "I", "지급합계"), "공제": (1, "O", "공제합계"), "차인": (2, "O", "차인지급계")}
 # 한 줄 대장(row=True) 머리글(띄어쓰기 뺀 것) → 위하고 머리글. TOT_ROW 는 합계 칸, 그 밖의 숫자 칸이 있으면 '모르는 칸'
-ROW_PAY = {"기본급": "기본급", "연차수당": "연차수당", "포괄연장수당": "포괄연장수당"}
+ROW_PAY = {"기본급": "기본급", "연차수당": "연차수당", "포괄연장수당": "포괄연장수당",
+           # 도화기술·피티솔루션 대장 이름 — 상여/휴가는 '상여금 LIST' 라 상여, 휴일/미사용/연차는 연차수당
+           **{k: k for k in ("시간외수당", "연구개발비", "식대", "자격수당", "직책수당", "근속수당", "특근수당", "현장수당", "보육수당", "기타수당")},
+           "미사용연차수당": "연차수당", "휴일/미사용/연차수당": "연차수당", "휴일/미사용연차수당": "연차수당", "상여/휴가": "상여", "상여/휴가비": "상여"}
 ROW_DED = {"소득세": "소득세", "지방소득세": "지방소득세", "국민연금": "국민연금", "건강보험": "건강보험",
-           "요양보험": "장기요양보험료", "고용보험": "고용보험"}
-TOT_ROW = {"지급합계": "지급", "공제합계": "공제", "차인지급액": "차인"}
+           "요양보험": "장기요양보험료", "고용보험": "고용보험",
+           "장기요양": "장기요양보험료", "건보정산": "건강보험정산", "연말정산": "연말정산", "기타공제": "기타공제"}
+TOT_ROW = {"지급합계": "지급", "공제합계": "공제", "차인지급액": "차인", "지급액계": "지급", "공제액계": "공제"}
 # 급여대장 사원 블록(3줄) 칸 → 위하고 머리글. (줄 0/1, 열)
 PAY_MAP = {(0, "C"): "기본급", (0, "D"): "연구개발비", (0, "E"): "식대", (0, "F"): "차량유지비", (0, "G"): "육아수당",
            (1, "C"): "시간외수당", (1, "D"): "자격수당", (1, "E"): "직책수당", (1, "F"): "근속수당"}
@@ -98,19 +121,47 @@ def read_pay_row(path):
     """한 줄 대장(태이재): 첫 시트 '성명' 머리글 줄 아래, 성명 있는 줄마다 한 사람(부서 소계 줄은 성명 없음)."""
     ws = openpyxl.load_workbook(path, data_only=True).worksheets[0]
     hr = next(r for r in range(1, 15) if any(nm(c.value) == "성명" for c in ws[r]))
-    h = {nm(c.value): c.column for c in ws[hr] if c.value}
+    h = {}
+    for row in (hr, hr - 1) if hr > 1 else (hr,):   # 윗줄은 두 줄 합친 머리글(차인지급액)용. 오른쪽 옆 계산칸에 같은 이름이 또 있어 첫 열만 씀
+        for c in ws[row]:
+            if c.value and (row == hr or not ws.cell(hr, c.column).value):  # 윗줄 묶음 제목은 뺌
+                h.setdefault(nm(c.value), c.column)
     people = []
     for r in range(hr + 1, ws.max_row + 1):
+        if nm(ws.cell(r, 1).value) == "합계":   # 아래 다른 숫자 줄이 있음(피티솔루션)
+            break
         name = nm(ws.cell(r, h["성명"]).value)
         if not name or name == "합계":
             continue
         v = lambda k: ws.cell(r, h[k]).value
-        known = set(ROW_PAY) | set(ROW_DED) | set(TOT_ROW) | {"사번"}
+        known = set(ROW_PAY) | set(ROW_DED) | set(TOT_ROW) | {"사번", "순번"}
         odd = [f"{k}{r}" for k, c in h.items() if k not in known and isinstance(v(k), (int, float)) and v(k)]
         people.append(dict(row=r, name=name, odd=odd,
-                           pay={w: n(v(k)) for k, w in ROW_PAY.items() if n(v(k))},
-                           ded={w: n(v(k)) for k, w in ROW_DED.items() if n(v(k))},
-                           tot={w: n(v(k)) for k, w in TOT_ROW.items()}))
+                           pay={w: n(v(k)) for k, w in ROW_PAY.items() if k in h and n(v(k))},
+                           ded={w: n(v(k)) for k, w in ROW_DED.items() if k in h and n(v(k))},
+                           tot={w: n(v(k)) for k, w in TOT_ROW.items() if k in h}))
+    return people
+
+
+def read_pay_tax(path):
+    """대진메탈 '급여대장(세무)' 시트: 8행부터 사원당 3줄. 머리글(5~7행)이 다르면 멈춤."""
+    ws = openpyxl.load_workbook(path, data_only=True)["급여대장(세무)"]
+    for (i, col), title in [(k, v[0]) for k, v in (TAX_PAY | TAX_DED).items()] + [((i, c), t) for i, c, t in TAX_TOT.values()]:
+        if nm(ws[f"{col}{5 + i}"].value) != title:
+            sys.exit(f"세무 시트 머리글 {col}{5 + i} 이 '{title}' 아님 — 멈춤")
+    known = set(TAX_PAY) | set(TAX_DED) | {(i, c) for i, c, _ in TAX_TOT.values()}
+    people = []
+    for r in range(8, ws.max_row - 1, 3):
+        if nm(ws.cell(r, 1).value) == "합계":
+            break
+        name = ws.cell(r, 2).value
+        if not isinstance(name, str) or not name.strip():
+            continue
+        v = lambda i, c: ws[f"{c}{r + i}"].value
+        people.append(dict(row=r, name=nm(name), tot={k: n(v(i, c)) for k, (i, c, _) in TAX_TOT.items()},
+                           odd=[f"{c}{r + i}" for i in range(3) for c in "CDEFGHIJKLMNO" if (i, c) not in known and n(v(i, c))],
+                           pay={w: n(v(*k)) for k, (_, w) in TAX_PAY.items() if n(v(*k))},
+                           ded={w: n(v(*k)) for k, (_, w) in TAX_DED.items() if n(v(*k))}))
     return people
 
 
@@ -187,7 +238,7 @@ def main():
     cmap = codes(F["tpl"])
     tmp = tempfile.mkdtemp()
 
-    people = (read_pay_row if F.get("row") else read_pay)(a.pay)
+    people = (read_pay_row if F.get("row") else read_pay_tax if F.get("tax") else read_pay)(a.pay)
     rows, skip = [], []
     for p in people:
         why = []

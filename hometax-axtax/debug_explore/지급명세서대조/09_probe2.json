@@ -1,0 +1,890 @@
+{
+ "SWRE0105": {
+  "buttons": [
+   "(재)한국대학봉사회",
+   "2026",
+   "ONE AI",
+   "SKY 포인트",
+   "TIP",
+   "WE봇",
+   "검색",
+   "기납부(또는 기과세이연)세액명세서",
+   "마감",
+   "마이메뉴",
+   "알림",
+   "역삼세무회계 책임",
+   "연금계좌 복수입력",
+   "이용가이드",
+   "조직도",
+   "조회",
+   "퇴직소득원천징수영수증"
+  ],
+  "tabs": [],
+  "dates": [
+   "2026.01",
+   "2026.12",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "top": [],
+  "icons": 2,
+  "resp": [
+   [
+    "GET",
+    "https://api.wehago.com/smarta/swre0105/check_close/",
+    "dt_payfrom=202601&dt_payto=202612&timestamp=1797901068&cno_taxnum=1080625&cno=4383090&ccode=biz202308210296486&user_id=t",
+    {
+     "is_close": "int"
+    }
+   ],
+   [
+    "GET",
+    "https://api.wehago.com/smarta/swre0105/main/",
+    "dt_payfrom=202601&dt_payto=202612&timestamp=1797901068&cno_taxnum=1080625&cno=4383090&ccode=biz202308210296486&user_id=t",
+    {
+     "grp_1": [],
+     "tot_data": [
+      {
+       "incomtax": "int",
+       "cbincomtax": "int",
+       "taxfree": "int",
+       "repay": "int",
+       "resitax": "int",
+       "cbresitax": "int",
+       "cnt": "int"
+      }
+     ]
+    }
+   ],
+   [
+    "GET",
+    "https://api.wehago.com/smarta/swre0105/check_close/",
+    "dt_payfrom=202601&dt_payto=202612&timestamp=1797901072&cno_taxnum=1080625&cno=4383090&ccode=biz202308210296486&user_id=t",
+    {
+     "is_close": "int"
+    }
+   ],
+   [
+    "GET",
+    "https://api.wehago.com/smarta/swre0105/main/",
+    "dt_payfrom=202601&dt_payto=202612&timestamp=1797901072&cno_taxnum=1080625&cno=4383090&ccode=biz202308210296486&user_id=t",
+    {
+     "tot_data": [
+      {
+       "cnt": "int",
+       "resitax": "int",
+       "taxfree": "int",
+       "cbincomtax": "int",
+       "incomtax": "int",
+       "repay": "int",
+       "cbresitax": "int"
+      }
+     ],
+     "grp_1": []
+    }
+   ]
+  ]
+ },
+ "SWYM0101": {
+  "buttons": [
+   "(재)한국대학봉사회",
+   "2026",
+   "ONE AI",
+   "SKY 포인트",
+   "TIP",
+   "WE봇",
+   "검색",
+   "계산완료",
+   "급여상세보기",
+   "리스트 접기/펼치기",
+   "마감",
+   "마이메뉴",
+   "비과세전체보기",
+   "사원별 체크리스트 보기",
+   "상세검색 열기",
+   "알림",
+   "역삼세무회계 책임",
+   "연말",
+   "연말정산 이용가이드",
+   "완료",
+   "이용가이드",
+   "재계산",
+   "전사원불러오기",
+   "조직도",
+   "조회",
+   "종전근무지 불러오기",
+   "종전근무지입력",
+   "중도",
+   "총괄",
+   "편리한연말정산"
+  ],
+  "tabs": [],
+  "dates": [
+   "2026.01",
+   "2027.02"
+  ],
+  "top": [],
+  "icons": 2,
+  "resp": [
+   [
+    "GET",
+    "https://api.wehago.com/smarta/sabc0102/companyinfo/header/",
+    "ccode=biz202308210296486&cno=4383090&cno_taxnum=1080625",
+    [
+     {
+      "nm_bizcond": "str",
+      "tel_com1": "str",
+      "str_1_1_2": "str",
+      "nm_rmk": "str",
+      "tel_com2": "str",
+      "server_date": "str",
+      "prd_accounts": "int",
+      "da_accbegin": "str",
+      "danggi_ym_insa": "str",
+      "nm_item": "str",
+      "no_biz": "str",
+      "danggi_da_accbegin": "str",
+      "da_accend": "str",
+      "yn_private": "int",
+      "cd_biztyp": "str",
+      "danggi_gisu": "int",
+      "tel_com3": "str",
+      "ym_insa": "str"
+     }
+    ]
+   ],
+   [
+    "GET",
+    "https://api.wehago.com/smarta/sasy0101/license_info/",
+    "ty_module=humanresource&userid=tax5661451&cno=4383090&ccode=biz202308210296486&cno_taxnum=1080625",
+    {
+     "resultData": "bool",
+     "resultCode": "int",
+     "right_flag": "int"
+    }
+   ],
+   [
+    "GET",
+    "https://api.wehago.com/smarta/migrate_dept/chk/",
+    "timestamp=1797901079&cno_taxnum=1080625&cno=4383090&ccode=biz202308210296486&user_id=tax5661451&gisu=63&ym_insa=2026&old",
+    [
+     {
+      "key_migration": "int"
+     }
+    ]
+   ],
+   [
+    "POST",
+    "https://api.wehago.com/smarta/sasy0101/right_check_url/",
+    "",
+    {
+     "module_info": "bool",
+     "is_service_manager": "bool",
+     "result": "bool",
+     "yn_limit": "str",
+     "resultCode": "int",
+     "emp_count": "int",
+     "emp_max_count": "int"
+    }
+   ],
+   [
+    "GET",
+    "https://api.wehago.com/smarta/sabc0102/companyinfo/",
+    "timestamp=1797901079&cno_taxnum=1080625&cno=4383090&ccode=biz202308210296486&user_id=tax5661451&gisu=63&ym_insa=2026&old",
+    [
+     {
+      "tel_ceo3": "str",
+      "zip_boncom": "str",
+      "cd_lawcom": "str",
+      "tel_com1": "str",
+      "pw_com": "str",
+      "no_ceosoc": "str",
+      "da_accbegin": "str",
+      "url_com": "str",
+      "add_com1": "str",
+      "sdb_file_ym_insa": "str",
+      "add_encom": "str",
+      "nm_enceo": "str",
+      "add_ceo1": "str",
+      "yn_mocorp": "int",
+      "nm_cobk": "str",
+      "key_bizty": "int",
+      "str_10_1_1": "str",
+      "cd_biztyp": "str",
+      "tel_com2": "str",
+      "add_rpt10": "NoneType",
+      "add_rpt02": "NoneType",
+      "yn_resident": "int",
+      "add_rpt03": "NoneType",
+      "cd_taxoffcom": "str",
+      "tel_ceo1": "str",
+      "yn_private": "int",
+      "add_rpt06": "NoneType",
+      "cd_taxoffceo": "str",
+      "yn_ftw_eaf": "int",
+      "nm_dtemdept": "str",
+      "cd_jr": "int",
+      "nm_bank": "str",
+      "add_rpt01": "NoneType",
+      "yn_fta_eaf": "int",
+      "yn_join": "int",
+      "em_dtem": "str",
+      "da_bizbegin": "str",
+      "str_4_1_1": "str",
+      "add_rpt12": "NoneType",
+      "key_lawceo": "NoneType",
+      "add_com2": "str",
+      "da_end": "str",
+      "prd_accounts": "str",
+      "key_lawcom": "int",
+      "ty_pceo": "int",
+      "danggi_da_accbegin": "str",
+      "cd_lawceo": "str",
+      "no_biz": "str",
+      "str_1_1_1": "str",
+      "str_comtag": "str",
+      "cd_mocorp": "NoneType",
+      "add_rpt07": "NoneType",
+      "cel_dtem1": "str",
+      "tel_ceo2": "str",
+      "add_rpt09": "NoneType",
+      "yn_largecom": "int",
+      "cd_bon": "str",
+      "key_taxoffceo": "NoneType",
+      "nm_item": "str",
+      "nm_encom": "str",
+      "add_rpt05": "NoneType",
+      "cd_comlink": "NoneType",
+      "ty_report": "int",
+      "cd_trutrade": "NoneType",
+      "ty_prodlink": "NoneType",
+      "no_corpor": "str",
+      "da_build": "str",
+      "nm_citaxoff": "str",
+      "nm_dtem": "str",
+      "ty_incom": "int",
+      "no_bnkacct": "str",
+      "key_bank": "int",
+      "cel_dtem3": "str",
+      "ty_gmain": "int",
+      "da_accend": "str",
+      "cel_dtem2": "str",
+      "id_cps": "NoneType",
+      "cd_affbiz": "str",
+      "fax_com2": "str",
+      "no_ok": "str",
+      "add_ceo2": "str",
+      "yn_forceo": "int",
+      "cd_com": "str",
+      "da_bizend": "str",
+      "tel_com3": "str",
+      "key_taxoffcom": "int",
+      "fax_com1": "str",
+      "ty_addtax": "int",
+      "nm_ceo": "str",
+      "fax_com3": "str",
+      "nm_taxoff": "str",
+      "ym_insa": "str",
+      "sdb_file_gisu": "str",
+      "no_mainsoc": "str",
+      "cd_bank": "str",
+      "yn_jijum": "int",
+      "add_rpt11": "NoneType",
+      "ty_bubin": "int",
+      "add_rpt04": "NoneType",
+      "ty_naboo": "int",
+      "danggi_ym_insa": "str",
+      "ty_guseunit": "int",
+      "ty_bifg": "int",
+      "zip_com": "str",
+      "add_boncom1": "str",
+      "zip_rpt13": "NoneType",
+      "str_2_1_1": "str",
+      "danggi_gisu": "int",
+      "add_boncom2": "str",
+      "zip_ceo": "str",
+      "str_1_1_2": "str",
+      "nm_bizcond": "str",
+      "yn_disabled": "int",
+      "add_rpt08": "NoneType",
+      "nm_krcom": "str",
+      "yn_sngunt": "int",
+      "da_start": "str"
+     }
+    ]
+   ],
+   [
+    "GET",
+    "https://api.wehago.com/smarta/common/xmlconf/",
+    "menu_id=Main&user_id=tax5661451&gisu=63&env=1&timestamp=1797901079&cno_taxnum=1080625&cno=4383090&ccode=biz2023082102964",
+    {
+     "close": "str"
+    }
+   ],
+   [
+    "GET",
+    "//api.wehago.com/smarta/sdb_backup/updown_manage/main_check/",
+    "timestamp=1797901079&cno_taxnum=1080625&cno=4383090&ccode=biz202308210296486&user_id=tax5661451&gisu=63&ym_insa=2026&old",
+    []
+   ],
+   [
+    "GET",
+    "https://api.wehago.com/smarta/main0001/level_1/",
+    "ty_org=4&cd_product=4&cnt_level=3&cd_module=22&end_slip_year=2026&timestamp=1797901079&cno_taxnum=1080625&cno=4383090&cc",
+    [
+     {
+      "key_conf": "int",
+      "sq_sort": "int",
+      "cnt_level": "int",
+      "cd_exefile": "str",
+      "key_module": "int",
+      "cd_product": "int",
+      "nm_tax": "str",
+      "yn_class": "int",
+      "grp_num": "int",
+      "nm_menu": "str",
+      "ty_org": "int",
+      "nm_taxform": "str",
+      "nm_taxno": "str",
+      "dt_starty": "str",
+      "dt_endy": "str",
+      "key_parent": "int",
+      "cd_module": "int",
+      "abb_module": "str",
+      "nm_module": "str",
+      "yn_use": "str"
+     }
+    ]
+   ],
+   [
+    "GET",
+    "https://api.wehago.com/smarta/common/xmlconf/",
+    "menu_id=RewardChallengeMain&user_id=tax5661451&gisu=63&env=1&timestamp=1797901079&cno_taxnum=1080625&cno=4383090&ccode=b",
+    {
+     "Common": "str",
+     "Main": {
+      "WezardGuide": "str"
+     },
+     "SWYM0101_xml": "str",
+     "SABK0107": {
+      "optionSaveFlag": "str",
+      "BalanceOption": {
+       "gubn_balance": "str",
+       "balance_color": "str"
+      },
+      "JibgyeOption": {
+       "checkMonth": "bool",
+       "checkNuSum": "bool"
+      },
+      "DisplayColumnOption": {
+       "nm_dept": "bool",
+       "cd_project": "bool",
+       "nm_project": "bool",
+       "no_biz": "bool",
+       "nm_field": "bool",
+       "cd_field": "bool",
+       "no_acct": "bool",
+       "nm_mth2": "bool",
+       "mn_balance": "bool",
+       "nm_ctrade": "bool",
+       "cd_emp": "bool",
+       "nm_krname": "bool",
+       "cd_ctrade": "bool",
+       "cd_dept": "bool"
+      }
+     },
+     "SABK0102_xml": "str",
+     "ty_menu_view": "str",
+     "SABK0103_xml": "str",
+     "SAAC0103": {
+      "val7": "bool",
+      "val10": "bool",
+      "val1": "bool",
+      "val4": "bool"
+     },
+     "SABK0109": {
+      "screenOption": {
+       "SABK0109_4": "NoneType",
+       "SABK0109_1": [
+        "str"
+       ],
+       "SABK0109_3": "NoneType",
+       "SABK0109_2": [
+        "str"
+       ]
+      },
+      "balanceData": {
+       "radioBot": "str",
+       "radioTop": "str",
+       "radioMid": "str"
+      },
+      "selectRadio2": "str",
+      "gb_trade": "str",
+      "IdentityOpt_flag": "bool",
+      "selectRadio": "str"
+     },
+     "SAAC0106_xml": "str",
+     "SABK0116": {
+      "optionSaveFlag": "str",
+      "TotalOption": {
+       "yn_sum": "bool",
+       "yn_sum_total": "bool",
+       "checkAll": "bool",
+       "yn_sum_mon": "bool",
+       "yn_sum_qt": "bool",
+       "yn_sum_half": "bool"
+      },
+      "DisplayColumnOption": {
+       "nm_dept": "bool",
+       "cd_ctrade": "bool",
+       "id_sa": "bool",
+       "nm_ctrade": "bool",
+       "cd_project": "bool",
+       "nm_project": "bool",
+       "nm_krname": "bool",
+       "cd_emp": "bool",
+       "nm_field": "bool",
+       "cd_field": "bool",
+       "cd_dept": "bool"
+      }
+     },
+     "ty_menu_view2": "str",
+     "SAAC0107_user": {
+      "etcFlag": "bool"
+     },
+     "SAAC0105_xml": "str",
+     "ty_print_preview": "str",
+     "SAAM0121": {
+      "branch_option": "int"
+     },
+     "RewardChallengeMain": {
+      "close": "str"
+     },
+     "SAAC0106": {
+      "creditReport_show_month7": "bool"
+     },
+     "SAAC0103_imageShow": "str"
+    }
+   ],
+   [
+    "GET",
+    "https://api.wehago.com/smarta/swbr0107/environ/common/",
+    "gisu=63&ym_insa=2026&timestamp=1797901079&cno_taxnum=1080625&cno=4383090&ccode=biz202308210296486&user_id=tax5661451&old",
+    [
+     {
+      "cd_env": "int",
+      "choice": "str"
+     }
+    ]
+   ],
+   [
+    "GET",
+    "https://api.wehago.com/smarta/common/xmlconf/",
+    "menu_id=Main&user_id=tax5661451&gisu=63&timestamp=1797901079&cno_taxnum=1080625&cno=4383090&ccode=biz202308210296486&ym_",
+    {
+     "close": "str"
+    }
+   ],
+   [
+    "GET",
+    "https://api.wehago.com/smarta/sabc0101/environ/common/",
+    "gisu=63&ym_insa=2026&timestamp=1797901079&cno_taxnum=1080625&cno=4383090&ccode=biz202308210296486&user_id=tax5661451&old",
+    [
+     {
+      "choice": "str",
+      "cd_env": "int"
+     }
+    ]
+   ],
+   [
+    "GET",
+    "https://api.wehago.com/smarta/main0001/level_2/",
+    "key_conf_list=444100105000000%2C444100201000000&start_slip_date=20260101&end_slip_date=20261231&cd_module=22&timestamp=1",
+    [
+     {
+      "cd_product": "int",
+      "yn_use": "str",
+      "sq_sort": "int",
+      "cd_exefile": "str",
+      "cnt_level": "int",
+      "magam_msg": "str",
+      "key_parent": "int",
+      "key_conf": "int",
+      "nm_menu": "str"
+     }
+    ]
+   ],
+   [
+    "POST",
+    "https://api.wehago.com/smarta/common/xmlconf/",
+    "",
+    {}
+   ],
+   [
+    "GET",
+    "https://api.wehago.com/smarta/main0001/level_2/",
+    "key_conf_list=444100101000000%2C444100103000000&start_slip_date=20260101&end_slip_date=20261231&cd_module=22&timestamp=1",
+    [
+     {
+      "cd_exefile": "str",
+      "key_conf": "int",
+      "yn_use": "str",
+      "key_parent": "int",
+      "cd_product": "int",
+      "nm_menu": "str",
+      "sq_sort": "int",
+      "cnt_level": "int",
+      "magam_msg": "str"
+     }
+    ]
+   ],
+   [
+    "GET",
+    "https://api.wehago.com/smarta/main0001/level_2/",
+    "key_conf_list=444100101000000%2C444100103000000&start_slip_date=20260101&end_slip_date=20261231&cd_module=22&timestamp=1",
+    [
+     {
+      "cd_exefile": "str",
+      "key_conf": "int",
+      "yn_use": "str",
+      "key_parent": "int",
+      "cd_product": "int",
+      "nm_menu": "str",
+      "sq_sort": "int",
+      "cnt_level": "int",
+      "magam_msg": "str"
+     }
+    ]
+   ],
+   [
+    "GET",
+    "https://api.wehago.com/smarta/migrate_dept/chk/",
+    "timestamp=1797901083&cno_taxnum=1080625&cno=4383090&ccode=biz202308210296486&user_id=tax5661451&gisu=63&ym_insa=2026&old",
+    [
+     {
+      "key_migration": "int"
+     }
+    ]
+   ],
+   [
+    "POST",
+    "https://api.wehago.com/smarta/sasy0101/right_check_url/",
+    "",
+    {
+     "result": "bool",
+     "is_service_manager": "bool",
+     "emp_count": "int",
+     "emp_max_count": "int",
+     "resultCode": "int",
+     "module_info": "bool",
+     "yn_limit": "str"
+    }
+   ],
+   [
+    "GET",
+    "https://api.wehago.com/smarta/sabc0102/companyinfo/",
+    "timestamp=1797901083&cno_taxnum=1080625&cno=4383090&ccode=biz202308210296486&user_id=tax5661451&gisu=63&ym_insa=2026&old",
+    [
+     {
+      "nm_citaxoff": "str",
+      "tel_com3": "str",
+      "cd_comlink": "NoneType",
+      "tel_com1": "str",
+      "ty_incom": "int",
+      "prd_accounts": "str",
+      "zip_ceo": "str",
+      "add_boncom2": "str",
+      "no_ok": "str",
+      "ty_report": "int",
+      "add_rpt11": "NoneType",
+      "cel_dtem1": "str",
+      "yn_resident": "int",
+      "id_cps": "NoneType",
+      "em_dtem": "str",
+      "yn_jijum": "int",
+      "url_com": "str",
+      "key_bizty": "int",
+      "add_rpt04": "NoneType",
+      "ty_naboo": "int",
+      "add_boncom1": "str",
+      "sdb_file_gisu": "str",
+      "add_rpt01": "NoneType",
+      "yn_forceo": "int",
+      "nm_cobk": "str",
+      "key_bank": "int",
+      "nm_encom": "str",
+      "add_com2": "str",
+      "nm_dtemdept": "str",
+      "key_taxoffceo": "NoneType",
+      "add_encom": "str",
+      "yn_join": "int",
+      "tel_com2": "str",
+      "zip_com": "str",
+      "da_accbegin": "str",
+      "da_build": "str",
+      "key_lawcom": "int",
+      "add_rpt02": "NoneType",
+      "str_1_1_2": "str",
+      "tel_ceo1": "str",
+      "zip_boncom": "str",
+      "yn_sngunt": "int",
+      "cd_lawceo": "str",
+      "fax_com3": "str",
+      "yn_ftw_eaf": "int",
+      "cel_dtem3": "str",
+      "str_1_1_1": "str",
+      "fax_com1": "str",
+      "yn_largecom": "int",
+      "ty_addtax": "int",
+      "cd_trutrade": "NoneType",
+      "no_bnkacct": "str",
+      "cd_affbiz": "str",
+      "da_bizbegin": "str",
+      "cd_biztyp": "str",
+      "no_biz": "str",
+      "str_4_1_1": "str",
+      "ty_prodlink": "NoneType",
+      "add_rpt07": "NoneType",
+      "no_mainsoc": "str",
+      "add_rpt10": "NoneType",
+      "add_ceo1": "str",
+      "add_rpt05": "NoneType",
+      "add_rpt03": "NoneType",
+      "cd_com": "str",
+      "nm_dtem": "str",
+      "nm_enceo": "str",
+      "cd_mocorp": "NoneType",
+      "yn_fta_eaf": "int",
+      "add_ceo2": "str",
+      "str_10_1_1": "str",
+      "ty_pceo": "int",
+      "tel_ceo3": "str",
+      "da_bizend": "str",
+      "da_end": "str",
+      "danggi_ym_insa": "str",
+      "cd_jr": "int",
+      "nm_bizcond": "str",
+      "str_2_1_1": "str",
+      "cd_taxoffcom": "str",
+      "fax_com2": "str",
+      "key_taxoffcom": "int",
+      "cd_bon": "str",
+      "cd_lawcom": "str",
+      "add_rpt06": "NoneType",
+      "add_rpt12": "NoneType",
+      "cel_dtem2": "str",
+      "add_rpt08": "NoneType",
+      "danggi_da_accbegin": "str",
+      "ym_insa": "str",
+      "ty_gmain": "int",
+      "nm_taxoff": "str",
+      "yn_disabled": "int",
+      "no_corpor": "str",
+      "nm_krcom": "str",
+      "ty_bifg": "int",
+      "str_comtag": "str",
+      "da_start": "str",
+      "ty_bubin": "int",
+      "yn_mocorp": "int",
+      "add_com1": "str",
+      "pw_com": "str",
+      "add_rpt09": "NoneType",
+      "ty_guseunit": "int",
+      "zip_rpt13": "NoneType",
+      "tel_ceo2": "str",
+      "da_accend": "str",
+      "key_lawceo": "NoneType",
+      "sdb_file_ym_insa": "str",
+      "nm_bank": "str",
+      "yn_private": "int",
+      "cd_bank": "str",
+      "no_ceosoc": "str",
+      "nm_ceo": "str",
+      "danggi_gisu": "int",
+      "nm_item": "str",
+      "cd_taxoffceo": "str"
+     }
+    ]
+   ],
+   [
+    "GET",
+    "https://api.wehago.com/smarta/sabc0101/environ/total/",
+    "gisu=63&ym_insa=2026&menu_id=SWYM0101&timestamp=1797901084&cno_taxnum=1080625&cno=4383090&ccode=biz202308210296486&user_",
+    {
+     "grp1": [
+      {
+       "cd_env": "int",
+       "choice": "str"
+      }
+     ],
+     "grp2": [
+      {
+       "cd_env": "int",
+       "choice": "str"
+      }
+     ],
+     "grp3": []
+    }
+   ],
+   [
+    "GET",
+    "https://api.wehago.com/smarta/swym0101/check-self/",
+    "timestamp=1797901085&cno_taxnum=1080625&cno=4383090&ccode=biz202308210296486&user_id=tax5661451&gisu=63&ym_insa=2026&old",
+    {
+     "yn_use_self": "str"
+    }
+   ],
+   [
+    "POST",
+    "https://api.wehago.com/smarta/swym0101/emplist/search/",
+    "",
+    {
+     "grp2": {
+      "dt_inputend_yetax": "str",
+      "yn_yetax": "int",
+      "yn_close": "int",
+      "dt_inputbegin_yetax": "str"
+     },
+     "grp1": [],
+     "grp3": {}
+    }
+   ],
+   [
+    "GET",
+    "https://api.wehago.com/smarta/swym0101/emplist/summary/",
+    "fg_yyend=1&ym_settle_start=202701&ym_settle_end=202702&ty_gb=1&timestamp=1797901086&cno_taxnum=1080625&cno=4383090&ccode",
+    {
+     "tax_hfreesum": "NoneType",
+     "total_decitax": "NoneType",
+     "am_minusincom": "NoneType",
+     "magam_cnt": "NoneType",
+     "am_bfoincom": "NoneType",
+     "total_totpay": "NoneType",
+     "total_cnt": "int",
+     "tax_sum": "NoneType",
+     "tax_gamsum": "NoneType",
+     "am_curincom": "NoneType"
+    }
+   ],
+   [
+    "POST",
+    "https://api.wehago.com/smarta/swym0101/emplist/search/",
+    "",
+    {
+     "grp2": {
+      "dt_inputend_yetax": "str",
+      "yn_yetax": "int",
+      "yn_close": "int",
+      "dt_inputbegin_yetax": "str"
+     },
+     "grp1": [],
+     "grp3": {}
+    }
+   ],
+   [
+    "GET",
+    "https://api.wehago.com/smarta/swym0101/emplist/summary/",
+    "fg_yyend=0&ym_settle_start=202601&ym_settle_end=202702&ty_gb=1&timestamp=1797901092&cno_taxnum=1080625&cno=4383090&ccode",
+    {
+     "tax_gamsum": "NoneType",
+     "total_cnt": "int",
+     "am_minusincom": "NoneType",
+     "magam_cnt": "NoneType",
+     "total_totpay": "NoneType",
+     "tax_sum": "NoneType",
+     "total_decitax": "NoneType",
+     "am_bfoincom": "NoneType",
+     "am_curincom": "NoneType",
+     "tax_hfreesum": "NoneType"
+    }
+   ]
+  ]
+ }
+}

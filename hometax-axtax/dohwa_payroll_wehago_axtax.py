@@ -218,6 +218,7 @@ def main():
     ap.add_argument("--bank"); ap.add_argument("--etc"); ap.add_argument("--research")
     g = ap.add_mutually_exclusive_group(); g.add_argument("--apply", action="store_true"); g.add_argument("--check", action="store_true")
     g.add_argument("--wht-refresh", action="store_true", help="신고서 새로불러오기(쓰기) 뒤 전체 대조 — 사람이 시킬 때만")
+    ap.add_argument("--replace", action="store_true", help="--apply 와 함께: 인원 있는 줄도 지우고 다시 올림 — 사람이 정했을 때만")
     a = ap.parse_args()
     global FIRM, SEARCH, RUNS
     FIRM, SEARCH = FIRMS[a.firm]["name"], FIRMS[a.firm]["search"]
@@ -264,7 +265,7 @@ def main():
         if not a.apply:
             print("미리보기 끝 — 위하고에 쓴 것 없음." + (f" ★인원 있는 줄 {busy}: 업로드하면 지워지고 다시 올라감 — 사람이 정할 것" if busy else ""))
             return
-        if busy:
+        if busy and not a.replace:
             sys.exit(f"인원 있는 줄 {busy} — '삭제후 업로드'로 지워지므로 멈춤(사람이 위하고에서 확인)")
         print("== 3) 업로드")
         for fg, label, _ in RUNS:

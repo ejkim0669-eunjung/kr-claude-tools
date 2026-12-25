@@ -1,0 +1,30 @@
+{
+ "list": [],
+ "m_sum": [
+  {
+   "sum_ym_pay": 0,
+   "sum_farm": 0.0,
+   "sum_etemp": 0,
+   "sum_saeack": 0.0,
+   "sum_string": "0(0)",
+   "sum_inhabit": 0.0,
+   "sum_income": 0.0,
+   "sum_pay": 0.0,
+   "sum_corp": 0.0
+  }
+ ],
+ "sum": [
+  {
+   "sum_ym_pay": 0,
+   "sum_farm": 0.0,
+   "sum_etemp": 0,
+   "sum_saeack": 0.0,
+   "sum_string": "0(0)",
+   "sum_inhabit": 0.0,
+   "sum_income": 0.0,
+   "sum_pay": 0.0,
+   "sum_corp": 0.0
+  }
+ ],
+ "magam": false
+}

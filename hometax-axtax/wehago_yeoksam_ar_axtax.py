@@ -34,6 +34,8 @@ def tab_title_ok(t):
 def firm_tab(c, kind):
     """W.firm_tab 대신: 본점 세무법인 역삼 SmartA 탭을 제목으로 고름. 없으면 메인에서 '[본점]' 카드의 회계 버튼으로 연다."""
     tabs = [x for x in c.pages if f"smarta.wehago.com/#/smarta/{kind}" in x.url and tab_title_ok(x.title())]
+    if len(tabs) > 1:   # 전자세금계산서(SAAC0103) 등 다른 본점 탭은 두고 전표·원장·통장 탭만 씀
+        tabs = [x for x in tabs if re.search(r"/account/(SABK|SAAC0107)", x.url)] or tabs
     if len(tabs) == 1:
         return tabs[0], False
     if tabs:
@@ -174,6 +176,7 @@ def step_fix(c, ym, apply, log):
     for i, col, old, new, msg in todo:
         if col == "cd_dept":
             set_dept(sa, i, new)
+            W.show_period(sa, ym[4:] + "01", end)   # 다시 조회 — 안 하면 다음 줄 계정 칸이 안 열려 멈춤(2026-12-24)
         else:
             W.edit(sa, i, col, old, new)
         log(f"  고침: {msg}")
@@ -187,7 +190,7 @@ HIST = os.path.join(HERE, "debug_explore", "세무포털", "일반전표_세무�
 
 # ── 세무포털 받기 (화면지도 36: 결제관리→통합조회→월별조회 paylist020) ──
 def step_download(c, ym, log):
-    pg = [x for x in c.pages if "semuportal.com" in x.url]
+    pg = [x for x in c.pages if "semuportal.com" in x.url and "/popup.do" not in x.url]   # 로그인 뒤 뜨는 공지 팝업 탭 제외
     if len(pg) != 1:
         raise W.Stop(f"세무포털 탭 {len(pg)}개 — 하나만 열고 로그인")
     pg = pg[0]
@@ -291,16 +294,10 @@ def step_send(sa, apply, log):
     log(f"통장 cms 이체: 가능 {len(ok)}줄, 중복 {len(dup)}줄(중복은 이미 확정된 줄과 같음 — 안 보냄, 사용자 2026-12-08)")
     if not apply or not ok:
         return
-    au.bank_filter(sa, "가능")
-    ok = sa.evaluate(au.BANK_ROWS, "1") or []
-    sa.evaluate("ids=>{const g=Grids.getActiveGrid(); g.checkAll(false); ids.forEach(i=>g.checkRow(i,true,false,true))}", [r["i"] for r in ok])
-    if sa.evaluate("()=>Grids.getActiveGrid().getCheckedRows().length") != len(ok):
-        raise W.Stop("체크 수가 가능 줄 수와 다름 — 멈춤")
-    sa.locator("button#TRANSDATA:visible").click()
-    au.click_dialog(sa, r"^\s*확인\s*$"); au.click_dialog(sa, r"^\s*전표전송\(Tab\)\s*$"); au.click_dialog(sa, r"^\s*확인\s*$")
-    sa.wait_for_timeout(2000)
-    au.bank_filter(sa, "가능")
-    log(f"전표전송 {len(ok)}줄 → 남은 가능 {len(sa.evaluate(au.BANK_ROWS, '1') or [])}")
+    log("전표전송" + au.send_bank_tab(sa, 0, "가능", "1", set(), True))   # 창 순서(2026-12-12 바뀐 확인(Tab) 창 포함)는 자동전표 전송과 같은 함수
+    left = len(sa.evaluate(au.BANK_ROWS, "1") or [])
+    if left:
+        raise W.Stop(f"전송 뒤 가능 {left}줄 남음 — 일반전표 고치기 전에 멈춤")
 
 
 

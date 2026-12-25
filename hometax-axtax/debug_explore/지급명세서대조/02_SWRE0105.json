@@ -1,0 +1,141 @@
+{
+ "tot_data": [
+  {
+   "repay": 253361466,
+   "incomtax": 2495950,
+   "resitax": 249590,
+   "cbresitax": 0,
+   "cnt": 9,
+   "taxfree": 0,
+   "cbincomtax": 0
+  }
+ ],
+ "grp_1": [
+  {
+   "ty_gb": 0,
+   "no_social": "9008162454717",
+   "retire_error": 0,
+   "str_24": "0",
+   "yn_close": "1",
+   "no_ceosoc": "1244110031980",
+   "sq_retire": 1,
+   "em_emp": "@",
+   "ym_pay": "202601",
+   "cd_emp": "1040",
+   "nm_krname": "양희정º",
+   "fg_retire": "1"
+  },
+  {
+   "ty_gb": 0,
+   "no_social": "6311102079828",
+   "retire_error": 0,
+   "str_24": "0",
+   "yn_close": "1",
+   "no_ceosoc": "1244110031980",
+   "sq_retire": 1,
+   "em_emp": "",
+   "ym_pay": "202601",
+   "cd_emp": "1232",
+   "nm_krname": "김미경",
+   "fg_retire": "1"
+  },
+  {
+   "ty_gb": 0,
+   "no_social": "6509152548211",
+   "retire_error": 0,
+   "str_24": "0",
+   "yn_close": "1",
+   "no_ceosoc": "1244110031980",
+   "sq_retire": 1,
+   "em_emp": "@",
+   "ym_pay": "202601",
+   "cd_emp": "512",
+   "nm_krname": "서옥진",
+   "fg_retire": "1"
+  },
+  {
+   "ty_gb": 0,
+   "no_social": "6510262233410",
+   "retire_error": 0,
+   "str_24": "0",
+   "yn_close": "1",
+   "no_ceosoc": "1244110031980",
+   "sq_retire": 1,
+   "em_emp": "@",
+   "ym_pay": "202601",
+   "cd_emp": "528",
+   "nm_krname": "김연순",
+   "fg_retire": "1"
+  },
+  {
+   "ty_gb": 0,
+   "no_social": "6504072662115",
+   "retire_error": 0,
+   "str_24": "0",
+   "yn_close": "1",
+   "no_ceosoc": "1244110031980",
+   "sq_retire": 1,
+   "em_emp": "@",
+   "ym_pay": "202601",
+   "cd_emp": "566",
+   "nm_krname": "정순복",
+   "fg_retire": "1"
+  },
+  {
+   "ty_gb": 0,
+   "no_social": "6507052055923",
+   "retire_error": 0,
+   "str_24": "0",
+   "yn_close": "1",
+   "no_ceosoc": "1244110031980",
+   "sq_retire": 1,
+   "em_emp": "@",
+   "ym_pay": "202601",
+   "cd_emp": "617",
+   "nm_krname": "윤혜숙",
+   "fg_retire": "1"
+  },
+  {
+   "ty_gb": 0,
+   "no_social": "6502252454910",
+   "retire_error": 0,
+   "str_24": "0",
+   "yn_close": "1",
+   "no_ceosoc": "1244110031980",
+   "sq_retire": 1,
+   "em_emp": "@",
+   "ym_pay": "202601",
+   "cd_emp": "737",
+   "nm_krname": "김명란",
+   "fg_retire": "1"
+  },
+  {
+   "ty_gb": 0,
+   "no_social": "6509222455914",
+   "retire_error": 0,
+   "str_24": "0",
+   "yn_close": "1",
+   "no_ceosoc": "1244110031980",
+   "sq_retire": 1,
+   "em_emp": "@",
+   "ym_pay": "202601",
+   "cd_emp": "780",
+   "nm_krname": "최영애(포장)",
+   "fg_retire": "1"
+  },
+  {
+   "ty_gb": 0,
+   "no_social": "6504061448817",
+   "retire_error": 0,
+   "str_24": "0",
+   "yn_close": "1",
+   "no_ceosoc": "1244110031980",
+   "sq_retire": 1,
+   "em_emp": "@",
+   "ym_pay": "202601",
+   "cd_emp": "816",
+   "nm_krname": "강경안",
+   "fg_retire": "1"
+  }
+ ]
+}

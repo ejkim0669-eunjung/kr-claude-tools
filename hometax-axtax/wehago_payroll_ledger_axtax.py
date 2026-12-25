@@ -12,7 +12,7 @@
                                                                        (PDF=알PDF 화면 사용 ~15초/파일, 엑셀=한 장 맞춤·저장 안 함). --dry 는 목록만
 제외: 한국대학봉사회·큐플러스·플레이모도(EXCLUDE). 고지 미수집이면 wehago_notice_axtax.py 먼저.
 """
-import sys, os, re, json, time, shutil, argparse, subprocess, ctypes
+import sys, os, re, json, time, shutil, argparse, subprocess, ctypes, tempfile
 from ctypes import wintypes
 sys.path.insert(0, r"C:\hometax-axtax"); sys.stdout.reconfigure(encoding="utf-8")
 from playwright.sync_api import sync_playwright
@@ -193,11 +193,14 @@ def reflect(y, m, rows, nps):
 
 
 # ---------- 4) PDF: 위하고 인쇄 창(WehagoPrint2.exe)을 마우스·키로 ----------
-U = ctypes.windll.user32
+U = ctypes.WinDLL("user32")
+U.WindowFromPoint.argtypes = [wintypes.POINT]; U.WindowFromPoint.restype = wintypes.HWND
+U.GetForegroundWindow.restype = wintypes.HWND
 U.SetProcessDPIAware()
 PRINT_TITLE = "Duzon - PrintDialog"
 # 창 왼쪽 위 기준 실제 픽셀 위치 (2026-12-21 1920x1080·창 1275x918 에서 잰 값)
 P_PDF, P_FORM, P_FORM_SLIP, P_CLOSE, P_TITLE = (284, 252), (364, 408), (215, 602), (1255, 18), (600, 15)
+P_EXPAND = (372, 330)   # '인쇄 설정' 칸 펼침 단추 (2026-12-23)
 
 
 def _wins(title):
@@ -223,7 +226,27 @@ def _wait_win(title, sec=20, gone=False):
     return None if not gone else _wins(title)
 
 
+def _pid(h):
+    d = wintypes.DWORD(); U.GetWindowThreadProcessId(wintypes.HWND(h), ctypes.byref(d)); return d.value
+
+
+def _class_at(x, y):
+    b = ctypes.create_unicode_buffer(64)
+    U.GetClassNameW(wintypes.HWND(U.WindowFromPoint(wintypes.POINT(int(x), int(y)))), b, 64); return b.value
+
+
 def _click(x, y):
+    """인쇄 창 위만 클릭 — 다른 창이 가리면 인쇄 창을 앞으로, 그래도 가리면 멈춤 (2026-12-23 Claude 창이 가려 엉뚱한 곳을 누름)."""
+    ws = _wins(PRINT_TITLE)
+    assert ws, "인쇄 창이 없음"
+    win = max(ws, key=lambda v: v[3]); h = wintypes.HWND(win[0])
+    on_top = lambda: _pid(U.WindowFromPoint(wintypes.POINT(int(x), int(y)))) == _pid(win[0])
+    if not on_top():
+        U.SetForegroundWindow(h); time.sleep(0.5)
+    if not on_top():
+        U.ShowWindow(h, 6); time.sleep(0.7); U.ShowWindow(h, 9); time.sleep(1)   # 최소화→복원
+        assert win in _wins(PRINT_TITLE), "인쇄 창 위치가 바뀜 — 클릭 안 함"
+    assert on_top(), "다른 창이 인쇄 창을 가림 — 클릭 안 함"
     U.SetCursorPos(int(x), int(y)); time.sleep(0.15)
     U.mouse_event(2, 0, 0, 0, 0); U.mouse_event(4, 0, 0, 0, 0); time.sleep(0.3)
 
@@ -259,15 +282,20 @@ def save_pdf(win, path):
     """인쇄 창의 PDF → 다른 이름으로 저장. 경로 칸을 읽어 맞을 때만 Enter."""
     _, x0, y0, _ = win
     _clip(path)
-    _click(x0 + P_PDF[0], y0 + P_PDF[1])
-    sv = _wait_win("다른 이름으로 저장", 15)
+    for _ in range(3):   # 인쇄 창이 자료를 다 불러오기 전에는 PDF 버튼이 안 먹음
+        _click(x0 + P_PDF[0], y0 + P_PDF[1])
+        sv = _wait_win("다른 이름으로 저장", 8)
+        if sv: break
     assert sv, "저장 창이 안 뜸"
-    U.SetForegroundWindow(sv[0][0]); time.sleep(0.4)
+    front = lambda: U.GetForegroundWindow() == sv[0][0]
+    U.SetForegroundWindow(wintypes.HWND(sv[0][0])); time.sleep(0.4)
+    assert front(), "저장 창이 앞이 아님 — 키 입력 안 함"
     _keys(0x11, 0x41); _keys(0x11, 0x56)   # Ctrl+A, Ctrl+V (파일 이름 칸에 포커스가 있음)
     time.sleep(0.5)
     if path not in _edit_texts(sv[0][0]):
-        _keys(0x1B)   # Esc — 저장 창 취소 (위하고 화면이 아님)
+        if front(): _keys(0x1B)   # Esc — 저장 창 취소 (위하고 화면이 아님)
         raise AssertionError("파일 이름 칸이 경로와 다름 — 저장 취소")
+    assert front(), "저장 창이 앞이 아님 — Enter 안 누름"
     _keys(0x0D)
     for _ in range(60):
         if os.path.exists(path) and os.path.getsize(path) > 1000:
@@ -275,6 +303,27 @@ def save_pdf(win, path):
         time.sleep(0.5)
     time.sleep(1.5)
     assert not _wins("다른 이름으로 저장 확인"), "덮어쓰기 확인 창 — 사람이 보기"
+
+
+def pick_slip(win):
+    """인쇄형태 → 급여명세서(근로기준1). '인쇄 설정' 칸이 접혀 있으면 펼친 뒤 고름."""
+    at = lambda p: (win[1] + p[0], win[2] + p[1])
+    _click(*at(P_FORM)); time.sleep(1.2)
+    if _class_at(*at(P_FORM_SLIP)) != "ComboLBox":
+        _click(*at(P_EXPAND)); time.sleep(1.2); _click(*at(P_FORM)); time.sleep(1.2)
+    assert _class_at(*at(P_FORM_SLIP)) == "ComboLBox", "인쇄형태 목록이 안 열림"
+    _click(*at(P_FORM_SLIP)); time.sleep(3)
+
+
+def save_checked(win, path, title, name):
+    """임시 이름으로 저장 → 검사 통과 때만 이전 파일과 바꿈. 실패하면 이전 파일은 그대로."""
+    tmp = path[:-4] + "_새.pdf"
+    if os.path.exists(tmp): os.remove(tmp)
+    save_pdf(win, tmp)
+    assert os.path.exists(tmp), "PDF 파일이 안 생김"
+    ok = check_pdf(tmp, title, name)
+    if ok[0]: os.replace(tmp, path)
+    return ok
 
 
 def check_pdf(path, title, name):
@@ -327,8 +376,6 @@ def pdf_all(y, m, rows, redo):
             pa, ps = os.path.join(B, f, f"{f}_{m}월분 급여대장.pdf"), os.path.join(S, f"{f}_{m}월분 급여명세서.pdf")
             if os.path.exists(pa) and os.path.exists(ps) and not redo:
                 res.append((idx, "이미 있음")); print(res[-1]); continue
-            for x in (pa, ps):
-                if os.path.exists(x): os.remove(x)   # --redo 또는 한쪽만 있을 때: 덮어쓰기 창을 피함
             sa = None
             try:
                 sa, info = open_print(c, main, biz, y, m)
@@ -338,12 +385,9 @@ def pdf_all(y, m, rows, redo):
                 assert win, "인쇄 창이 안 뜸"
                 win = max(win, key=lambda v: v[3]); time.sleep(2)
                 _click(win[1] + P_TITLE[0], win[2] + P_TITLE[1])
-                save_pdf(win, pa)
-                ok1 = check_pdf(pa, f"{y}년{m}월분급여대장", name)
-                _click(win[1] + P_FORM[0], win[2] + P_FORM[1]); time.sleep(1)
-                _click(win[1] + P_FORM_SLIP[0], win[2] + P_FORM_SLIP[1]); time.sleep(3)
-                save_pdf(win, ps)
-                ok2 = check_pdf(ps, f"{y}년{m}월분급여명세서", name)
+                ok1 = save_checked(win, pa, f"{y}년{m}월분급여대장", name)
+                pick_slip(win)
+                ok2 = save_checked(win, ps, f"{y}년{m}월분급여명세서", name)
                 res.append((idx, f"대장 {ok1[1]}쪽 {ok1[2]} {'OK' if ok1[0] else '★제목/상호 다름'} | 명세 {ok2[1]}쪽(인원 {info.get('num')}) {ok2[2]} {'OK' if ok2[0] else '★제목/상호 다름'}"))
             except Exception as e:
                 res.append((idx, "오류 " + (str(e).splitlines() or [repr(e)])[0][:100]))
@@ -423,18 +467,39 @@ def also_slip(y, m, rows):
 
 # ---------- 6) 종이 출력 (명령 "급여대장 출력") ----------
 PRINTER = "Samsung M263x_M284x Series"
-ALPDF = r"C:\Program Files\ESTsoft\ALPDF\ALPDF.exe"
-# 알PDF '인쇄' 창(전체 화면 -9,-9 1938x1038) 왼쪽 위 기준 실제 픽셀 (2026-12-21 잰 값). 프린터·흑백은 창이 기억함(삼성).
-A_PORTRAIT, A_LANDSCAPE, A_COPIES, A_PRINT = (52, 499), (92, 499), (90, 361), (1723, 987)
+PDF_PS = r"""
+$ErrorActionPreference='Stop'
+Add-Type -AssemblyName System.Drawing
+$fs=@(Get-ChildItem $env:D -Filter *.png | Sort-Object Name | ForEach-Object FullName)
+$d=New-Object Drawing.Printing.PrintDocument
+$d.PrinterSettings.PrinterName=$env:PR; $d.DocumentName=$env:DOC
+if (-not $d.PrinterSettings.IsValid) { throw 'no printer' }
+$d.PrinterSettings.Copies=1; $d.PrintController=New-Object Drawing.Printing.StandardPrintController
+if ($env:OUT) { $d.PrinterSettings.PrintToFile=$true; $d.PrinterSettings.PrintFileName=$env:OUT }
+$a4=$d.PrinterSettings.PaperSizes | Where-Object { $_.Kind -eq 'A4' } | Select-Object -First 1
+$script:i=0
+$d.add_QueryPageSettings({ param($o,$e) $m=[Drawing.Image]::FromFile($fs[$script:i]); $e.PageSettings.Landscape=($m.Width -gt $m.Height); $m.Dispose(); if ($a4) { $e.PageSettings.PaperSize=$a4 } })
+$d.add_PrintPage({ param($o,$e) $m=[Drawing.Image]::FromFile($fs[$script:i]); $v=$e.Graphics.VisibleClipBounds
+  $k=[Math]::Min($v.Width/$m.Width,$v.Height/$m.Height); $w=$m.Width*$k; $h=$m.Height*$k
+  $e.Graphics.DrawImage($m,[single](($v.Width-$w)/2),[single](($v.Height-$h)/2),[single]$w,[single]$h)
+  $m.Dispose(); $script:i++; $e.HasMorePages=($script:i -lt $fs.Count) })
+$d.Print()
+if ($script:i -ne $fs.Count) { throw "printed $($script:i) of $($fs.Count)" }
+'ok ' + $script:i
+"""
 XL_PS = r"""
 $ErrorActionPreference='Stop'
-$port=(Get-ItemProperty 'HKCU:\Software\Microsoft\Windows NT\CurrentVersion\Devices').$env:PR -replace '^winspool,',''
+$dev=Get-ItemProperty 'HKCU:\Software\Microsoft\Windows NT\CurrentVersion\Devices'; $def=(Get-CimInstance Win32_Printer -Filter 'Default=TRUE').Name
 $x=New-Object -ComObject Excel.Application; $x.Visible=$false; $x.DisplayAlerts=$false
 try {
-  $wb=$x.Workbooks.Open($env:F,0,$true); $ws=$wb.Worksheets.Item(1); $u=$ws.UsedRange
+  $wb=$x.Workbooks.Open($env:F,0,$true)
+  # 한글 엑셀은 'Ne01:에 있는 이름' 형식만 받음. 'on' 형식이면 오류 없이 기본 프린터(ALPDF)로 감
+  $x.ActivePrinter=$x.ActivePrinter.Replace($def,$env:PR).Replace(($dev.$def -replace '^winspool,',''),($dev.$env:PR -replace '^winspool,',''))
+  if (-not $x.ActivePrinter.EndsWith($env:PR)) { throw "printer: $($x.ActivePrinter)" }
+   $ws=$wb.Worksheets.Item(1); $u=$ws.UsedRange
   $ws.PageSetup.Zoom=$false; $ws.PageSetup.FitToPagesWide=1; $ws.PageSetup.FitToPagesTall=1
   $ws.PageSetup.Orientation= $(if ($u.Width -gt $u.Height) {2} else {1})
-  if ($env:OUT) { $ws.PrintOut(1,1,1,$false,"$($env:PR) on $port",$true,$true,$env:OUT) } else { $ws.PrintOut(1,1,1,$false,"$($env:PR) on $port") }
+  if ($env:OUT) { $ws.PrintOut(1,1,1,$false,[Type]::Missing,$true,$true,$env:OUT) } else { $ws.PrintOut(1,1,1,$false) }
   'ok ' + $ws.PageSetup.Pages.Count
 } finally { if ($wb) { $wb.Close($false) }; $x.Quit(); [void][Runtime.InteropServices.Marshal]::ReleaseComObject($x) }
 """
@@ -448,39 +513,19 @@ def print_xlsx(path, printer=PRINTER, out=""):
     return r.stdout.strip()
 
 
-def print_pdf(path):
-    """알PDF로 열기 → Ctrl+P → 1부·방향 → 인쇄. ★'Print with ALPDF' 탐색기 메뉴는 바로 인쇄돼 중복 — 안 씀."""
-    with pdfplumber.open(path) as pdf:
-        land = pdf.pages[0].width > pdf.pages[0].height
-    subprocess.Popen([ALPDF, path])
-    t = os.path.basename(path)
-    for _ in range(80):
-        ws = [x for x in _alpdf_wins() if x[1].startswith(t)]
-        if ws: break
-        time.sleep(0.25)
-    assert ws, "알PDF 창이 안 뜸"
-    U.SetForegroundWindow(ws[0][0]); time.sleep(1.5)
-    _keys(0x11, 0x50)   # Ctrl+P
-    dlg = _wait_win("인쇄", 15)
-    assert dlg, "인쇄 창이 안 뜸"
-    _, x0, y0, _ = dlg[0]; time.sleep(1.5)
-    _click(x0 + A_COPIES[0], y0 + A_COPIES[1]); _keys(0x11, 0x41); _keys(0x31)   # 매수 칸 = 1
-    a = A_LANDSCAPE if land else A_PORTRAIT
-    _click(x0 + a[0], y0 + a[1]); time.sleep(1)
-    _click(x0 + A_PRINT[0], y0 + A_PRINT[1])
-    _wait_win("인쇄", 20, gone=True); time.sleep(2)
-    return "가로" if land else "세로"
-
-
-def _alpdf_wins():
-    out = []
-    @ctypes.WINFUNCTYPE(ctypes.c_bool, wintypes.HWND, wintypes.LPARAM)
-    def cb(h, _):
-        b = ctypes.create_unicode_buffer(512); U.GetWindowTextW(h, b, 512)
-        if U.IsWindowVisible(h) and b.value.endswith(" - 알PDF"): out.append((h, b.value))
-        return True
-    U.EnumWindows(cb, 0)
-    return out
+def print_pdf(path, printer=PRINTER, out=""):
+    """쪽마다 그림(300dpi)으로 바꿔 프린터로 바로 1부 — 화면·알PDF 안 씀. 방향은 쪽 크기로 자동, 잘리지 않게 맞춤."""
+    with tempfile.TemporaryDirectory() as d:
+        with pdfplumber.open(path) as pdf:
+            land = pdf.pages[0].width > pdf.pages[0].height
+            for i, p in enumerate(pdf.pages):
+                p.to_image(resolution=300).original.save(os.path.join(d, f"{i:04}.png"))
+            n = len(pdf.pages)
+        r = subprocess.run(["powershell", "-NoProfile", "-Command", PDF_PS],
+                           env={**os.environ, "D": d, "PR": printer, "OUT": out, "DOC": os.path.basename(path)},
+                           capture_output=True, text=True, encoding="cp949", errors="replace", timeout=180)
+    assert r.returncode == 0 and f"ok {n}" in r.stdout, (r.stderr or r.stdout).strip()[-150:]
+    return f"{'가로' if land else '세로'} {n}쪽"
 
 
 def print_all(y, m, rows, dry):
@@ -498,7 +543,6 @@ def print_all(y, m, rows, dry):
     if dry:
         for i, f in jobs: print(f"  [{i}] {os.path.basename(f)}")
         return
-    print("※ PDF 는 화면(마우스·키보드)을 파일마다 15초쯤 씁니다. 그동안 PC를 만지지 마세요.", flush=True)
     bad = []
     for idx, f in jobs:
         try:
@@ -506,7 +550,6 @@ def print_all(y, m, rows, dry):
             print(f"[{idx}] {os.path.basename(f)[:40]} → {how}", flush=True)
         except Exception as e:
             bad.append((idx, os.path.basename(f))); print(f"[{idx}] {os.path.basename(f)[:40]} 오류 {str(e)[:100]}", flush=True)
-    for h, _ in _alpdf_wins(): U.PostMessageW(h, 0x0010, 0, 0)   # 알PDF 닫기(WM_CLOSE)
     print(f"\n끝 {len(jobs)}개, 실패 {bad}\n[시간] {time.time() - t0:.0f}초")
 
 

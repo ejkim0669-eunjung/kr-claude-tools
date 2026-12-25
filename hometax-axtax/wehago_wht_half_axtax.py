@@ -5,8 +5,9 @@
   --apply = 저장본 없으면 '저장', 있으면 손 조정 없을 때만 [취소] 새로불러오기(=다시 계산·저장, 화면지도 27).
             그 뒤 다른 화면 갔다 와서 [확인] 저장본 = 새 계산인지 재검사.
   --xlsx 를 주면 A01 소득세 ↔ 엑셀 근로소득 소득세 칸 합(그 달들) 대조(금액은 자릿수만 출력).
-전자신고·마감·제출은 하지 않는다."""
-import sys, os, json, argparse
+  --close = ★마감(--apply 로 작성·대조가 끝난 저장본만, 새 계산 안 함). 마감 뒤 다시 조회해 yn_close=2·줄 값 그대로 확인.
+전자신고·제출은 하지 않는다."""
+import sys, os, re, json, argparse
 from playwright.sync_api import sync_playwright
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # python -I 는 스크립트 폴더를 안 넣음
 from axtax_common import CDP, WORK, wehago_main, open_smarta
@@ -97,7 +98,7 @@ def main():
     ap.add_argument("--from", dest="m1", type=int, required=True)
     ap.add_argument("--to", dest="m2", type=int, required=True)
     ap.add_argument("--xlsx")
-    ap.add_argument("--apply", action="store_true")
+    g = ap.add_mutually_exclusive_group(); g.add_argument("--apply", action="store_true"); g.add_argument("--close", action="store_true")
     a = ap.parse_args()
     out = os.path.join(WORK, "debug_explore", "신고서반기"); os.makedirs(out, exist_ok=True)
     with sync_playwright() as p:
@@ -119,6 +120,24 @@ def main():
             if a.xlsx and "A01" in rows:
                 xt, wt = excel_tax(a.xlsx, a.m1, a.m2), rows["A01"][2]
                 print(f"A01 소득세 ↔ 엑셀 근로 소득세 합: {'같음' if xt == wt else '다름'} (위하고 {len(str(abs(wt)))}자리, 차이 {len(str(abs(wt - xt)))}자리)")
+            if a.close:
+                if not saved:
+                    raise SystemExit("저장본 없음 — 먼저 --apply")
+                sa.get_by_role("button", name="마감", exact=True).click(); sa.wait_for_timeout(2000)
+                d = sa.locator(DLG).filter(has_text="원천징수 신고")
+                if d.count() != 1:
+                    raise SystemExit(f"마감 안내 창 이상: {dlg(sa)}")
+                print("마감 창:", dlg(sa))
+                try:
+                    d.locator("button:visible", has_text=re.compile(r"^\s*확인(\s*\(enter\))?\s*$")).click(timeout=8000); sa.wait_for_timeout(4000)
+                except Exception as e:   # 2026-12-23 대진메탈: 눌렸는데도 겹친 창 때문에 시간초과로 나옴 → 아래 재조회 yn_close 로 판정
+                    print("확인 클릭 시간초과 — 재조회로 판정:", str(e).splitlines()[0][:60])
+                print("뒤 창:", dlg(sa))
+                nav(sa, "SWTA0101")
+                j2, _ = query(sa, a.m1, a.m2, "확인")
+                ok = (j2.get("header") or {}).get("yn_close") == "2" and wht_rows(j2) == rows
+                print("마감 재조회:", "마감됨, 줄 값 그대로 (통과)" if ok else "이상 — 사람 확인")
+                sys.exit(0 if ok else 1)
             if not a.apply:
                 print("미리보기 끝 — 위하고에 쓴 것 없음"); return
             if saved:

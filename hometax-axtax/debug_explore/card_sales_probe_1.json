@@ -1,0 +1,522 @@
+{
+ "조건": {
+  "구분": "구분 1. 매출 리스트 열기 리스트 열기",
+  "자료": "자료 1. 여신금융 리스트 열기 리스트 열기",
+  "기간": "기간 2026.12.01 달력 열기 ~ 2026.12.22 달력 열기",
+  "카드": "카드 전체거래처",
+  "전표상태": "전표상태"
+ },
+ "조건뒤": {
+  "구분": "구분 1. 매출 리스트 열기 리스트 열기",
+  "자료": "자료 1. 여신금융 리스트 열기 리스트 열기",
+  "기간": "기간 2026.10.01 달력 열기 ~ 2026.12.22 달력 열기",
+  "카드": "카드 전체거래처",
+  "전표상태": "전표상태"
+ },
+ "grid": {
+  "id": "",
+  "n": 0,
+  "cols": [
+   {
+    "name": "da_sbook1",
+    "field": "da_sbook1",
+    "head": "연도",
+    "vis": false,
+    "w": 50
+   },
+   {
+    "name": "fix_date",
+    "field": "fix_date",
+    "head": "매입",
+    "vis": false,
+    "w": 50
+   },
+   {
+    "name": "da_sbook",
+    "field": "da_sbook",
+    "head": "승인",
+    "vis": true,
+    "w": 70
+   },
+   {
+    "name": "cd_ctrade",
+    "field": "cd_ctrade",
+    "head": "Code",
+    "vis": true,
+    "w": 110
+   },
+   {
+    "name": "nm_ctrade",
+    "field": "nm_ctrade",
+    "head": "카드사",
+    "vis": true,
+    "w": 120
+   },
+   {
+    "name": "cd_trade",
+    "field": "cd_trade",
+    "head": "Code",
+    "vis": true,
+    "w": 110
+   },
+   {
+    "name": "nm_trade",
+    "field": "nm_trade",
+    "head": "거래처",
+    "vis": true,
+    "w": 239
+   },
+   {
+    "name": "ty_biz",
+    "field": "ty_biz",
+    "head": "구분",
+    "vis": false,
+    "w": 50
+   },
+   {
+    "name": "nm_remark",
+    "field": "nm_remark",
+    "head": "품명",
+    "vis": true,
+    "w": 110
+   },
+   {
+    "name": "nm_dnf",
+    "field": "nm_dnf",
+    "head": "국내외",
+    "vis": false,
+    "w": 50
+   },
+   {
+    "name": "ty_mth2",
+    "field": "ty_mth2",
+    "head": "유형",
+    "vis": true,
+    "w": 60
+   },
+   {
+    "name": "ty_mth",
+    "field": "ty_mth",
+    "head": "전표유형",
+    "vis": false,
+    "w": 50
+   },
+   {
+    "name": "mn_mnam",
+    "field": "mn_mnam",
+    "head": "공급가액",
+    "vis": true,
+    "w": 110
+   },
+   {
+    "name": "mn_vat",
+    "field": "mn_vat",
+    "head": "세액",
+    "vis": true,
+    "w": 110
+   },
+   {
+    "name": "mn_service",
+    "field": "mn_service",
+    "head": "봉사료",
+    "vis": true,
+    "w": 110
+   },
+   {
+    "name": "mn_total",
+    "field": "mn_total",
+    "head": "합계",
+    "vis": true,
+    "w": 110
+   },
+   {
+    "name": "ty_gongjea",
+    "field": "ty_gongjea",
+    "head": "국세청",
+    "vis": false,
+    "w": 50
+   },
+   {
+    "name": "fee_amount",
+    "field": "fee_amount",
+    "head": "수수료",
+    "vis": true,
+    "w": 110
+   },
+   {
+    "name": "pay_amount",
+    "field": "pay_amount",
+    "head": "입금액",
+    "vis": true,
+    "w": 110
+   },
+   {
+    "name": "paydue_date",
+    "field": "paydue_date",
+    "head": "입금예정일",
+    "vis": true,
+    "w": 110
+   },
+   {
+    "name": "bizcond",
+    "field": "bizcond",
+    "head": "업태",
+    "vis": false,
+    "w": 70
+   },
+   {
+    "name": "bizcate",
+    "field": "bizcate",
+    "head": "종목",
+    "vis": false,
+    "w": 70
+   },
+   {
+    "name": "mn_susutotal",
+    "field": "mn_susutotal",
+    "head": "수수료",
+    "vis": false,
+    "w": 50
+   },
+   {
+    "name": "mn_pay",
+    "field": "mn_pay",
+    "head": "입금액",
+    "vis": false,
+    "w": 50
+   },
+   {
+    "name": "key_acctit_cha",
+    "field": "key_acctit_cha",
+    "head": "key_acctit_cha",
+    "vis": false,
+    "w": 50
+   },
+   {
+    "name": "cd_acctit_cha",
+    "field": "cd_acctit_cha",
+    "head": "cd_acctit_cha",
+    "vis": false,
+    "w": 50
+   },
+   {
+    "name": "nm_acctit_cha",
+    "field": "nm_acctit_cha",
+    "head": "차변계정",
+    "vis": true,
+    "w": 100
+   },
+   {
+    "name": "key_acctit_dae",
+    "field": "key_acctit_dae",
+    "head": "key_acctit_dae",
+    "vis": false,
+    "w": 50
+   },
+   {
+    "name": "cd_acctit_dae",
+    "field": "cd_acctit_dae",
+    "head": "cd_acctit_dae",
+    "vis": false,
+    "w": 50
+   },
+   {
+    "name": "nm_acctit_dae",
+    "field": "nm_acctit_dae",
+    "head": "대변계정",
+    "vis": true,
+    "w": 100
+   },
+   {
+    "name": "gj_gubun",
+    "field": "gj_gubun",
+    "head": "관리",
+    "vis": true,
+    "w": 40
+   },
+   {
+    "name": "ty_jungstat",
+    "field": "ty_jungstat",
+    "head": "전표상태",
+    "vis": true,
+    "w": 85
+   },
+   {
+    "name": "err_msg",
+    "field": "err_msg",
+    "head": "검증내용",
+    "vis": false,
+    "w": 150
+   },
+   {
+    "name": "sq_sbook",
+    "field": "sq_sbook",
+    "head": "sq_sbook",
+    "vis": false,
+    "w": 50
+   },
+   {
+    "name": "sq_group",
+    "field": "sq_group",
+    "head": "sq_group",
+    "vis": false,
+    "w": 50
+   },
+   {
+    "name": "cd_emp",
+    "field": "cd_emp",
+    "head": "사원",
+    "vis": false,
+    "w": 50
+   },
+   {
+    "name": "nm_krname",
+    "field": "nm_krname",
+    "head": "사원명",
+    "vis": false,
+    "w": 50
+   },
+   {
+    "name": "cd_dept",
+    "field": "cd_dept",
+    "head": "부서",
+    "vis": false,
+    "w": 50
+   },
+   {
+    "name": "nm_dept",
+    "field": "nm_dept",
+    "head": "부서명",
+    "vis": false,
+    "w": 50
+   },
+   {
+    "name": "cd_field",
+    "field": "cd_field",
+    "head": "현장",
+    "vis": false,
+    "w": 50
+   },
+   {
+    "name": "nm_field",
+    "field": "nm_field",
+    "head": "현장명",
+    "vis": false,
+    "w": 50
+   },
+   {
+    "name": "cd_pjt",
+    "field": "cd_pjt",
+    "head": "프로젝트",
+    "vis": false,
+    "w": 50
+   },
+   {
+    "name": "nm_project",
+    "field": "nm_project",
+    "head": "프로젝트명",
+    "vis": false,
+    "w": 50
+   },
+   {
+    "name": "user_id",
+    "field": "user_id",
+    "head": "user_id",
+    "vis": false,
+    "w": 50
+   },
+   {
+    "name": "insert_datetime",
+    "field": "insert_datetime",
+    "head": "insert_datetime",
+    "vis": false,
+    "w": 50
+   },
+   {
+    "name": "disp_biz1",
+    "field": "disp_biz1",
+    "head": "disp_biz1",
+    "vis": false,
+    "w": 50
+   },
+   {
+    "name": "yn_holiday",
+    "field": "yn_holiday",
+    "head": "yn_holiday",
+    "vis": false,
+    "w": 50
+   },
+   {
+    "name": "yn_holiday_fix",
+    "field": "yn_holiday_fix",
+    "head": "yn_holiday_fix",
+    "vis": false,
+    "w": 50
+   },
+   {
+    "name": "new_date",
+    "field": "new_date",
+    "head": "new_date",
+    "vis": false,
+    "w": 50
+   },
+   {
+    "name": "provider",
+    "field": "provider",
+    "head": "공급자확인",
+    "vis": false,
+    "w": 50
+   },
+   {
+    "name": "jasan",
+    "field": "jasan",
+    "head": "고정자산확인",
+    "vis": false,
+    "w": 50
+   },
+   {
+    "name": "freetax",
+    "field": "freetax",
+    "head": "면세확인",
+    "vis": false,
+    "w": 50
+   },
+   {
+    "name": "elec_confirm",
+    "field": "elec_confirm",
+    "head": "전자중복확인",
+    "vis": false,
+    "w": 50
+   },
+   {
+    "name": "card_no",
+    "field": "card_no",
+    "head": "카드번호",
+    "vis": false,
+    "w": 50
+   },
+   {
+    "name": "cardsa_name",
+    "field": "cardsa_name",
+    "head": "카드사명",
+    "vis": false,
+    "w": 50
+   },
+   {
+    "name": "card_no",
+    "field": "card_no",
+    "head": "카드번호",
+    "vis": false,
+    "w": 50
+   },
+   {
+    "name": "card_type",
+    "field": "card_type",
+    "head": "카드종류",
+    "vis": false,
+    "w": 50
+   },
+   {
+    "name": "approval_date",
+    "field": "approval_date",
+    "head": "승인일자",
+    "vis": false,
+    "w": 50
+   },
+   {
+    "name": "bisocial_no",
+    "field": "bisocial_no",
+    "head": "사업자등록번호",
+    "vis": false,
+    "w": 100
+   },
+   {
+    "name": "co_name",
+    "field": "co_name",
+    "head": "가맹점명",
+    "vis": false,
+    "w": 50
+   },
+   {
+    "name": "supply_amount",
+    "field": "supply_amount",
+    "head": "공급가액",
+    "vis": false,
+    "w": 50
+   },
+   {
+    "name": "vat_amount",
+    "field": "vat_amount",
+    "head": "세액",
+    "vis": false,
+    "w": 50
+   },
+   {
+    "name": "total_amount",
+    "field": "total_amount",
+    "head": "매입금액",
+    "vis": false,
+    "w": 50
+   },
+   {
+    "name": "fix_date",
+    "field": "fix_date",
+    "head": "매입일자",
+    "vis": false,
+    "w": 50
+   },
+   {
+    "name": "approval_no",
+    "field": "approval_no",
+    "head": "승인번호",
+    "vis": false,
+    "w": 50
+   },
+   {
+    "name": "cnt_chagubun",
+    "field": "cnt_chagubun",
+    "head": "하단분개데이터개수_차변",
+    "vis": false,
+    "w": 50
+   },
+   {
+    "name": "cnt_daegubun",
+    "field": "cnt_daegubun",
+    "head": "하단분개데이터개수_대변",
+    "vis": false,
+    "w": 50
+   }
+  ],
+  "rows": []
+ },
+ "buttons": [
+  "클리어뷰매니지먼트 주식회사",
+  "1기",
+  "2026.08.11 ~ 2026.12.31",
+  "검색",
+  "ONE AI",
+  "마이메뉴",
+  "알림",
+  "SKY 포인트",
+  "이용가이드",
+  "조직도",
+  "WE봇",
+  "역삼세무회계 책임",
+  "TIP",
+  "수집하러가기",
+  "신용카드(매출) 내역 수집",
+  "오류검증",
+  "휴폐업조회",
+  "이용가이드",
+  "리스트 열기",
+  "리스트 열기",
+  "리스트 열기",
+  "조회",
+  "상세검색 열기",
+  "미전송현황",
+  "안내",
+  "전표전송 단축키(F3) 안내",
+  "전표상태 안내",
+  "안내"
+ ]
+}

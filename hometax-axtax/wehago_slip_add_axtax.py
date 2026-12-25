@@ -155,7 +155,8 @@ def fix_code(sa, side, row, old, new):
     """Code 칸을 눌러 편집칸 값이 old 인지 확인한 뒤에만 new 를 넣고 Enter → PUT 저장 응답 확인."""
     # 첫 줄 Code 칸을 눌러 그 표를 잡고, 그리드 기능으로 row 줄로 옮긴다 (줄이 많으면 아래 줄은 표 밖으로 스크롤돼 좌표로 못 누름, 2026-12-07 도화구조)
     sa.mouse.click(CODE_X[side], CODE_Y0); sa.wait_for_timeout(1000)
-    sa.evaluate(f"""() => {{ const g = Grids.getActiveGrid(), col = g.getCurrent().column; g.cancel();
+    sa.evaluate(f"""() => {{ const g = Grids.getActiveGrid(); g.cancel();
+        const col = g.columnByField('cd_acctit').name;   // 누른 칸이 아니라 필드로 — 창 폭이 바뀌면 좌표가 옆 칸(공제명)을 누름 (2026-12-23)
         g.setCurrent({{itemIndex: {row}, column: col}}); g.showEditor(); }}"""); sa.wait_for_timeout(800)
     el =sa.evaluate("() => { const e = document.activeElement; return {tag: e.tagName, id: e.id, type: e.type || '', v: e.tagName === 'INPUT' && e.type !== 'password' ? e.value : null}; }")
     if el["tag"] != "INPUT" or (el["v"] or "").strip() != old:

@@ -52,7 +52,9 @@ def blocks(ws):
         name = str(ws.cell(r - 1, 1).value or "").strip()
         rows, k = [], r + 1
         while ws.cell(k, 1).value not in (None, "", "수당명") or ws.cell(k, 1).value in (None, "") and str(ws.cell(k, 4).value or "").startswith("="):   # 이름 없는 합계식 줄(도화기술)은 건너 계속
-            if not str(ws.cell(k, 3).value or "").startswith("=") and not str(ws.cell(k, 4).value or "").startswith("="):
+            c3 = str(ws.cell(k, 3).value or "")
+            own = re.fullmatch(rf"=SUM\(D{k}:[A-Z]+{k}\)", c3)   # 총계 칸이 제 줄 합계식이면 항목 줄(도화기술 파일이 식으로 바뀜, 2026-12-23)
+            if (own or not c3.startswith("=")) and not str(ws.cell(k, 4).value or "").startswith("="):
                 rows.append((k, str(ws.cell(k, 1).value).strip()))
             k += 1
         if name:

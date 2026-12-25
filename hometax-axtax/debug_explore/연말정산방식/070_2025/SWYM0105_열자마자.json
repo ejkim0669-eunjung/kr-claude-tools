@@ -1,0 +1,3282 @@
+[
+ {
+  "url": "https://api.wehago.com/smarta/sabc0102/companyinfo/header/?ccode=biz202403060142257&cno=6194690&cno_taxnum=1080625",
+  "json": [
+   {
+    "server_date": "20261222",
+    "danggi_gisu": 12,
+    "nm_bizcond": "제조업,도매및 소매업,부동산업",
+    "no_biz": "3018613891",
+    "tel_com3": "9861",
+    "nm_item": "조미식품/수입업/임대 ",
+    "tel_com2": "838",
+    "str_1_1_2": "C10",
+    "da_accbegin": "20260101",
+    "ym_insa": "2025",
+    "cd_biztyp": "154400",
+    "danggi_da_accbegin": "20220101",
+    "danggi_ym_insa": "2022",
+    "tel_com1": "043",
+    "da_accend": "20261231",
+    "nm_rmk": "표준 10730 기호C -> 표준 10820 기호C(2023년부터)",
+    "yn_private": 0,
+    "prd_accounts": 16
+   }
+  ]
+ },
+ {
+  "url": "https://api.wehago.com/smarta/sasy0101/license_info/?ty_module=humanresource&userid=tax5661451&cno=6194690&ccode=biz202403060142257&cno_taxnum=1080625",
+  "json": {
+   "resultData": true,
+   "right_flag": 200,
+   "resultCode": 200
+  }
+ },
+ {
+  "url": "https://api.wehago.com/smarta/migrate_dept/chk/?timestamp=1797939928&cno_taxnum=1080625&cno=6194690&ccode=biz202403060142257&user_id=tax5661451&gisu=16&ym_insa=2025&oldview=0&wehago_s=307226275686288526369752276680706104231&locale=ko&menu_type=0",
+  "json": [
+   {
+    "key_migration": 2
+   }
+  ]
+ },
+ {
+  "url": "https://api.wehago.com/smarta/sasy0101/right_check_url/",
+  "json": {
+   "result": true,
+   "module_info": true,
+   "yn_limit": "0",
+   "emp_max_count": 0,
+   "resultCode": 200,
+   "is_service_manager": false,
+   "emp_count": 0
+  }
+ },
+ {
+  "url": "https://api.wehago.com/smarta/sabc0102/companyinfo/?timestamp=1797939928&cno_taxnum=1080625&cno=6194690&ccode=biz202403060142257&user_id=tax5661451&gisu=16&ym_insa=2025&oldview=0&wehago_s=307226275686288526369752276680706104231&locale=ko&menu_type=0",
+  "json": [
+   {
+    "add_rpt04": null,
+    "yn_disabled": 0,
+    "key_bizty": 96,
+    "key_lawceo": null,
+    "ty_naboo": 0,
+    "yn_resident": 0,
+    "cd_jr": 0,
+    "em_dtem": "hanminf@daum.net",
+    "add_boncom2": "",
+    "add_encom": "",
+    "danggi_da_accbegin": "20220101",
+    "cel_dtem3": "5872",
+    "cel_dtem2": "238",
+    "tel_com2": "838",
+    "id_cps": null,
+    "key_bank": null,
+    "str_10_1_1": "437453244002",
+    "da_bizend": "0000",
+    "add_boncom1": "",
+    "ty_gmain": 0,
+    "add_rpt09": null,
+    "cd_comlink": null,
+    "ty_pceo": 1,
+    "url_com": "",
+    "cd_biztyp": "154400",
+    "da_bizbegin": "0000",
+    "add_rpt01": null,
+    "fax_com1": "043",
+    "nm_taxoff": "동청주",
+    "tel_com3": "9861",
+    "add_rpt03": null,
+    "add_rpt11": null,
+    "cd_lawcom": "4374531022  ",
+    "ty_prodlink": null,
+    "yn_mocorp": 0,
+    "cd_affbiz": "",
+    "zip_ceo": "      ",
+    "fax_com3": "9862",
+    "add_rpt05": null,
+    "add_rpt10": null,
+    "sdb_file_ym_insa": "",
+    "ty_incom": 30,
+    "add_rpt08": null,
+    "no_biz": "3018613891",
+    "add_rpt12": null,
+    "nm_cobk": "",
+    "zip_rpt13": null,
+    "da_end": "",
+    "danggi_ym_insa": "2022",
+    "cd_lawceo": "            ",
+    "da_build": "20111028",
+    "ty_report": 1,
+    "prd_accounts": "16",
+    "str_2_1_1": "        ",
+    "cd_trutrade": null,
+    "danggi_gisu": 12,
+    "cd_taxoffceo": "   ",
+    "ty_bubin": 1,
+    "cd_com": "biz202403060142257",
+    "zip_boncom": "      ",
+    "nm_dtemdept": "대산세무",
+    "add_rpt02": null,
+    "ty_addtax": 0,
+    "ty_guseunit": 1,
+    "no_ceosoc": "7912232026118",
+    "nm_bank": "",
+    "no_mainsoc": "",
+    "tel_ceo1": "",
+    "key_taxoffcom": 67,
+    "key_lawcom": 6409,
+    "nm_bizcond": "제조업,도매및 소매업,부동산업",
+    "cd_mocorp": null,
+    "add_com2": "(노암리)",
+    "ym_insa": "2025",
+    "str_1_1_1": "2",
+    "tel_ceo2": "",
+    "fax_com2": "838",
+    "nm_enceo": "",
+    "da_start": "20111028",
+    "tel_com1": "043",
+    "nm_dtem": "01031047227",
+    "yn_forceo": 0,
+    "zip_com": "27902 ",
+    "sdb_file_gisu": "",
+    "cd_bon": "",
+    "yn_fta_eaf": 0,
+    "da_accbegin": "20260101",
+    "add_ceo1": "",
+    "nm_encom": "",
+    "cd_taxoffcom": "317",
+    "ty_bifg": 1,
+    "nm_item": "조미식품/수입업/임대 ",
+    "nm_citaxoff": "증평군청",
+    "add_ceo2": "",
+    "str_4_1_1": "4374531022",
+    "key_taxoffceo": null,
+    "str_comtag": "",
+    "yn_largecom": 0,
+    "add_rpt07": null,
+    "yn_sngunt": 1,
+    "add_com1": "충북 증평군 도안면 노암로 129",
+    "yn_private": 0,
+    "yn_join": 0,
+    "yn_jijum": 0,
+    "str_1_1_2": "C10",
+    "nm_ceo": "박서인",
+    "cd_bank": "   ",
+    "no_corpor": "1544110020870",
+    "nm_krcom": "(주)한미에프앤에프",
+    "no_bnkacct": "",
+    "pw_com": "",
+    "cel_dtem1": "043",
+    "add_rpt06": null,
+    "da_accend": "20261231",
+    "yn_ftw_eaf": 0,
+    "no_ok": "",
+    "tel_ceo3": ""
+   }
+  ]
+ },
+ {
+  "url": "https://api.wehago.com/smarta/common/xmlconf/?menu_id=Main&user_id=tax5661451&gisu=16&env=1&timestamp=1797939928&cno_taxnum=1080625&cno=6194690&ccode=biz202403060142257&ym_insa=2025&oldview=0&wehago_s=307226275686288526369752276680706104231&locale=ko&menu_type=0",
+  "json": {
+   "close": "T"
+  }
+ },
+ {
+  "url": "https://api.wehago.com/smarta/main0001/level_1/?ty_org=4&cd_product=4&cnt_level=3&cd_module=22&end_slip_year=2026&timestamp=1797939928&cno_taxnum=1080625&cno=6194690&ccode=biz202403060142257&user_id=tax5661451&gisu=16&ym_insa=2025&oldview=0&wehago_s=307226275686288526369752276680706104231&locale=ko&menu_type=0",
+  "json": [
+   {
+    "key_parent": 444100100000000,
+    "sq_sort": 255,
+    "key_conf": 444100101000000,
+    "key_module": 4,
+    "nm_taxform": "",
+    "ty_org": 4,
+    "cnt_level": 3,
+    "cd_exefile": "        ",
+    "cd_product": 4,
+    "nm_tax": "",
+    "nm_module": "급여관리",
+    "dt_endy": "9999",
+    "yn_use": "1",
+    "grp_num": 1,
+    "abb_module": "FW",
+    "nm_taxno": "",
+    "yn_class": 1,
+    "cd_module": 22,
+    "nm_menu": "근로소득관리",
+    "dt_starty": "1970"
+   },
+   {
+    "key_parent": 444100100000000,
+    "sq_sort": 266,
+    "key_conf": 444100103000000,
+    "key_module": 4,
+    "nm_taxform": "",
+    "ty_org": 4,
+    "cnt_level": 3,
+    "cd_exefile": "        ",
+    "cd_product": 4,
+    "nm_tax": "",
+    "nm_module": "급여관리",
+    "dt_endy": "9999",
+    "yn_use": "1",
+    "grp_num": 1,
+    "abb_module": "FW",
+    "nm_taxno": "",
+    "yn_class": 1,
+    "cd_module": 22,
+    "nm_menu": "연말정산관리",
+    "dt_starty": "1970"
+   },
+   {
+    "key_parent": 444100100000000,
+    "sq_sort": 279,
+    "key_conf": 444100105000000,
+    "key_module": 4,
+    "nm_taxform": "",
+    "ty_org": 4,
+    "cnt_level": 3,
+    "cd_exefile": "        ",
+    "cd_product": 4,
+    "nm_tax": "",
+    "nm_module": "급여관리",
+    "dt_endy": "9999",
+    "yn_use": "1",
+    "grp_num": 2,
+    "abb_module": "FW",
+    "nm_taxno": "",
+    "yn_class": 1,
+    "cd_module": 22,
+    "nm_menu": "인사관리",
+    "dt_starty": "1970"
+   },
+   {
+    "key_parent": 444100200000000,
+    "sq_sort": 294,
+    "key_conf": 444100201000000,
+    "key_module": 4,
+    "nm_taxform": "",
+    "ty_org": 4,
+    "cnt_level": 3,
+    "cd_exefile": "        ",
+    "cd_product": 4,
+    "nm_tax": "",
+    "nm_module": "급여관리",
+    "dt_endy": "9999",
+    "yn_use": "1",
+    "grp_num": 2,
+    "abb_module": "FW",
+    "nm_taxno": "",
+    "yn_class": 1,
+    "cd_module": 22,
+    "nm_menu": "퇴직소득관리",
+    "dt_starty": "1970"
+   },
+   {
+    "key_parent": 444100100000000,
+    "sq_sort": 302,
+    "key_conf": 444100102000000,
+    "key_module": 4,
+    "nm_taxform": "",
+    "ty_org": 4,
+    "cnt_level": 3,
+    "cd_exefile": "        ",
+    "cd_product": 4,
+    "nm_tax": "",
+    "nm_module": "급여관리",
+    "dt_endy": "9999",
+    "yn_use": "1",
+    "grp_num": 3,
+    "abb_module": "FW",
+    "nm_taxno": "",
+    "yn_class": 1,
+    "cd_module": 22,
+    "nm_menu": "세무신고관리",
+    "dt_starty": "1970"
+   },
+   {
+    "key_parent": 444100100000000,
+    "sq_sort": 317,
+    "key_conf": 444100106000000,
+    "key_module": 4,
+    "nm_taxform": "",
+    "ty_org": 4,
+    "cnt_level": 3,
+    "cd_exefile": "        ",
+    "cd_product": 4,
+    "nm_tax": "",
+    "nm_module": "급여관리",
+    "dt_endy": "9999",
+    "yn_use": "1",
+    "grp_num": 3,
+    "abb_module": "FW",
+    "nm_taxno": "",
+    "yn_class": 1,
+    "cd_module": 22,
+    "nm_menu": "전자신고",
+    "dt_starty": "1970"
+   },
+   {
+    "key_parent": 444100200000000,
+    "sq_sort": 333,
+    "key_conf": 444100204000000,
+    "key_module": 4,
+    "nm_taxform": "",
+    "ty_org": 4,
+    "cnt_level": 3,
+    "cd_exefile": "        ",
+    "cd_product": 4,
+    "nm_tax": "",
+    "nm_module": "급여관리",
+    "dt_endy": "9999",
+    "yn_use": "1",
+    "grp_num": 4,
+    "abb_module": "FW",
+    "nm_taxno": "",
+    "yn_class": 1,
+    "cd_module": 22,
+    "nm_menu": "사회보험관리",
+    "dt_starty": "1970"
+   },
+   {
+    "key_parent": 444100200000000,
+    "sq_sort": 356,
+    "key_conf": 444100205000000,
+    "key_module": 4,
+    "nm_taxform": "",
+    "ty_org": 4,
+    "cnt_level": 3,
+    "cd_exefile": "        ",
+    "cd_product": 4,
+    "nm_tax": "",
+    "nm_module": "급여관리",
+    "dt_endy": "9999",
+    "yn_use": "1",
+    "grp_num": 4,
+    "abb_module": "FW",
+    "nm_taxno": "",
+    "yn_class": 1,
+    "cd_module": 22,
+    "nm_menu": "사회보험관리2/보수총액신고서",
+    "dt_starty": "1970"
+   },
+   {
+    "key_parent": 444100206000000,
+    "sq_sort": 367,
+    "key_conf": 444100206000000,
+    "key_module": 4,
+    "nm_taxform": "",
+    "ty_org": 4,
+    "cnt_level": 3,
+    "cd_exefile": "        ",
+    "cd_product": 4,
+    "nm_tax": "",
+    "nm_module": "급여관리",
+    "dt_endy": "9999",
+    "yn_use": "1",
+    "grp_num": 5,
+    "abb_module": "FW",
+    "nm_taxno": "",
+    "yn_class": 1,
+    "cd_module": 22,
+    "nm_menu": "사회보험(QR신고)Ⅰ",
+    "dt_starty": "2019"
+   },
+   {
+    "key_parent": 444100209000000,
+    "sq_sort": 386,
+    "key_conf": 444100209000000,
+    "key_module": 4,
+    "nm_taxform": "",
+    "ty_org": 4,
+    "cnt_level": 3,
+    "cd_exefile": "        ",
+    "cd_product": 4,
+    "nm_tax": "",
+    "nm_module": "급여관리",
+    "dt_endy": "9999",
+    "yn_use": "1",
+    "grp_num": 5,
+    "abb_module": "FW",
+    "nm_taxno": "",
+    "yn_class": 1,
+    "cd_module": 22,
+    "nm_menu": "사회보험(QR신고)Ⅱ",
+    "dt_starty": "2020"
+   },
+   {
+    "key_parent": 444100208000000,
+    "sq_sort": 395,
+    "key_conf": 444100208000000,
+    "key_module": 4,
+    "nm_taxform": "",
+    "ty_org": 4,
+    "cnt_level": 3,
+    "cd_exefile": "        ",
+    "cd_product": 4,
+    "nm_tax": "",
+    "nm_module": "급여관리",
+    "dt_endy": "9999",
+    "yn_use": "1",
+    "grp_num": 6,
+    "abb_module": "FW",
+    "nm_taxno": "",
+    "yn_class": 1,
+    "cd_module": 22,
+    "nm_menu": "사회보험신고관리",
+    "dt_starty": "2019"
+   },
+   {
+    "key_parent": 444100200000000,
+    "sq_sort": 427,
+    "key_conf": 444100202000000,
+    "key_module": 4,
+    "nm_taxform": "",
+    "ty_org": 4,
+    "cnt_level": 3,
+    "cd_exefile": "        ",
+    "cd_product": 4,
+    "nm_tax": "",
+    "nm_module": "급여관리",
+    "dt_endy": "9999",
+    "yn_use": "1",
+    "grp_num": 8,
+    "abb_module": "FW",
+    "nm_taxno": "",
+    "yn_class": 1,
+    "cd_module": 22,
+    "nm_menu": "사업소득관리",
+    "dt_starty": "1970"
+   },
+   {
+    "key_parent": 444100200000000,
+    "sq_sort": 443,
+    "key_conf": 444100203000000,
+    "key_module": 4,
+    "nm_taxform": "",
+    "ty_org": 4,
+    "cnt_level": 3,
+    "cd_exefile": "        ",
+    "cd_product": 4,
+    "nm_tax": "",
+    "nm_module": "급여관리",
+    "dt_endy": "9999",
+    "yn_use": "1",
+    "grp_num": 8,
+    "abb_module": "FW",
+    "nm_taxno": "",
+    "yn_class": 1,
+    "cd_module": 22,
+    "nm_menu": "기타(이자/배당)소득관리",
+    "dt_starty": "1970"
+   },
+   {
+    "key_parent": 444100400000000,
+    "sq_sort": 456,
+    "key_conf": 443100401000000,
+    "key_module": 4,
+    "nm_taxform": "",
+    "ty_org": 4,
+    "cnt_level": 3,
+    "cd_exefile": "        ",
+    "cd_product": 4,
+    "nm_tax": "",
+    "nm_module": "급여관리",
+    "dt_endy": "9999",
+    "yn_use": "1",
+    "grp_num": 9,
+    "abb_module": "FW",
+    "nm_taxno": "",
+    "yn_class": 1,
+    "cd_module": 22,
+    "nm_menu": "종교인 소득관리",
+    "dt_starty": "1970"
+   },
+   {
+    "key_parent": 444100300000000,
+    "sq_sort": 464,
+    "key_conf": 444100301000000,
+    "key_module": 4,
+    "nm_taxform": "",
+    "ty_org": 4,
+    "cnt_level": 3,
+    "cd_exefile": "        ",
+    "cd_product": 4,
+    "nm_tax": "",
+    "nm_module": "급여관리",
+    "dt_endy": "9999",
+    "yn_use": "1",
+    "grp_num": 10,
+    "abb_module": "FW",
+    "nm_taxno": "",
+    "yn_class": 1,
+    "cd_module": 22,
+    "nm_menu": "기초정보관리",
+    "dt_starty": "1970"
+   },
+   {
+    "key_parent": 444100501000000,
+    "sq_sort": 477,
+    "key_conf": 444100501000000,
+    "key_module": 4,
+    "nm_taxform": "",
+    "ty_org": 4,
+    "cnt_level": 3,
+    "cd_exefile": "        ",
+    "cd_product": 4,
+    "nm_tax": "",
+    "nm_module": "급여관리",
+    "dt_endy": "9999",
+    "yn_use": "1",
+    "grp_num": 10,
+    "abb_module": "FW",
+    "nm_taxno": "",
+    "yn_class": 1,
+    "cd_module": 22,
+    "nm_menu": "데이터관리",
+    "dt_starty": "1970"
+   },
+   {
+    "key_parent": 444100601000000,
+    "sq_sort": 483,
+    "key_conf": 444100601000000,
+    "key_module": 4,
+    "nm_taxform": "",
+    "ty_org": 4,
+    "cnt_level": 3,
+    "cd_exefile": "        ",
+    "cd_product": 4,
+    "nm_tax": "",
+    "nm_module": "급여관리",
+    "dt_endy": "9999",
+    "yn_use": "1",
+    "grp_num": 11,
+    "abb_module": "FW",
+    "nm_taxno": "",
+    "yn_class": 1,
+    "cd_module": 22,
+    "nm_menu": "AI 업무관리",
+    "dt_starty": "2025"
+   }
+  ]
+ },
+ {
+  "url": "https://api.wehago.com/smarta/sdb_backup/updown_manage/main_check/?timestamp=1797939928&cno_taxnum=1080625&cno=6194690&ccode=biz202403060142257&user_id=tax5661451&gisu=16&ym_insa=2025&oldview=0&wehago_s=307226275686288526369752276680706104231&locale=ko&menu_type=0",
+  "json": []
+ },
+ {
+  "url": "https://api.wehago.com/smarta/common/xmlconf/?menu_id=RewardChallengeMain&user_id=tax5661451&gisu=16&env=1&timestamp=1797939928&cno_taxnum=1080625&cno=6194690&ccode=biz202403060142257&ym_insa=2025&oldview=0&wehago_s=307226275686288526369752276680706104231&locale=ko&menu_type=0",
+  "json": {
+   "SAAC0103_imageShow": "false",
+   "ty_menu_view": "1",
+   "SABK0102_xml": "{\"valRadioTop\":\"0\",\"valRadioTop_detail\":\"0\",\"screenSetting\":\"4\",\"useNoAcct\":\"0\",\"valRadioDown\":\"1\",\"valChDaeSet\":\"0\",\"valCdTradeSet\":\"1\"}",
+   "Main": {
+    "WezardGuide": "T"
+   },
+   "SAAC0106": {
+    "creditReport_show_month7": true
+   },
+   "SWYM0101_xml": "{\"close_popup_childs_check_2023\":true}",
+   "ty_print_preview": "1",
+   "SAAC0103": {
+    "val7": false,
+    "val4": true,
+    "val1": false,
+    "val10": false
+   },
+   "SABK0107": {
+    "optionSaveFlag": "true",
+    "JibgyeOption": {
+     "checkMonth": true,
+     "checkNuSum": true
+    },
+    "DisplayColumnOption": {
+     "cd_ctrade": false,
+     "nm_mth2": false,
+     "cd_project": false,
+     "nm_dept": true,
+     "mn_balance": true,
+     "nm_project": false,
+     "no_biz": false,
+     "cd_field": false,
+     "no_acct": true,
+     "nm_krname": false,
+     "cd_emp": false,
+     "nm_ctrade": false,
+     "nm_field": false,
+     "cd_dept": false
+    },
+    "BalanceOption": {
+     "gubn_balance": "0",
+     "balance_color": "0"
+    }
+   },
+   "SAAC0106_xml": "{\"SAAC0106_imageShow\":false}",
+   "SAAC0107_user": {
+    "etcFlag": true
+   },
+   "RewardChallengeMain": {
+    "close": "20261222"
+   },
+   "ty_menu_view2": "0",
+   "SAAM0121": {
+    "branch_option": 0
+   },
+   "SABK0103_xml": "{\"screenSetting\":\"1\",\"valRadioTop\":\"0\"}",
+   "SABK0109": {
+    "IdentityOpt_flag": true,
+    "selectRadio": "mn_bungae_rmn",
+    "gb_trade": "Y",
+    "screenOption": {
+     "SABK0109_1": [
+      "no_biz",
+      "cd_dept",
+      "nm_dept"
+     ],
+     "SABK0109_4": null,
+     "SABK0109_2": [
+      "cd_dept",
+      "nm_dept"
+     ],
+     "SABK0109_3": null
+    },
+    "balanceData": {
+     "radioMid": "1",
+     "radioBot": "0",
+     "radioTop": "1"
+    },
+    "selectRadio2": "ASC"
+   },
+   "SABK0116": {
+    "optionSaveFlag": "true",
+    "DisplayColumnOption": {
+     "nm_krname": true,
+     "cd_ctrade": true,
+     "nm_field": true,
+     "cd_project": true,
+     "cd_dept": true,
+     "nm_ctrade": true,
+     "nm_project": true,
+     "nm_dept": true,
+     "cd_field": true,
+     "id_sa": true,
+     "cd_emp": true
+    },
+    "TotalOption": {
+     "yn_sum_half": true,
+     "yn_sum_total": true,
+     "checkAll": true,
+     "yn_sum": true,
+     "yn_sum_qt": true,
+     "yn_sum_mon": true
+    }
+   },
+   "SAAC0105_xml": "{\"creditReportInfo_show_month10\":false,\"vatPeriodReport_show_month10\":false,\"TaxFreeFlag\":false}",
+   "Common": "{}"
+  }
+ },
+ {
+  "url": "https://api.wehago.com/smarta/sabc0101/environ/common/?gisu=16&ym_insa=2025&timestamp=1797939928&cno_taxnum=1080625&cno=6194690&ccode=biz202403060142257&user_id=tax5661451&oldview=0&wehago_s=307226275686288526369752276680706104231&locale=ko&menu_type=0",
+  "json": [
+   {
+    "cd_env": 1,
+    "choice": "0"
+   },
+   {
+    "cd_env": 2,
+    "choice": "0"
+   },
+   {
+    "cd_env": 3,
+    "choice": "0"
+   },
+   {
+    "cd_env": 4,
+    "choice": "1"
+   },
+   {
+    "cd_env": 5,
+    "choice": "1"
+   },
+   {
+    "cd_env": 6,
+    "choice": "3"
+   },
+   {
+    "cd_env": 7,
+    "choice": "2"
+   },
+   {
+    "cd_env": 8,
+    "choice": "2"
+   },
+   {
+    "cd_env": 9,
+    "choice": "2"
+   },
+   {
+    "cd_env": 10,
+    "choice": "2"
+   },
+   {
+    "cd_env": 11,
+    "choice": "0"
+   },
+   {
+    "cd_env": 12,
+    "choice": "0"
+   },
+   {
+    "cd_env": 13,
+    "choice": "0"
+   },
+   {
+    "cd_env": 14,
+    "choice": "0"
+   },
+   {
+    "cd_env": 15,
+    "choice": "1"
+   },
+   {
+    "cd_env": 16,
+    "choice": "2"
+   },
+   {
+    "cd_env": 17,
+    "choice": "1"
+   },
+   {
+    "cd_env": 18,
+    "choice": "1"
+   },
+   {
+    "cd_env": 19,
+    "choice": "40400"
+   },
+   {
+    "cd_env": 20,
+    "choice": "10800"
+   },
+   {
+    "cd_env": 21,
+    "choice": "15300"
+   },
+   {
+    "cd_env": 22,
+    "choice": "25100"
+   },
+   {
+    "cd_env": 23,
+    "choice": "1"
+   },
+   {
+    "cd_env": 24,
+    "choice": "0"
+   },
+   {
+    "cd_env": 25,
+    "choice": "2"
+   },
+   {
+    "cd_env": 26,
+    "choice": "0"
+   },
+   {
+    "cd_env": 27,
+    "choice": "0"
+   },
+   {
+    "cd_env": 28,
+    "choice": "40400"
+   },
+   {
+    "cd_env": 29,
+    "choice": "10800"
+   },
+   {
+    "cd_env": 30,
+    "choice": "15300"
+   },
+   {
+    "cd_env": 31,
+    "choice": "25100"
+   },
+   {
+    "cd_env": 32,
+    "choice": null
+   },
+   {
+    "cd_env": 34,
+    "choice": null
+   },
+   {
+    "cd_env": 35,
+    "choice": null
+   },
+   {
+    "cd_env": 36,
+    "choice": null
+   },
+   {
+    "cd_env": 37,
+    "choice": null
+   },
+   {
+    "cd_env": 38,
+    "choice": null
+   },
+   {
+    "cd_env": 39,
+    "choice": null
+   },
+   {
+    "cd_env": 40,
+    "choice": null
+   },
+   {
+    "cd_env": 66,
+    "choice": "0"
+   },
+   {
+    "cd_env": 67,
+    "choice": "0"
+   },
+   {
+    "cd_env": 68,
+    "choice": "0"
+   },
+   {
+    "cd_env": 69,
+    "choice": "1"
+   },
+   {
+    "cd_env": 70,
+    "choice": "12000"
+   },
+   {
+    "cd_env": 71,
+    "choice": "25300"
+   },
+   {
+    "cd_env": 72,
+    "choice": "0"
+   },
+   {
+    "cd_env": 73,
+    "choice": "1"
+   },
+   {
+    "cd_env": 74,
+    "choice": "임대주택자산"
+   },
+   {
+    "cd_env": 75,
+    "choice": "1"
+   },
+   {
+    "cd_env": 76,
+    "choice": "0"
+   },
+   {
+    "cd_env": 77,
+    "choice": "1"
+   },
+   {
+    "cd_env": 78,
+    "choice": "0"
+   },
+   {
+    "cd_env": 79,
+    "choice": "0"
+   },
+   {
+    "cd_env": 80,
+    "choice": "1"
+   },
+   {
+    "cd_env": 81,
+    "choice": "0"
+   },
+   {
+    "cd_env": 82,
+    "choice": "1"
+   },
+   {
+    "cd_env": 83,
+    "choice": "0"
+   },
+   {
+    "cd_env": 84,
+    "choice": "0"
+   },
+   {
+    "cd_env": 85,
+    "choice": "0"
+   },
+   {
+    "cd_env": 87,
+    "choice": "0"
+   },
+   {
+    "cd_env": 88,
+    "choice": "1"
+   },
+   {
+    "cd_env": 89,
+    "choice": "1"
+   },
+   {
+    "cd_env": 90,
+    "choice": "2"
+   },
+   {
+    "cd_env": 91,
+    "choice": "1"
+   },
+   {
+    "cd_env": 92,
+    "choice": "0"
+   },
+   {
+    "cd_env": 93,
+    "choice": "6"
+   },
+   {
+    "cd_env": 94,
+    "choice": "1"
+   },
+   {
+    "cd_env": 95,
+    "choice": "0"
+   },
+   {
+    "cd_env": 96,
+    "choice": "0"
+   },
+   {
+    "cd_env": 97,
+    "choice": ""
+   },
+   {
+    "cd_env": 98,
+    "choice": ""
+   },
+   {
+    "cd_env": 99,
+    "choice": ""
+   },
+   {
+    "cd_env": 100,
+    "choice": ""
+   },
+   {
+    "cd_env": 101,
+    "choice": ""
+   },
+   {
+    "cd_env": 102,
+    "choice": ""
+   },
+   {
+    "cd_env": 103,
+    "choice": "0"
+   },
+   {
+    "cd_env": 105,
+    "choice": "0"
+   },
+   {
+    "cd_env": 106,
+    "choice": "0"
+   },
+   {
+    "cd_env": 107,
+    "choice": "0"
+   },
+   {
+    "cd_env": 108,
+    "choice": "0"
+   },
+   {
+    "cd_env": 109,
+    "choice": null
+   },
+   {
+    "cd_env": 110,
+    "choice": "1"
+   },
+   {
+    "cd_env": 111,
+    "choice": "2"
+   },
+   {
+    "cd_env": 112,
+    "choice": "년월일 Text 저장"
+   },
+   {
+    "cd_env": 113,
+    "choice": "년월 Text 저장"
+   },
+   {
+    "cd_env": 117,
+    "choice": "0"
+   },
+   {
+    "cd_env": 118,
+    "choice": "4"
+   },
+   {
+    "cd_env": 119,
+    "choice": "2"
+   },
+   {
+    "cd_env": 121,
+    "choice": "1"
+   },
+   {
+    "cd_env": 122,
+    "choice": ""
+   },
+   {
+    "cd_env": 123,
+    "choice": "1"
+   },
+   {
+    "cd_env": 124,
+    "choice": "1"
+   },
+   {
+    "cd_env": 126,
+    "choice": "1"
+   },
+   {
+    "cd_env": 127,
+    "choice": "0"
+   },
+   {
+    "cd_env": 128,
+    "choice": "0"
+   },
+   {
+    "cd_env": 129,
+    "choice": "0"
+   },
+   {
+    "cd_env": 130,
+    "choice": "1"
+   },
+   {
+    "cd_env": 131,
+    "choice": "1"
+   },
+   {
+    "cd_env": 133,
+    "choice": "0"
+   },
+   {
+    "cd_env": 134,
+    "choice": "0"
+   },
+   {
+    "cd_env": 141,
+    "choice": "0"
+   },
+   {
+    "cd_env": 501,
+    "choice": "1"
+   },
+   {
+    "cd_env": 502,
+    "choice": "1"
+   },
+   {
+    "cd_env": 503,
+    "choice": ""
+   },
+   {
+    "cd_env": 504,
+    "choice": "1"
+   },
+   {
+    "cd_env": 505,
+    "choice": "1"
+   },
+   {
+    "cd_env": 506,
+    "choice": "1"
+   },
+   {
+    "cd_env": 507,
+    "choice": "3"
+   },
+   {
+    "cd_env": 508,
+    "choice": "1"
+   },
+   {
+    "cd_env": 509,
+    "choice": "2"
+   },
+   {
+    "cd_env": 510,
+    "choice": "2"
+   },
+   {
+    "cd_env": 522,
+    "choice": "0"
+   },
+   {
+    "cd_env": 1001,
+    "choice": "0"
+   },
+   {
+    "cd_env": 1002,
+    "choice": "0"
+   },
+   {
+    "cd_env": 1003,
+    "choice": "4"
+   },
+   {
+    "cd_env": 1004,
+    "choice": "4"
+   },
+   {
+    "cd_env": 1005,
+    "choice": "4"
+   },
+   {
+    "cd_env": 1006,
+    "choice": "6"
+   },
+   {
+    "cd_env": 1007,
+    "choice": "4"
+   },
+   {
+    "cd_env": 1008,
+    "choice": "0"
+   },
+   {
+    "cd_env": 1009,
+    "choice": "0"
+   },
+   {
+    "cd_env": 142,
+    "choice": "0"
+   },
+   {
+    "cd_env": 143,
+    "choice": "0"
+   },
+   {
+    "cd_env": 1026,
+    "choice": "0"
+   },
+   {
+    "cd_env": 1010,
+    "choice": "1"
+   },
+   {
+    "cd_env": 1012,
+    "choice": "0"
+   },
+   {
+    "cd_env": 1013,
+    "choice": "0"
+   },
+   {
+    "cd_env": 1014,
+    "choice": "2"
+   },
+   {
+    "cd_env": 1015,
+    "choice": "0"
+   },
+   {
+    "cd_env": 1016,
+    "choice": "0"
+   },
+   {
+    "cd_env": 1017,
+    "choice": "0"
+   },
+   {
+    "cd_env": 1019,
+    "choice": "0"
+   },
+   {
+    "cd_env": 1020,
+    "choice": "1"
+   },
+   {
+    "cd_env": 1023,
+    "choice": "1"
+   },
+   {
+    "cd_env": 144,
+    "choice": "0"
+   },
+   {
+    "cd_env": 523,
+    "choice": "1"
+   },
+   {
+    "cd_env": 1018,
+    "choice": "0"
+   },
+   {
+    "cd_env": 1034,
+    "choice": "0"
+   },
+   {
+    "cd_env": 1035,
+    "choice": "1"
+   },
+   {
+    "cd_env": 104,
+    "choice": "1"
+   },
+   {
+    "cd_env": 1040,
+    "choice": "1"
+   },
+   {
+    "cd_env": 1041,
+    "choice": "0"
+   },
+   {
+    "cd_env": 1042,
+    "choice": "1"
+   },
+   {
+    "cd_env": 33,
+    "choice": "1"
+   },
+   {
+    "cd_env": 137,
+    "choice": "1"
+   },
+   {
+    "cd_env": 138,
+    "choice": "1"
+   },
+   {
+    "cd_env": 139,
+    "choice": "0"
+   },
+   {
+    "cd_env": 1014,
+    "choice": "2"
+   },
+   {
+    "cd_env": 1030,
+    "choice": "0"
+   },
+   {
+    "cd_env": 1031,
+    "choice": "0"
+   },
+   {
+    "cd_env": 1037,
+    "choice": "1"
+   },
+   {
+    "cd_env": 1039,
+    "choice": "1"
+   }
+  ]
+ },
+ {
+  "url": "https://api.wehago.com/smarta/common/xmlconf/?menu_id=Main&user_id=tax5661451&gisu=16&timestamp=1797939928&cno_taxnum=1080625&cno=6194690&ccode=biz202403060142257&ym_insa=2025&oldview=0&wehago_s=307226275686288526369752276680706104231&locale=ko&menu_type=0",
+  "json": {
+   "close": "T"
+  }
+ },
+ {
+  "url": "https://api.wehago.com/smarta/swbr0107/environ/common/?gisu=16&ym_insa=2025&timestamp=1797939928&cno_taxnum=1080625&cno=6194690&ccode=biz202403060142257&user_id=tax5661451&oldview=0&wehago_s=307226275686288526369752276680706104231&locale=ko&menu_type=0",
+  "json": [
+   {
+    "cd_env": 11,
+    "choice": "0"
+   },
+   {
+    "cd_env": 13,
+    "choice": "0"
+   },
+   {
+    "cd_env": 17,
+    "choice": "1"
+   },
+   {
+    "cd_env": 42,
+    "choice": "1"
+   },
+   {
+    "cd_env": 45,
+    "choice": "2"
+   },
+   {
+    "cd_env": 48,
+    "choice": "0"
+   },
+   {
+    "cd_env": 49,
+    "choice": "0"
+   },
+   {
+    "cd_env": 50,
+    "choice": "1"
+   },
+   {
+    "cd_env": 51,
+    "choice": "1"
+   },
+   {
+    "cd_env": 52,
+    "choice": "0"
+   },
+   {
+    "cd_env": 53,
+    "choice": "1"
+   },
+   {
+    "cd_env": 54,
+    "choice": "2"
+   },
+   {
+    "cd_env": 55,
+    "choice": "1"
+   },
+   {
+    "cd_env": 56,
+    "choice": "1"
+   },
+   {
+    "cd_env": 57,
+    "choice": "1"
+   },
+   {
+    "cd_env": 58,
+    "choice": "1"
+   },
+   {
+    "cd_env": 59,
+    "choice": "1"
+   },
+   {
+    "cd_env": 60,
+    "choice": "0"
+   },
+   {
+    "cd_env": 61,
+    "choice": "0"
+   },
+   {
+    "cd_env": 62,
+    "choice": "0"
+   },
+   {
+    "cd_env": 63,
+    "choice": "2"
+   },
+   {
+    "cd_env": 64,
+    "choice": "1"
+   },
+   {
+    "cd_env": 65,
+    "choice": "1"
+   },
+   {
+    "cd_env": 66,
+    "choice": "1"
+   },
+   {
+    "cd_env": 68,
+    "choice": "1"
+   },
+   {
+    "cd_env": 70,
+    "choice": "0"
+   },
+   {
+    "cd_env": 71,
+    "choice": "0"
+   },
+   {
+    "cd_env": 72,
+    "choice": "1"
+   },
+   {
+    "cd_env": 73,
+    "choice": "1"
+   },
+   {
+    "cd_env": 101,
+    "choice": "1"
+   },
+   {
+    "cd_env": 102,
+    "choice": "0"
+   },
+   {
+    "cd_env": 103,
+    "choice": "1"
+   },
+   {
+    "cd_env": 104,
+    "choice": "1"
+   },
+   {
+    "cd_env": 105,
+    "choice": "1"
+   },
+   {
+    "cd_env": 108,
+    "choice": ""
+   },
+   {
+    "cd_env": 110,
+    "choice": "1"
+   },
+   {
+    "cd_env": 128,
+    "choice": "0"
+   },
+   {
+    "cd_env": 129,
+    "choice": ""
+   },
+   {
+    "cd_env": 130,
+    "choice": "1"
+   },
+   {
+    "cd_env": 1001,
+    "choice": "6"
+   },
+   {
+    "cd_env": 1002,
+    "choice": "6"
+   },
+   {
+    "cd_env": 1009,
+    "choice": "0"
+   },
+   {
+    "cd_env": 109,
+    "choice": "0"
+   },
+   {
+    "cd_env": 1006,
+    "choice": "1"
+   },
+   {
+    "cd_env": 151,
+    "choice": "0"
+   },
+   {
+    "cd_env": 1003,
+    "choice": "2"
+   },
+   {
+    "cd_env": 41,
+    "choice": "1"
+   },
+   {
+    "cd_env": 43,
+    "choice": "2"
+   },
+   {
+    "cd_env": 44,
+    "choice": "1"
+   },
+   {
+    "cd_env": 67,
+    "choice": "1"
+   },
+   {
+    "cd_env": 69,
+    "choice": "1"
+   },
+   {
+    "cd_env": 123,
+    "choice": "0"
+   },
+   {
+    "cd_env": 135,
+    "choice": ""
+   }
+  ]
+ },
+ {
+  "url": "https://api.wehago.com/smarta/main0001/level_2/?key_conf_list=444100101000000%2C444100103000000&start_slip_date=20260101&end_slip_date=20261231&cd_module=22&timestamp=1797939928&cno_taxnum=1080625&cno=6194690&ccode=biz202403060142257&user_id=tax5661451&gisu=16&ym_insa=2025&oldview=0&wehago_s=307226275686288526369752276680706104231&locale=ko&menu_type=0",
+  "json": [
+   {
+    "key_parent": 444100101000000,
+    "sq_sort": 256,
+    "yn_use": "1",
+    "magam_msg": "",
+    "cd_exefile": "SWSA0101",
+    "nm_menu": "급여자료입력",
+    "key_conf": 444100101000001,
+    "cd_product": 4,
+    "cnt_level": 4
+   },
+   {
+    "key_parent": 444100101000000,
+    "sq_sort": 257,
+    "yn_use": "1",
+    "magam_msg": "",
+    "cd_exefile": "SWSA0104",
+    "nm_menu": "은행별이체명세",
+    "key_conf": 444100101000002,
+    "cd_product": 4,
+    "cnt_level": 4
+   },
+   {
+    "key_parent": 444100101000000,
+    "sq_sort": 258,
+    "yn_use": "1",
+    "magam_msg": "",
+    "cd_exefile": "SWSA0105",
+    "nm_menu": "월별급상여수당지급현황",
+    "key_conf": 444100101000003,
+    "cd_product": 4,
+    "cnt_level": 4
+   },
+   {
+    "key_parent": 444100101000000,
+    "sq_sort": 259,
+    "yn_use": "1",
+    "magam_msg": "",
+    "cd_exefile": "SWSA0106",
+    "nm_menu": "회계전표처리",
+    "key_conf": 444100101000004,
+    "cd_product": 4,
+    "cnt_level": 4
+   },
+   {
+    "key_parent": 444100101000000,
+    "sq_sort": 260,
+    "yn_use": "1",
+    "magam_msg": "",
+    "cd_exefile": "SWSA0121",
+    "nm_menu": "소득세원천징수조정신청서및현황",
+    "key_conf": 444100101000005,
+    "cd_product": 4,
+    "cnt_level": 4
+   },
+   {
+    "key_parent": 444100101000000,
+    "sq_sort": 261,
+    "yn_use": "1",
+    "magam_msg": "",
+    "cd_exefile": "SWSA0107",
+    "nm_menu": "일용직 사원등록",
+    "key_conf": 444100101000006,
+    "cd_product": 4,
+    "cnt_level": 4
+   },
+   {
+    "key_parent": 444100101000000,
+    "sq_sort": 262,
+    "yn_use": "1",
+    "magam_msg": "",
+    "cd_exefile": "TWSA0107",
+    "nm_menu": "일용직 급여자료입력",
+    "key_conf": 444100101000007,
+    "cd_product": 4,
+    "cnt_level": 4
+   },
+   {
+    "key_parent": 444100101000000,
+    "sq_sort": 263,
+    "yn_use": "1",
+    "magam_msg": "",
+    "cd_exefile": "SWSA0113",
+    "nm_menu": "일용직 급여일괄입력",
+    "key_conf": 444100101000008,
+    "cd_product": 4,
+    "cnt_level": 4
+   },
+   {
+    "key_parent": 444100101000000,
+    "sq_sort": 264,
+    "yn_use": "1",
+    "magam_msg": "",
+    "cd_exefile": "SWSA0120",
+    "nm_menu": "일용직 근로소득조회",
+    "key_conf": 444100101000009,
+    "cd_product": 4,
+    "cnt_level": 4
+   },
+   {
+    "key_parent": 444100101000000,
+    "sq_sort": 265,
+    "yn_use": "1",
+    "magam_msg": "",
+    "cd_exefile": "SWSA0108",
+    "nm_menu": "일용근로소득지급명세",
+    "key_conf": 444100101000010,
+    "cd_product": 4,
+    "cnt_level": 4
+   },
+   {
+    "key_parent": 444100103000000,
+    "sq_sort": 267,
+    "yn_use": "1",
+    "magam_msg": "",
+    "cd_exefile": "SWYM0101",
+    "nm_menu": "연말정산 근로소득원천징수영수증",
+    "key_conf": 444100103000001,
+    "cd_product": 4,
+    "cnt_level": 4
+   },
+   {
+    "key_parent": 444100103000000,
+    "sq_sort": 268,
+    "yn_use": "1",
+    "magam_msg": "",
+    "cd_exefile": "SWYM0107",
+    "nm_menu": "소득자별근로소득원천징수부",
+    "key_conf": 444100103000002,
+    "cd_product": 4,
+    "cnt_level": 4
+   },
+   {
+    "key_parent": 444100103000000,
+    "sq_sort": 269,
+    "yn_use": "1",
+    "magam_msg": "",
+    "cd_exefile": "SWYM0105",
+    "nm_menu": "종전근무지원천징수영수증",
+    "key_conf": 444100103000003,
+    "cd_product": 4,
+    "cnt_level": 4
+   },
+   {
+    "key_parent": 444100103000000,
+    "sq_sort": 270,
+    "yn_use": "1",
+    "magam_msg": "",
+    "cd_exefile": "SWYM0112",
+    "nm_menu": "국세청 연말정산 간소화입력",
+    "key_conf": 444100103000004,
+    "cd_product": 4,
+    "cnt_level": 4
+   },
+   {
+    "key_parent": 444100103000000,
+    "sq_sort": 271,
+    "yn_use": "1",
+    "magam_msg": "",
+    "cd_exefile": "SWYM0117",
+    "nm_menu": "국세청 연말간편제출 일괄입력",
+    "key_conf": 444100103000005,
+    "cd_product": 4,
+    "cnt_level": 4
+   },
+   {
+    "key_parent": 444100103000000,
+    "sq_sort": 272,
+    "yn_use": "1",
+    "magam_msg": "",
+    "cd_exefile": "SWYM0106",
+    "nm_menu": "직원신용카드경비사용명세서",
+    "key_conf": 444100103000006,
+    "cd_product": 4,
+    "cnt_level": 4
+   },
+   {
+    "key_parent": 444100103000000,
+    "sq_sort": 273,
+    "yn_use": "1",
+    "magam_msg": "",
+    "cd_exefile": "SWYM0102",
+    "nm_menu": "연말정산현황",
+    "key_conf": 444100103000007,
+    "cd_product": 4,
+    "cnt_level": 4
+   },
+   {
+    "key_parent": 444100103000000,
+    "sq_sort": 274,
+    "yn_use": "1",
+    "magam_msg": "",
+    "cd_exefile": "SWTA0109",
+    "nm_menu": "연말정산 등 신고검토표",
+    "key_conf": 444100103000008,
+    "cd_product": 4,
+    "cnt_level": 4
+   },
+   {
+    "key_parent": 444100103000000,
+    "sq_sort": 275,
+    "yn_use": "1",
+    "magam_msg": "",
+    "cd_exefile": "SWYM0108",
+    "nm_menu": "소득자료제출집계표",
+    "key_conf": 444100103000009,
+    "cd_product": 4,
+    "cnt_level": 4
+   },
+   {
+    "key_parent": 444100103000000,
+    "sq_sort": 276,
+    "yn_use": "1",
+    "magam_msg": "",
+    "cd_exefile": "SWHM0101",
+    "nm_menu": "근로소득간이지급명세서",
+    "key_conf": 444100103000010,
+    "cd_product": 4,
+    "cnt_level": 4
+   },
+   {
+    "key_parent": 444100103000000,
+    "sq_sort": 277,
+    "yn_use": "1",
+    "magam_msg": "",
+    "cd_exefile": "SWYM0113",
+    "nm_menu": "외국인근로자 단일세율적용신청서",
+    "key_conf": 444100103000011,
+    "cd_product": 4,
+    "cnt_level": 4
+   },
+   {
+    "key_parent": 444100103000000,
+    "sq_sort": 278,
+    "yn_use": "1",
+    "magam_msg": "",
+    "cd_exefile": "SWRN0107",
+    "nm_menu": "원천징수세액반기별납부 승인신청서",
+    "key_conf": 444100103000012,
+    "cd_product": 4,
+    "cnt_level": 4
+   }
+  ]
+ },
+ {
+  "url": "https://api.wehago.com/smarta/common/xmlconf/",
+  "json": {}
+ },
+ {
+  "url": "https://api.wehago.com/smarta/main0001/level_2/?key_conf_list=444100101000000%2C444100103000000&start_slip_date=20260101&end_slip_date=20261231&cd_module=22&timestamp=1797939930&cno_taxnum=1080625&cno=6194690&ccode=biz202403060142257&user_id=tax5661451&gisu=16&ym_insa=2025&oldview=0&wehago_s=307226275686288526369752276680706104231&locale=ko&menu_type=0",
+  "json": [
+   {
+    "sq_sort": 256,
+    "key_conf": 444100101000001,
+    "key_parent": 444100101000000,
+    "yn_use": "1",
+    "cd_product": 4,
+    "cnt_level": 4,
+    "magam_msg": "",
+    "cd_exefile": "SWSA0101",
+    "nm_menu": "급여자료입력"
+   },
+   {
+    "sq_sort": 257,
+    "key_conf": 444100101000002,
+    "key_parent": 444100101000000,
+    "yn_use": "1",
+    "cd_product": 4,
+    "cnt_level": 4,
+    "magam_msg": "",
+    "cd_exefile": "SWSA0104",
+    "nm_menu": "은행별이체명세"
+   },
+   {
+    "sq_sort": 258,
+    "key_conf": 444100101000003,
+    "key_parent": 444100101000000,
+    "yn_use": "1",
+    "cd_product": 4,
+    "cnt_level": 4,
+    "magam_msg": "",
+    "cd_exefile": "SWSA0105",
+    "nm_menu": "월별급상여수당지급현황"
+   },
+   {
+    "sq_sort": 259,
+    "key_conf": 444100101000004,
+    "key_parent": 444100101000000,
+    "yn_use": "1",
+    "cd_product": 4,
+    "cnt_level": 4,
+    "magam_msg": "",
+    "cd_exefile": "SWSA0106",
+    "nm_menu": "회계전표처리"
+   },
+   {
+    "sq_sort": 260,
+    "key_conf": 444100101000005,
+    "key_parent": 444100101000000,
+    "yn_use": "1",
+    "cd_product": 4,
+    "cnt_level": 4,
+    "magam_msg": "",
+    "cd_exefile": "SWSA0121",
+    "nm_menu": "소득세원천징수조정신청서및현황"
+   },
+   {
+    "sq_sort": 261,
+    "key_conf": 444100101000006,
+    "key_parent": 444100101000000,
+    "yn_use": "1",
+    "cd_product": 4,
+    "cnt_level": 4,
+    "magam_msg": "",
+    "cd_exefile": "SWSA0107",
+    "nm_menu": "일용직 사원등록"
+   },
+   {
+    "sq_sort": 262,
+    "key_conf": 444100101000007,
+    "key_parent": 444100101000000,
+    "yn_use": "1",
+    "cd_product": 4,
+    "cnt_level": 4,
+    "magam_msg": "",
+    "cd_exefile": "TWSA0107",
+    "nm_menu": "일용직 급여자료입력"
+   },
+   {
+    "sq_sort": 263,
+    "key_conf": 444100101000008,
+    "key_parent": 444100101000000,
+    "yn_use": "1",
+    "cd_product": 4,
+    "cnt_level": 4,
+    "magam_msg": "",
+    "cd_exefile": "SWSA0113",
+    "nm_menu": "일용직 급여일괄입력"
+   },
+   {
+    "sq_sort": 264,
+    "key_conf": 444100101000009,
+    "key_parent": 444100101000000,
+    "yn_use": "1",
+    "cd_product": 4,
+    "cnt_level": 4,
+    "magam_msg": "",
+    "cd_exefile": "SWSA0120",
+    "nm_menu": "일용직 근로소득조회"
+   },
+   {
+    "sq_sort": 265,
+    "key_conf": 444100101000010,
+    "key_parent": 444100101000000,
+    "yn_use": "1",
+    "cd_product": 4,
+    "cnt_level": 4,
+    "magam_msg": "",
+    "cd_exefile": "SWSA0108",
+    "nm_menu": "일용근로소득지급명세"
+   },
+   {
+    "sq_sort": 267,
+    "key_conf": 444100103000001,
+    "key_parent": 444100103000000,
+    "yn_use": "1",
+    "cd_product": 4,
+    "cnt_level": 4,
+    "magam_msg": "",
+    "cd_exefile": "SWYM0101",
+    "nm_menu": "연말정산 근로소득원천징수영수증"
+   },
+   {
+    "sq_sort": 268,
+    "key_conf": 444100103000002,
+    "key_parent": 444100103000000,
+    "yn_use": "1",
+    "cd_product": 4,
+    "cnt_level": 4,
+    "magam_msg": "",
+    "cd_exefile": "SWYM0107",
+    "nm_menu": "소득자별근로소득원천징수부"
+   },
+   {
+    "sq_sort": 269,
+    "key_conf": 444100103000003,
+    "key_parent": 444100103000000,
+    "yn_use": "1",
+    "cd_product": 4,
+    "cnt_level": 4,
+    "magam_msg": "",
+    "cd_exefile": "SWYM0105",
+    "nm_menu": "종전근무지원천징수영수증"
+   },
+   {
+    "sq_sort": 270,
+    "key_conf": 444100103000004,
+    "key_parent": 444100103000000,
+    "yn_use": "1",
+    "cd_product": 4,
+    "cnt_level": 4,
+    "magam_msg": "",
+    "cd_exefile": "SWYM0112",
+    "nm_menu": "국세청 연말정산 간소화입력"
+   },
+   {
+    "sq_sort": 271,
+    "key_conf": 444100103000005,
+    "key_parent": 444100103000000,
+    "yn_use": "1",
+    "cd_product": 4,
+    "cnt_level": 4,
+    "magam_msg": "",
+    "cd_exefile": "SWYM0117",
+    "nm_menu": "국세청 연말간편제출 일괄입력"
+   },
+   {
+    "sq_sort": 272,
+    "key_conf": 444100103000006,
+    "key_parent": 444100103000000,
+    "yn_use": "1",
+    "cd_product": 4,
+    "cnt_level": 4,
+    "magam_msg": "",
+    "cd_exefile": "SWYM0106",
+    "nm_menu": "직원신용카드경비사용명세서"
+   },
+   {
+    "sq_sort": 273,
+    "key_conf": 444100103000007,
+    "key_parent": 444100103000000,
+    "yn_use": "1",
+    "cd_product": 4,
+    "cnt_level": 4,
+    "magam_msg": "",
+    "cd_exefile": "SWYM0102",
+    "nm_menu": "연말정산현황"
+   },
+   {
+    "sq_sort": 274,
+    "key_conf": 444100103000008,
+    "key_parent": 444100103000000,
+    "yn_use": "1",
+    "cd_product": 4,
+    "cnt_level": 4,
+    "magam_msg": "",
+    "cd_exefile": "SWTA0109",
+    "nm_menu": "연말정산 등 신고검토표"
+   },
+   {
+    "sq_sort": 275,
+    "key_conf": 444100103000009,
+    "key_parent": 444100103000000,
+    "yn_use": "1",
+    "cd_product": 4,
+    "cnt_level": 4,
+    "magam_msg": "",
+    "cd_exefile": "SWYM0108",
+    "nm_menu": "소득자료제출집계표"
+   },
+   {
+    "sq_sort": 276,
+    "key_conf": 444100103000010,
+    "key_parent": 444100103000000,
+    "yn_use": "1",
+    "cd_product": 4,
+    "cnt_level": 4,
+    "magam_msg": "",
+    "cd_exefile": "SWHM0101",
+    "nm_menu": "근로소득간이지급명세서"
+   },
+   {
+    "sq_sort": 277,
+    "key_conf": 444100103000011,
+    "key_parent": 444100103000000,
+    "yn_use": "1",
+    "cd_product": 4,
+    "cnt_level": 4,
+    "magam_msg": "",
+    "cd_exefile": "SWYM0113",
+    "nm_menu": "외국인근로자 단일세율적용신청서"
+   },
+   {
+    "sq_sort": 278,
+    "key_conf": 444100103000012,
+    "key_parent": 444100103000000,
+    "yn_use": "1",
+    "cd_product": 4,
+    "cnt_level": 4,
+    "magam_msg": "",
+    "cd_exefile": "SWRN0107",
+    "nm_menu": "원천징수세액반기별납부 승인신청서"
+   }
+  ]
+ },
+ {
+  "url": "https://api.wehago.com/smarta/main0001/level_2/?key_conf_list=444100101000000%2C444100103000000&start_slip_date=20260101&end_slip_date=20261231&cd_module=22&timestamp=1797939932&cno_taxnum=1080625&cno=6194690&ccode=biz202403060142257&user_id=tax5661451&gisu=16&ym_insa=2025&oldview=0&wehago_s=307226275686288526369752276680706104231&locale=ko&menu_type=0",
+  "json": [
+   {
+    "yn_use": "1",
+    "cd_product": 4,
+    "key_parent": 444100101000000,
+    "sq_sort": 256,
+    "key_conf": 444100101000001,
+    "magam_msg": "",
+    "cnt_level": 4,
+    "cd_exefile": "SWSA0101",
+    "nm_menu": "급여자료입력"
+   },
+   {
+    "yn_use": "1",
+    "cd_product": 4,
+    "key_parent": 444100101000000,
+    "sq_sort": 257,
+    "key_conf": 444100101000002,
+    "magam_msg": "",
+    "cnt_level": 4,
+    "cd_exefile": "SWSA0104",
+    "nm_menu": "은행별이체명세"
+   },
+   {
+    "yn_use": "1",
+    "cd_product": 4,
+    "key_parent": 444100101000000,
+    "sq_sort": 258,
+    "key_conf": 444100101000003,
+    "magam_msg": "",
+    "cnt_level": 4,
+    "cd_exefile": "SWSA0105",
+    "nm_menu": "월별급상여수당지급현황"
+   },
+   {
+    "yn_use": "1",
+    "cd_product": 4,
+    "key_parent": 444100101000000,
+    "sq_sort": 259,
+    "key_conf": 444100101000004,
+    "magam_msg": "",
+    "cnt_level": 4,
+    "cd_exefile": "SWSA0106",
+    "nm_menu": "회계전표처리"
+   },
+   {
+    "yn_use": "1",
+    "cd_product": 4,
+    "key_parent": 444100101000000,
+    "sq_sort": 260,
+    "key_conf": 444100101000005,
+    "magam_msg": "",
+    "cnt_level": 4,
+    "cd_exefile": "SWSA0121",
+    "nm_menu": "소득세원천징수조정신청서및현황"
+   },
+   {
+    "yn_use": "1",
+    "cd_product": 4,
+    "key_parent": 444100101000000,
+    "sq_sort": 261,
+    "key_conf": 444100101000006,
+    "magam_msg": "",
+    "cnt_level": 4,
+    "cd_exefile": "SWSA0107",
+    "nm_menu": "일용직 사원등록"
+   },
+   {
+    "yn_use": "1",
+    "cd_product": 4,
+    "key_parent": 444100101000000,
+    "sq_sort": 262,
+    "key_conf": 444100101000007,
+    "magam_msg": "",
+    "cnt_level": 4,
+    "cd_exefile": "TWSA0107",
+    "nm_menu": "일용직 급여자료입력"
+   },
+   {
+    "yn_use": "1",
+    "cd_product": 4,
+    "key_parent": 444100101000000,
+    "sq_sort": 263,
+    "key_conf": 444100101000008,
+    "magam_msg": "",
+    "cnt_level": 4,
+    "cd_exefile": "SWSA0113",
+    "nm_menu": "일용직 급여일괄입력"
+   },
+   {
+    "yn_use": "1",
+    "cd_product": 4,
+    "key_parent": 444100101000000,
+    "sq_sort": 264,
+    "key_conf": 444100101000009,
+    "magam_msg": "",
+    "cnt_level": 4,
+    "cd_exefile": "SWSA0120",
+    "nm_menu": "일용직 근로소득조회"
+   },
+   {
+    "yn_use": "1",
+    "cd_product": 4,
+    "key_parent": 444100101000000,
+    "sq_sort": 265,
+    "key_conf": 444100101000010,
+    "magam_msg": "",
+    "cnt_level": 4,
+    "cd_exefile": "SWSA0108",
+    "nm_menu": "일용근로소득지급명세"
+   },
+   {
+    "yn_use": "1",
+    "cd_product": 4,
+    "key_parent": 444100103000000,
+    "sq_sort": 267,
+    "key_conf": 444100103000001,
+    "magam_msg": "",
+    "cnt_level": 4,
+    "cd_exefile": "SWYM0101",
+    "nm_menu": "연말정산 근로소득원천징수영수증"
+   },
+   {
+    "yn_use": "1",
+    "cd_product": 4,
+    "key_parent": 444100103000000,
+    "sq_sort": 268,
+    "key_conf": 444100103000002,
+    "magam_msg": "",
+    "cnt_level": 4,
+    "cd_exefile": "SWYM0107",
+    "nm_menu": "소득자별근로소득원천징수부"
+   },
+   {
+    "yn_use": "1",
+    "cd_product": 4,
+    "key_parent": 444100103000000,
+    "sq_sort": 269,
+    "key_conf": 444100103000003,
+    "magam_msg": "",
+    "cnt_level": 4,
+    "cd_exefile": "SWYM0105",
+    "nm_menu": "종전근무지원천징수영수증"
+   },
+   {
+    "yn_use": "1",
+    "cd_product": 4,
+    "key_parent": 444100103000000,
+    "sq_sort": 270,
+    "key_conf": 444100103000004,
+    "magam_msg": "",
+    "cnt_level": 4,
+    "cd_exefile": "SWYM0112",
+    "nm_menu": "국세청 연말정산 간소화입력"
+   },
+   {
+    "yn_use": "1",
+    "cd_product": 4,
+    "key_parent": 444100103000000,
+    "sq_sort": 271,
+    "key_conf": 444100103000005,
+    "magam_msg": "",
+    "cnt_level": 4,
+    "cd_exefile": "SWYM0117",
+    "nm_menu": "국세청 연말간편제출 일괄입력"
+   },
+   {
+    "yn_use": "1",
+    "cd_product": 4,
+    "key_parent": 444100103000000,
+    "sq_sort": 272,
+    "key_conf": 444100103000006,
+    "magam_msg": "",
+    "cnt_level": 4,
+    "cd_exefile": "SWYM0106",
+    "nm_menu": "직원신용카드경비사용명세서"
+   },
+   {
+    "yn_use": "1",
+    "cd_product": 4,
+    "key_parent": 444100103000000,
+    "sq_sort": 273,
+    "key_conf": 444100103000007,
+    "magam_msg": "",
+    "cnt_level": 4,
+    "cd_exefile": "SWYM0102",
+    "nm_menu": "연말정산현황"
+   },
+   {
+    "yn_use": "1",
+    "cd_product": 4,
+    "key_parent": 444100103000000,
+    "sq_sort": 274,
+    "key_conf": 444100103000008,
+    "magam_msg": "",
+    "cnt_level": 4,
+    "cd_exefile": "SWTA0109",
+    "nm_menu": "연말정산 등 신고검토표"
+   },
+   {
+    "yn_use": "1",
+    "cd_product": 4,
+    "key_parent": 444100103000000,
+    "sq_sort": 275,
+    "key_conf": 444100103000009,
+    "magam_msg": "",
+    "cnt_level": 4,
+    "cd_exefile": "SWYM0108",
+    "nm_menu": "소득자료제출집계표"
+   },
+   {
+    "yn_use": "1",
+    "cd_product": 4,
+    "key_parent": 444100103000000,
+    "sq_sort": 276,
+    "key_conf": 444100103000010,
+    "magam_msg": "",
+    "cnt_level": 4,
+    "cd_exefile": "SWHM0101",
+    "nm_menu": "근로소득간이지급명세서"
+   },
+   {
+    "yn_use": "1",
+    "cd_product": 4,
+    "key_parent": 444100103000000,
+    "sq_sort": 277,
+    "key_conf": 444100103000011,
+    "magam_msg": "",
+    "cnt_level": 4,
+    "cd_exefile": "SWYM0113",
+    "nm_menu": "외국인근로자 단일세율적용신청서"
+   },
+   {
+    "yn_use": "1",
+    "cd_product": 4,
+    "key_parent": 444100103000000,
+    "sq_sort": 278,
+    "key_conf": 444100103000012,
+    "magam_msg": "",
+    "cnt_level": 4,
+    "cd_exefile": "SWRN0107",
+    "nm_menu": "원천징수세액반기별납부 승인신청서"
+   }
+  ]
+ },
+ {
+  "url": "https://api.wehago.com/smarta/migrate_dept/chk/?timestamp=1797939932&cno_taxnum=1080625&cno=6194690&ccode=biz202403060142257&user_id=tax5661451&gisu=16&ym_insa=2025&oldview=0&wehago_s=307226275686288526369752276680706104231&locale=ko&menu_type=0",
+  "json": [
+   {
+    "key_migration": 2
+   }
+  ]
+ },
+ {
+  "url": "https://api.wehago.com/docstorage/tips_for_use/header/?user_id=tax5661451&id_menu=SWYM0105&timestamp=1797939932&cno_taxnum=1080625&cno=6194690&ccode=biz202403060142257&gisu=16&ym_insa=2025&oldview=0&wehago_s=307226275686288526369752276680706104231&locale=ko&menu_type=0",
+  "json": []
+ },
+ {
+  "url": "https://api.wehago.com/smarta/sasy0101/right_check_url/",
+  "json": {
+   "resultCode": 200,
+   "emp_count": 0,
+   "result": true,
+   "module_info": true,
+   "is_service_manager": false,
+   "emp_max_count": 0,
+   "yn_limit": "0"
+  }
+ },
+ {
+  "url": "https://api.wehago.com/smarta/sabc0102/companyinfo/?timestamp=1797939932&cno_taxnum=1080625&cno=6194690&ccode=biz202403060142257&user_id=tax5661451&gisu=16&ym_insa=2025&oldview=0&wehago_s=307226275686288526369752276680706104231&locale=ko&menu_type=0",
+  "json": [
+   {
+    "str_comtag": "",
+    "key_taxoffcom": 67,
+    "nm_enceo": "",
+    "da_start": "20111028",
+    "add_com1": "충북 증평군 도안면 노암로 129",
+    "cd_bank": "   ",
+    "nm_citaxoff": "증평군청",
+    "cel_dtem1": "043",
+    "tel_ceo2": "",
+    "cd_lawceo": "            ",
+    "pw_com": "",
+    "fax_com1": "043",
+    "cd_jr": 0,
+    "nm_bank": "",
+    "yn_disabled": 0,
+    "ty_guseunit": 1,
+    "key_bizty": 96,
+    "da_bizend": "0000",
+    "ty_bifg": 1,
+    "zip_ceo": "      ",
+    "ty_naboo": 0,
+    "nm_dtem": "01031047227",
+    "cel_dtem2": "238",
+    "cel_dtem3": "5872",
+    "cd_biztyp": "154400",
+    "no_biz": "3018613891",
+    "da_end": "",
+    "yn_forceo": 0,
+    "yn_join": 0,
+    "ty_bubin": 1,
+    "nm_taxoff": "동청주",
+    "add_rpt03": null,
+    "add_boncom2": "",
+    "no_corpor": "1544110020870",
+    "add_rpt04": null,
+    "prd_accounts": "16",
+    "key_lawceo": null,
+    "yn_largecom": 0,
+    "tel_com1": "043",
+    "em_dtem": "hanminf@daum.net",
+    "da_build": "20111028",
+    "sdb_file_gisu": "",
+    "danggi_gisu": 12,
+    "danggi_ym_insa": "2022",
+    "yn_mocorp": 0,
+    "ty_addtax": 0,
+    "da_accend": "20261231",
+    "add_rpt06": null,
+    "fax_com3": "9862",
+    "id_cps": null,
+    "sdb_file_ym_insa": "",
+    "nm_encom": "",
+    "ty_incom": 30,
+    "ty_pceo": 1,
+    "yn_sngunt": 1,
+    "tel_com2": "838",
+    "cd_bon": "",
+    "nm_cobk": "",
+    "da_bizbegin": "0000",
+    "key_bank": null,
+    "str_1_1_1": "2",
+    "zip_boncom": "      ",
+    "cd_taxoffceo": "   ",
+    "nm_dtemdept": "대산세무",
+    "da_accbegin": "20260101",
+    "add_rpt09": null,
+    "ym_insa": "2025",
+    "tel_ceo3": "",
+    "zip_com": "27902 ",
+    "str_2_1_1": "        ",
+    "add_rpt05": null,
+    "cd_trutrade": null,
+    "add_rpt08": null,
+    "yn_jijum": 0,
+    "add_com2": "(노암리)",
+    "tel_com3": "9861",
+    "key_taxoffceo": null,
+    "nm_item": "조미식품/수입업/임대 ",
+    "no_ceosoc": "7912232026118",
+    "cd_comlink": null,
+    "zip_rpt13": null,
+    "add_rpt01": null,
+    "add_rpt07": null,
+    "url_com": "",
+    "add_rpt10": null,
+    "ty_gmain": 0,
+    "cd_lawcom": "4374531022  ",
+    "no_bnkacct": "",
+    "fax_com2": "838",
+    "cd_affbiz": "",
+    "cd_mocorp": null,
+    "key_lawcom": 6409,
+    "cd_com": "biz202403060142257",
+    "ty_report": 1,
+    "danggi_da_accbegin": "20220101",
+    "yn_resident": 0,
+    "cd_taxoffcom": "317",
+    "yn_private": 0,
+    "add_boncom1": "",
+    "yn_ftw_eaf": 0,
+    "str_4_1_1": "4374531022",
+    "tel_ceo1": "",
+    "no_ok": "",
+    "nm_ceo": "박서인",
+    "add_ceo2": "",
+    "yn_fta_eaf": 0,
+    "nm_bizcond": "제조업,도매및 소매업,부동산업",
+    "add_ceo1": "",
+    "ty_prodlink": null,
+    "add_encom": "",
+    "str_10_1_1": "437453244002",
+    "add_rpt02": null,
+    "add_rpt12": null,
+    "str_1_1_2": "C10",
+    "nm_krcom": "(주)한미에프앤에프",
+    "add_rpt11": null,
+    "no_mainsoc": ""
+   }
+  ]
+ },
+ {
+  "url": "https://api.wehago.com/smarta/sabc0101/environ/total/?gisu=16&ym_insa=2025&menu_id=SWYM0105&timestamp=1797939932&cno_taxnum=1080625&cno=6194690&ccode=biz202403060142257&user_id=tax5661451&oldview=0&wehago_s=307226275686288526369752276680706104231&locale=ko&menu_type=0",
+  "json": {
+   "grp2": [
+    {
+     "cd_env": 11,
+     "choice": "0"
+    },
+    {
+     "cd_env": 13,
+     "choice": "0"
+    },
+    {
+     "cd_env": 17,
+     "choice": "1"
+    },
+    {
+     "cd_env": 42,
+     "choice": "1"
+    },
+    {
+     "cd_env": 45,
+     "choice": "2"
+    },
+    {
+     "cd_env": 48,
+     "choice": "0"
+    },
+    {
+     "cd_env": 49,
+     "choice": "0"
+    },
+    {
+     "cd_env": 50,
+     "choice": "1"
+    },
+    {
+     "cd_env": 51,
+     "choice": "1"
+    },
+    {
+     "cd_env": 52,
+     "choice": "0"
+    },
+    {
+     "cd_env": 53,
+     "choice": "1"
+    },
+    {
+     "cd_env": 54,
+     "choice": "2"
+    },
+    {
+     "cd_env": 55,
+     "choice": "1"
+    },
+    {
+     "cd_env": 56,
+     "choice": "1"
+    },
+    {
+     "cd_env": 57,
+     "choice": "1"
+    },
+    {
+     "cd_env": 58,
+     "choice": "1"
+    },
+    {
+     "cd_env": 59,
+     "choice": "1"
+    },
+    {
+     "cd_env": 60,
+     "choice": "0"
+    },
+    {
+     "cd_env": 61,
+     "choice": "0"
+    },
+    {
+     "cd_env": 62,
+     "choice": "0"
+    },
+    {
+     "cd_env": 63,
+     "choice": "2"
+    },
+    {
+     "cd_env": 64,
+     "choice": "1"
+    },
+    {
+     "cd_env": 65,
+     "choice": "1"
+    },
+    {
+     "cd_env": 66,
+     "choice": "1"
+    },
+    {
+     "cd_env": 68,
+     "choice": "1"
+    },
+    {
+     "cd_env": 70,
+     "choice": "0"
+    },
+    {
+     "cd_env": 71,
+     "choice": "0"
+    },
+    {
+     "cd_env": 72,
+     "choice": "1"
+    },
+    {
+     "cd_env": 73,
+     "choice": "1"
+    },
+    {
+     "cd_env": 101,
+     "choice": "1"
+    },
+    {
+     "cd_env": 102,
+     "choice": "0"
+    },
+    {
+     "cd_env": 103,
+     "choice": "1"
+    },
+    {
+     "cd_env": 104,
+     "choice": "1"
+    },
+    {
+     "cd_env": 105,
+     "choice": "1"
+    },
+    {
+     "cd_env": 108,
+     "choice": ""
+    },
+    {
+     "cd_env": 110,
+     "choice": "1"
+    },
+    {
+     "cd_env": 128,
+     "choice": "0"
+    },
+    {
+     "cd_env": 129,
+     "choice": ""
+    },
+    {
+     "cd_env": 130,
+     "choice": "1"
+    },
+    {
+     "cd_env": 1001,
+     "choice": "6"
+    },
+    {
+     "cd_env": 1002,
+     "choice": "6"
+    },
+    {
+     "cd_env": 1009,
+     "choice": "0"
+    },
+    {
+     "cd_env": 109,
+     "choice": "0"
+    },
+    {
+     "cd_env": 1006,
+     "choice": "1"
+    },
+    {
+     "cd_env": 151,
+     "choice": "0"
+    },
+    {
+     "cd_env": 1003,
+     "choice": "2"
+    },
+    {
+     "cd_env": 41,
+     "choice": "1"
+    },
+    {
+     "cd_env": 43,
+     "choice": "2"
+    },
+    {
+     "cd_env": 44,
+     "choice": "1"
+    },
+    {
+     "cd_env": 67,
+     "choice": "1"
+    },
+    {
+     "cd_env": 69,
+     "choice": "1"
+    },
+    {
+     "cd_env": 123,
+     "choice": "0"
+    },
+    {
+     "cd_env": 135,
+     "choice": ""
+    }
+   ],
+   "grp1": [
+    {
+     "cd_env": 1,
+     "choice": "0"
+    },
+    {
+     "cd_env": 2,
+     "choice": "0"
+    },
+    {
+     "cd_env": 3,
+     "choice": "0"
+    },
+    {
+     "cd_env": 4,
+     "choice": "1"
+    },
+    {
+     "cd_env": 5,
+     "choice": "1"
+    },
+    {
+     "cd_env": 6,
+     "choice": "3"
+    },
+    {
+     "cd_env": 7,
+     "choice": "2"
+    },
+    {
+     "cd_env": 8,
+     "choice": "2"
+    },
+    {
+     "cd_env": 9,
+     "choice": "2"
+    },
+    {
+     "cd_env": 10,
+     "choice": "2"
+    },
+    {
+     "cd_env": 11,
+     "choice": "0"
+    },
+    {
+     "cd_env": 12,
+     "choice": "0"
+    },
+    {
+     "cd_env": 13,
+     "choice": "0"
+    },
+    {
+     "cd_env": 14,
+     "choice": "0"
+    },
+    {
+     "cd_env": 15,
+     "choice": "1"
+    },
+    {
+     "cd_env": 16,
+     "choice": "2"
+    },
+    {
+     "cd_env": 17,
+     "choice": "1"
+    },
+    {
+     "cd_env": 18,
+     "choice": "1"
+    },
+    {
+     "cd_env": 19,
+     "choice": "40400"
+    },
+    {
+     "cd_env": 20,
+     "choice": "10800"
+    },
+    {
+     "cd_env": 21,
+     "choice": "15300"
+    },
+    {
+     "cd_env": 22,
+     "choice": "25100"
+    },
+    {
+     "cd_env": 23,
+     "choice": "1"
+    },
+    {
+     "cd_env": 24,
+     "choice": "0"
+    },
+    {
+     "cd_env": 25,
+     "choice": "2"
+    },
+    {
+     "cd_env": 26,
+     "choice": "0"
+    },
+    {
+     "cd_env": 27,
+     "choice": "0"
+    },
+    {
+     "cd_env": 28,
+     "choice": "40400"
+    },
+    {
+     "cd_env": 29,
+     "choice": "10800"
+    },
+    {
+     "cd_env": 30,
+     "choice": "15300"
+    },
+    {
+     "cd_env": 31,
+     "choice": "25100"
+    },
+    {
+     "cd_env": 32,
+     "choice": null
+    },
+    {
+     "cd_env": 34,
+     "choice": null
+    },
+    {
+     "cd_env": 35,
+     "choice": null
+    },
+    {
+     "cd_env": 36,
+     "choice": null
+    },
+    {
+     "cd_env": 37,
+     "choice": null
+    },
+    {
+     "cd_env": 38,
+     "choice": null
+    },
+    {
+     "cd_env": 39,
+     "choice": null
+    },
+    {
+     "cd_env": 40,
+     "choice": null
+    },
+    {
+     "cd_env": 66,
+     "choice": "0"
+    },
+    {
+     "cd_env": 67,
+     "choice": "0"
+    },
+    {
+     "cd_env": 68,
+     "choice": "0"
+    },
+    {
+     "cd_env": 69,
+     "choice": "1"
+    },
+    {
+     "cd_env": 70,
+     "choice": "12000"
+    },
+    {
+     "cd_env": 71,
+     "choice": "25300"
+    },
+    {
+     "cd_env": 72,
+     "choice": "0"
+    },
+    {
+     "cd_env": 73,
+     "choice": "1"
+    },
+    {
+     "cd_env": 74,
+     "choice": "임대주택자산"
+    },
+    {
+     "cd_env": 75,
+     "choice": "1"
+    },
+    {
+     "cd_env": 76,
+     "choice": "0"
+    },
+    {
+     "cd_env": 77,
+     "choice": "1"
+    },
+    {
+     "cd_env": 78,
+     "choice": "0"
+    },
+    {
+     "cd_env": 79,
+     "choice": "0"
+    },
+    {
+     "cd_env": 80,
+     "choice": "1"
+    },
+    {
+     "cd_env": 81,
+     "choice": "0"
+    },
+    {
+     "cd_env": 82,
+     "choice": "1"
+    },
+    {
+     "cd_env": 83,
+     "choice": "0"
+    },
+    {
+     "cd_env": 84,
+     "choice": "0"
+    },
+    {
+     "cd_env": 85,
+     "choice": "0"
+    },
+    {
+     "cd_env": 87,
+     "choice": "0"
+    },
+    {
+     "cd_env": 88,
+     "choice": "1"
+    },
+    {
+     "cd_env": 89,
+     "choice": "1"
+    },
+    {
+     "cd_env": 90,
+     "choice": "2"
+    },
+    {
+     "cd_env": 91,
+     "choice": "1"
+    },
+    {
+     "cd_env": 92,
+     "choice": "0"
+    },
+    {
+     "cd_env": 93,
+     "choice": "6"
+    },
+    {
+     "cd_env": 94,
+     "choice": "1"
+    },
+    {
+     "cd_env": 95,
+     "choice": "0"
+    },
+    {
+     "cd_env": 96,
+     "choice": "0"
+    },
+    {
+     "cd_env": 97,
+     "choice": ""
+    },
+    {
+     "cd_env": 98,
+     "choice": ""
+    },
+    {
+     "cd_env": 99,
+     "choice": ""
+    },
+    {
+     "cd_env": 100,
+     "choice": ""
+    },
+    {
+     "cd_env": 101,
+     "choice": ""
+    },
+    {
+     "cd_env": 102,
+     "choice": ""
+    },
+    {
+     "cd_env": 103,
+     "choice": "0"
+    },
+    {
+     "cd_env": 105,
+     "choice": "0"
+    },
+    {
+     "cd_env": 106,
+     "choice": "0"
+    },
+    {
+     "cd_env": 107,
+     "choice": "0"
+    },
+    {
+     "cd_env": 108,
+     "choice": "0"
+    },
+    {
+     "cd_env": 109,
+     "choice": null
+    },
+    {
+     "cd_env": 110,
+     "choice": "1"
+    },
+    {
+     "cd_env": 111,
+     "choice": "2"
+    },
+    {
+     "cd_env": 112,
+     "choice": "년월일 Text 저장"
+    },
+    {
+     "cd_env": 113,
+     "choice": "년월 Text 저장"
+    },
+    {
+     "cd_env": 117,
+     "choice": "0"
+    },
+    {
+     "cd_env": 118,
+     "choice": "4"
+    },
+    {
+     "cd_env": 119,
+     "choice": "2"
+    },
+    {
+     "cd_env": 121,
+     "choice": "1"
+    },
+    {
+     "cd_env": 122,
+     "choice": ""
+    },
+    {
+     "cd_env": 123,
+     "choice": "1"
+    },
+    {
+     "cd_env": 124,
+     "choice": "1"
+    },
+    {
+     "cd_env": 126,
+     "choice": "1"
+    },
+    {
+     "cd_env": 127,
+     "choice": "0"
+    },
+    {
+     "cd_env": 128,
+     "choice": "0"
+    },
+    {
+     "cd_env": 129,
+     "choice": "0"
+    },
+    {
+     "cd_env": 130,
+     "choice": "1"
+    },
+    {
+     "cd_env": 131,
+     "choice": "1"
+    },
+    {
+     "cd_env": 133,
+     "choice": "0"
+    },
+    {
+     "cd_env": 134,
+     "choice": "0"
+    },
+    {
+     "cd_env": 141,
+     "choice": "0"
+    },
+    {
+     "cd_env": 501,
+     "choice": "1"
+    },
+    {
+     "cd_env": 502,
+     "choice": "1"
+    },
+    {
+     "cd_env": 503,
+     "choice": ""
+    },
+    {
+     "cd_env": 504,
+     "choice": "1"
+    },
+    {
+     "cd_env": 505,
+     "choice": "1"
+    },
+    {
+     "cd_env": 506,
+     "choice": "1"
+    },
+    {
+     "cd_env": 507,
+     "choice": "3"
+    },
+    {
+     "cd_env": 508,
+     "choice": "1"
+    },
+    {
+     "cd_env": 509,
+     "choice": "2"
+    },
+    {
+     "cd_env": 510,
+     "choice": "2"
+    },
+    {
+     "cd_env": 522,
+     "choice": "0"
+    },
+    {
+     "cd_env": 1001,
+     "choice": "0"
+    },
+    {
+     "cd_env": 1002,
+     "choice": "0"
+    },
+    {
+     "cd_env": 1003,
+     "choice": "4"
+    },
+    {
+     "cd_env": 1004,
+     "choice": "4"
+    },
+    {
+     "cd_env": 1005,
+     "choice": "4"
+    },
+    {
+     "cd_env": 1006,
+     "choice": "6"
+    },
+    {
+     "cd_env": 1007,
+     "choice": "4"
+    },
+    {
+     "cd_env": 1008,
+     "choice": "0"
+    },
+    {
+     "cd_env": 1009,
+     "choice": "0"
+    },
+    {
+     "cd_env": 142,
+     "choice": "0"
+    },
+    {
+     "cd_env": 143,
+     "choice": "0"
+    },
+    {
+     "cd_env": 1026,
+     "choice": "0"
+    },
+    {
+     "cd_env": 1010,
+     "choice": "1"
+    },
+    {
+     "cd_env": 1012,
+     "choice": "0"
+    },
+    {
+     "cd_env": 1013,
+     "choice": "0"
+    },
+    {
+     "cd_env": 1014,
+     "choice": "2"
+    },
+    {
+     "cd_env": 1015,
+     "choice": "0"
+    },
+    {
+     "cd_env": 1016,
+     "choice": "0"
+    },
+    {
+     "cd_env": 1017,
+     "choice": "0"
+    },
+    {
+     "cd_env": 1019,
+     "choice": "0"
+    },
+    {
+     "cd_env": 1020,
+     "choice": "1"
+    },
+    {
+     "cd_env": 1023,
+     "choice": "1"
+    },
+    {
+     "cd_env": 144,
+     "choice": "0"
+    },
+    {
+     "cd_env": 523,
+     "choice": "1"
+    },
+    {
+     "cd_env": 1018,
+     "choice": "0"
+    },
+    {
+     "cd_env": 1034,
+     "choice": "0"
+    },
+    {
+     "cd_env": 1035,
+     "choice": "1"
+    },
+    {
+     "cd_env": 104,
+     "choice": "1"
+    },
+    {
+     "cd_env": 1040,
+     "choice": "1"
+    },
+    {
+     "cd_env": 1041,
+     "choice": "0"
+    },
+    {
+     "cd_env": 1042,
+     "choice": "1"
+    },
+    {
+     "cd_env": 33,
+     "choice": "1"
+    },
+    {
+     "cd_env": 137,
+     "choice": "1"
+    },
+    {
+     "cd_env": 138,
+     "choice": "1"
+    },
+    {
+     "cd_env": 139,
+     "choice": "0"
+    },
+    {
+     "cd_env": 1014,
+     "choice": "2"
+    },
+    {
+     "cd_env": 1030,
+     "choice": "0"
+    },
+    {
+     "cd_env": 1031,
+     "choice": "0"
+    },
+    {
+     "cd_env": 1037,
+     "choice": "1"
+    },
+    {
+     "cd_env": 1039,
+     "choice": "1"
+    }
+   ],
+   "grp3": []
+  }
+ },
+ {
+  "url": "https://achilles.wehago.com/achilles/getCurrentLoginUesrList?page_id=6194690_biz202403060142257_SWYM0105_2025&display_max=4&cno=6194690&user_id=tax5661451&cno_taxnum=1080625",
+  "json": {
+   "Code": "0000",
+   "Error": "OK",
+   "ResultCount": 0,
+   "Results": []
+  }
+ },
+ {
+  "url": "https://api.wehago.com/smarta/swym0105/emplist/?ty_order=0&timestamp=1797939933&cno_taxnum=1080625&cno=6194690&ccode=biz202403060142257&user_id=tax5661451&gisu=16&ym_insa=2025&oldview=0&wehago_s=307226275686288526369752276680706104231&locale=ko&menu_type=0",
+  "json": {
+   "grp1": [
+    {
+     "dt_rvrsto": "20251231",
+     "cd_dept": "",
+     "yn_overwork": "0",
+     "dt_receipt": "20260228",
+     "yn_forlabor": "0",
+     "cd_emp": "124",
+     "ym_settle": "202602",
+     "file_path": "",
+     "no_social": "7711011545310",
+     "nm_krnation": "대한민국",
+     "yn_for": "0",
+     "yn_unit": "0",
+     "nm_krname": "정일환",
+     "yn_resident": "0",
+     "yn_danil": "0",
+     "dt_rvrsfrom": "20250807"
+    }
+   ],
+   "grp2": [
+    {
+     "total_cnt": 1,
+     "tax_gamsum": 0.0,
+     "tax_sum": 600000.0,
+     "total_totpay": 15111610.0,
+     "tax_hfreesum": 600000.0,
+     "am_curincom": 14427.0
+    }
+   ]
+  }
+ }
+]

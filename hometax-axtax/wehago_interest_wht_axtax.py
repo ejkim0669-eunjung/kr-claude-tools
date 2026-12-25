@@ -5,7 +5,7 @@
   python -I wehago_interest_wht_axtax.py 이자상환내역.xlsx --firm 우드브릿지인베스트먼트 --month 2026-11
       (--selftest = 엑셀 검산 자체점검, 1초. 점검 전체 약 80초)
       ← 점검(읽기만): 엑셀 검산 + 위하고 4화면(소득자등록·이자배당입력·신고서 A80·법인지방 특별징수) 대조
-  ... --apply [--biz 수취법인사업자번호 --corpno 법인등록번호]
+  ... --apply [--biz 수취법인사업자번호 --corpno 법인등록번호 --name 등록증상호]
       ← 빠진/다른 단계만 쓰기(소득자 새로 등록할 때만 --biz·--corpno 필요) → 끝나면 자동 재점검
   ... --apply --close   ← 신고서 마감까지(전자신고 목록에 뜨려면 필요)
   전자신고 파일: python -I wehago_efile_axtax.py --month YYYY-MM --forms 원천 --firms 회사 (비밀번호는 사람)
@@ -13,7 +13,8 @@
 시간 단축(2026-12-07 손작업 대비): 회사 탭 하나로 4화면('뒤로'→메뉴), 값은 화면 캡처 대신 응답 JSON,
 줄 고르기는 마우스 좌표 대신 그리드 API(setCurrent), 코드도움은 열린 창 그리드를 읽어 줄 지정.
 shortcut: 수취인이 법인·세율 25%(비영업대금)일 때만. 개인·다른 소득은 멈춤 — 생기면 소득구분·세율 표를 늘린다.
-shortcut: --apply 쓰기 흐름은 2026-12-07 손작업 순서를 옮긴 것으로 처음부터 돌려 본 적 없음(점검은 2026-12-07 실제 통과) → 처음엔 화면을 보며.
+--apply 는 2026-12-23 우드브릿지 12월분으로 실제 확인(1~4단계). --close 는 이 스크립트로는 아직 안 돌려 봄(마감은 wehago_wht_half --close 로 함).
+shortcut: --biz/--corpno/--name 은 한 곳분 → 새 소득자가 한 번에 2곳이면 나눠 돌린다.
 안전: 로그인·비밀번호 다루지 않음. 신고서 저장본이 있는데 값이 다르면 손조정이 지워질 수 있어 멈춤(사람 확인).
 """
 import sys, os, re, time, json, math, argparse, datetime
@@ -22,6 +23,7 @@ from playwright.sync_api import sync_playwright
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from wehago_payroll_check_axtax import CDP, DLG, is_login
 from wehago_paystmt_sheet_axtax import card_norm
+from dohwa_payroll_wehago_axtax import manual_adjust
 
 sys.stdout.reconfigure(encoding="utf-8")
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "debug_explore", "원천세신고")
@@ -129,6 +131,9 @@ def go(sa, scr, first=False):
     if not first:
         sa.go_back(); sa.wait_for_timeout(2500)
     grp = MENU[scr[:4]]
+    for _ in range(20):                 # 메뉴가 늦게 그려질 때가 있음(2026-12-23)
+        if sa.locator(f"a#{grp}:visible").count(): break
+        sa.wait_for_timeout(500)
     if not sa.locator(f"a#{grp}:visible").count():
         raise SystemExit(f"{scr}: 메뉴 화면이 아님 — 멈춤")
     sa.locator(f"a#{grp}").click(); sa.wait_for_timeout(1200)
@@ -151,11 +156,16 @@ def set_month(sa, m, scope=None):
     got = boxes.locator(".fakeinput").all_inner_texts()
     if not got or any(not t.endswith(f".{m:02d}") for t in got):
         raise SystemExit(f"달 칸이 {m}월로 안 맞음: {got}")
+    sa.wait_for_timeout(1500)
+    d = sa.locator(DLG).filter(has_text="소득자 등록")      # Tab 뒤 가끔 빈 줄에서 열림(2026-12-23) → 취소
+    if d.count():
+        d.locator("button:visible", has_text="취소").click(); sa.wait_for_timeout(800)
 
 
 def focus_grid(sa, need_field):
     """화면의 그리드(canvas)를 차례로 눌러 need_field 가 있는 그리드에 초점. 좌표는 요소 위치로(배율 무관)."""
-    for cv in sa.locator("canvas:visible").all():
+    # 오른쪽 표부터: 왼쪽 소득자 표를 먼저 누르면 첫 줄로 선택이 옮겨가 남의 줄에 써짐(2026-12-23 실제 사고)
+    for cv in reversed(sa.locator("canvas:visible").all()):
         b = cv.bounding_box()
         if not b or b["width"] < 200:
             continue
@@ -181,14 +191,17 @@ def text_cell(sa, col, s):
 def code_help_pick(sa, want, norm=lambda v: str(v).strip()):
     """열린 코드도움 창: 그 창 그리드(이때 활성 그리드)를 읽어 어느 칸이든 norm(값)==want 인 줄 하나로 setCurrent → Enter."""
     sa.wait_for_timeout(1200)
-    if not sa.locator(DLG).filter(has_text="코드도움").count():
-        raise SystemExit(f"코드도움 창이 안 열림: {dlg(sa)}")
+    d = sa.locator(DLG).filter(has_text="코드도움")
+    if d.count() != 1:
+        raise SystemExit(f"코드도움 창 {d.count()}개: {dlg(sa)}")
+    b = d.locator("canvas:visible").first.bounding_box()       # 창 표를 눌러야 활성 그리드가 창 것이 됨(2026-12-23)
+    sa.mouse.click(b["x"] + 60, b["y"] + 38); sa.wait_for_timeout(600)
     rows = grid_rows(sa)
     hit = [i for i, r in enumerate(rows) if any(norm(v) == want for v in r.values() if v is not None)]
     if len(hit) != 1:
         raise SystemExit(f"코드도움에서 맞는 줄 {len(hit)}개 — 멈춤")
     ev(sa, f"(i)=>{G}.setCurrent({{dataRow:i}})", hit[0]); sa.wait_for_timeout(400)
-    sa.keyboard.press("Enter"); sa.wait_for_timeout(1500)
+    d.locator("button:visible", has_text=re.compile(r"^확인")).click(); sa.wait_for_timeout(1500)
     return rows[hit[0]]
 
 
@@ -225,7 +238,7 @@ def wht_period(sa, m):
     js = """() => [...document.querySelectorAll('div[tabindex="0"]')].filter(e=>{const b=e.getBoundingClientRect();
         return b.top>170&&b.top<210&&b.width>0}).map(e=>[e.innerText.trim(), e.getBoundingClientRect().left])"""
     want = ["2026", f"{m:02d}"] * 4
-    for k in (1, 5):                                   # 귀속 시작 월, 지급 시작 월
+    for k in (1, 5, 5):                                # 귀속 시작 월, 지급 시작 월
         v = ev(sa, js)
         if [x[0] for x in v] == want:
             break
@@ -254,7 +267,7 @@ def wht_query(sa, m, keep):
         raise SystemExit(f"신고서 조회 응답 없음 / 창: {dlg(sa)}")
     j = got[-1].json()
     close = j["header"].get("yn_close") == "2"         # '2'=마감(2026-12-07 확인). 마감본은 불러오기 창 없이 바로 열림
-    return {"saved": saved or close, "close": close,
+    return {"saved": saved or close, "close": close, "adj": manual_adjust(j),
             "rows": {x["cd_srctax"]: x for x in j["grp1"] if x.get("num_incompay") or x.get("am_totincom") or x.get("am_incomrtntax")}}
 
 
@@ -336,15 +349,34 @@ def do_interest(sa, name, mine):
     rows = grid_rows(sa); n = len(rows) - 1
     if rows[n].get("nm_krname"):
         raise SystemExit("이자배당 맨 아래가 빈 줄이 아님 — 멈춤")
-    ev(sa, f"(i)=>{G}.setCurrent({{dataRow:i, column:'nm_krname'}})", n); sa.wait_for_timeout(400)
-    sa.keyboard.press("F2")
-    code_help_pick(sa, card_norm(name), card_norm)
+    old = [i for i, r in enumerate(rows) if card_norm(r.get("nm_krname")) == card_norm(name)]
+    if old:                                     # 이름 줄만 있고 지급 줄이 없는 경우 → 그 줄에 이어서
+        n = old[0]
+    else:
+        ev(sa, f"(i)=>{G}.setCurrent({{dataRow:i, column:'nm_krname'}})", n); sa.wait_for_timeout(400)
+        sa.keyboard.press("F2")
+        code_help_pick(sa, card_norm(name), card_norm)
+    focus_grid(sa, "nm_krname")
+    if card_norm(grid_rows(sa)[n].get("nm_krname")) != card_norm(name):
+        raise SystemExit("이자배당 소득자명이 안 들어감 — 멈춤")
+    ev(sa, f"(i)=>{G}.setCurrent({{dataRow:i, column:'nm_krname'}})", n); sa.wait_for_timeout(2000)
+    do_lines(sa, mine)
+
+
+def do_lines(sa, mine, overwrite=False):
+    """지금 선택된 소득자의 과세구분 C + 지급 줄들. 이미 지급 줄이 있으면 덮어쓰지 않고 멈춤."""
+    focus_grid(sa, "am_pay")
+    if not overwrite and any(r.get("am_pay") for r in grid_rows(sa)):
+        raise SystemExit("선택된 소득자에 이미 지급 줄이 있음 — 덮어쓰지 않고 멈춤")
     focus_grid(sa, "cd_taxtype")
     ev(sa, f"()=>{G}.setCurrent({{dataRow:0, column:'TaxType'}})"); sa.wait_for_timeout(400)
     sa.keyboard.press("F2")
     code_help_pick(sa, "C")
     for d in sa.locator(DLG).all():              # '금융상품코드에 해당하지 않는' 안내 → 확인
         d.locator("button", has_text="확인").first.click(); sa.wait_for_timeout(600)
+    focus_grid(sa, "cd_taxtype")
+    if (grid_rows(sa)[0].get("cd_taxtype") or "").strip() != "C":
+        raise SystemExit(f"과세구분 C 가 안 들어감: {grid_rows(sa)[0].get('cd_taxtype')} — 멈춤")
     focus_grid(sa, "am_pay")
     for k, (_, dt, rt, pre, *_r) in enumerate(mine):
         ev(sa, f"(i)=>{G}.setCurrent({{dataRow:i, column:'ym_rvrs'}})", k); sa.wait_for_timeout(400)
@@ -359,10 +391,24 @@ def do_interest(sa, name, mine):
         text_cell(sa, "rt_interest", f"{rt:g}")
 
 
-def do_wht(sa, m, close):
-    """신고서: 저장본 없을 때만 새 계산 → 저장. (저장본이 있는데 다르면 compare 단계에서 멈춤)"""
+def do_wht(sa, m, close, want):
+    """신고서: 저장본이 없거나 비었을 때만(조회만 해도 빈 저장본이 생김) 새 계산 → 부표-법인원천 탭(C75 자동) → 본표 A80 → 저장.
+    want = (세전 합, 법인세 합). 저장 직전 화면 A80 이 다르면 저장 안 함."""
     w = wht_query(sa, m, keep=True)
-    if not w["saved"]:
+    if not w["saved"] or not (w["rows"] or w["adj"]):
+        if w["saved"]:
+            go(sa, "SWTA0101"); wht_query(sa, m, keep=False)
+        for tab in ("부표-법인원천", "원천징수내역"):
+            t = sa.get_by_text(re.compile(rf"^\s*{tab}"), exact=False).locator("visible=true")
+            if not t.count():
+                raise SystemExit(f"신고서 '{tab}' 탭을 못 찾음")
+            t.first.click(); sa.wait_for_timeout(3000)
+            if dlg(sa):
+                raise SystemExit(f"{tab} 탭에서 창: {dlg(sa)}")
+        focus_grid(sa, "am_totincom")
+        a80 = [x for x in grid_rows(sa) if x.get("cd_srctax") == "A80"]
+        if len(a80) != 1 or (int(a80[0].get("am_totincom") or 0), int(a80[0].get("am_incomrtntax") or 0)) != want:
+            raise SystemExit("화면 A80 이 엑셀 합계와 다름 — 저장 안 함")
         sa.locator("button:visible", has_text="저장").first.click(); sa.wait_for_timeout(1500)
         d = sa.locator(DLG).filter(has_text="저장 하시겠습니까")
         if d.count() != 1:
@@ -412,7 +458,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("xlsx"); ap.add_argument("--firm", required=True); ap.add_argument("--month", required=True)
     ap.add_argument("--apply", action="store_true"); ap.add_argument("--close", action="store_true")
-    ap.add_argument("--biz"); ap.add_argument("--corpno")
+    ap.add_argument("--biz"); ap.add_argument("--corpno"); ap.add_argument("--name", help="새 소득자 정식 상호(등록증)")
     a = ap.parse_args()
     if not re.fullmatch(r"\d{4}-\d{2}", a.month): ap.error("--month 는 YYYY-MM")
     m = int(a.month[5:])
@@ -451,16 +497,19 @@ def main():
                 for n in names:
                     mine = [r for r in xl if card_norm(r[0]) == n]
                     if st[("1", n)] == "없음":
-                        log(f"[쓰기] 1.소득자등록 {n}"); go(sa, "SWET0101"); do_register(sa, mine[0][0], a.biz, a.corpno); wrote = True
+                        log(f"[쓰기] 1.소득자등록 {n}"); go(sa, "SWET0101")
+                        if a.name and card_norm(a.name) != n:
+                            raise SystemExit(f"--name 이 엑셀 수취인 {n} 과 다름 — 멈춤")
+                        do_register(sa, a.name or mine[0][0], a.biz, a.corpno); wrote = True
                     if st[("2", n)] == "없음":
                         log(f"[쓰기] 2.이자배당입력 {n}"); go(sa, "SWET0103"); set_month(sa, m)
                         sa.locator("button:visible", has_text="조회").first.click(); sa.wait_for_timeout(3000)
                         do_interest(sa, mine[0][0], mine); wrote = True
                 s3 = [s for k, s, _ in res if k[0] == "3"][0]
-                if s3 != "같음" and w["신고서"]["saved"]:
+                if s3 != "같음" and w["신고서"]["saved"] and (w["신고서"]["rows"] or w["신고서"]["adj"] or w["신고서"]["close"]):
                     raise SystemExit("신고서 저장본이 있는데 A80 이 엑셀과 다름 — 다시 계산하면 손조정이 지워질 수 있어 멈춤(사람 확인)")
                 if s3 != "같음" or (a.close and not w["신고서"]["close"]):
-                    log("[쓰기] 3.신고서 저장" + (" + 마감" if a.close else "")); go(sa, "SWTA0101"); do_wht(sa, m, a.close); wrote = True
+                    log("[쓰기] 3.신고서 저장" + (" + 마감" if a.close else "")); go(sa, "SWTA0101"); do_wht(sa, m, a.close, (sum(r[3] for r in xl), sum(r[4] for r in xl))); wrote = True
                 if any(k[0] == "4" and s != "같음" for k, s, _ in res):
                     log("[쓰기] 4.법인지방 특별징수 이자배당자료불러오기 + 납세지"); go(sa, "SWET0114"); set_month(sa, m)
                     sa.locator("button:visible", has_text="조회").first.click(); sa.wait_for_timeout(3000)
@@ -470,6 +519,8 @@ def main():
                     sa.close(); sa = open_firm(c, a.firm)
                     w = read_all(sa, a.month, names, first=True)
                     res = compare(xl, w, names)
+        except BaseException:
+            sa.screenshot(path=os.path.join(out, "멈춤.png")); raise
         finally:
             sa.close()
     log("[위하고 대조]")

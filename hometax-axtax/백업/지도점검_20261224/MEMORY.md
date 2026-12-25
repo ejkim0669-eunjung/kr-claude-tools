@@ -1,0 +1,110 @@
+﻿- [거래처 명단 엑셀 위치](reference_geoncheo_list_xlsx.md) — 부가세 조회 대상 거래처 명단 파일 경로, 열기 전 마스킹 필요
+- [열리는 파일만 저장](feedback_only_openable_files.md) — 거래처 폴더에 .json 저장 금지, png/html/xls만
+- [조회 후 합계표 되묻기](feedback_ask_hapgyepyo_on_hometax_query.md) — "홈택스 조회해줘" 작업 뒤 부가가치세신고용 합계표도 할지 물을 것
+- [홈택스 조회해줘 명령](project_hometax_query_command.md) — scheduled --config 홈택스_조회.json 으로 4개 화면 실행, 끝나면 합계표 되묻기
+- [2027-01-17 예약 작업](project_scheduled_task_20270117.md) — 작업 스케줄러에 걸린 홈택스 조회 예약, 설정 파일 위치와 사람이 할 일
+- [건강보험 EDI 자동화](project_nhis_edi_automation.md) — 27개 사업장 건강보험개인별내역 PDF 다운로드, Nexacro 구조 확인됨, 사업장 전환 미해결
+- [제외 회사 목록](project_exclude_firms.md) — 도화구조/피티솔루션/도화기술/도화건축사사무소 4곳 건보/연금/고용산재에서 제외
+- [사회보험 조회 명령](project_social_insurance_command.md) — "사회보험 조회해줘" → social_insurance_list_axtax.py YYYY-MM, 명단 전체 건강·연금·고용 → 바탕화면\사회보험_YYYY년M월\<상호>, 산재 안 받음, 화면지도 61
+- [Excel은 .xls로 저장](feedback_save_as_xls.md) — .xlsx 업로드 시 글씨 깨짐, .xls(97-2003)로 저장할 것
+- [아이러브안과 급여 명령](project_ilove_payroll_command.md) — ilove_payroll.py 실행, 바탕화면 급여대장→양식 매핑→.xls 저장
+- [위하고 작업이면 화면 먼저 열기](feedback_open_wehago_screen.md) — 위하고 작업 얘기 나오면 9333 크롬으로 위하고 바로 띄우기, 로그인은 사람
+- [답변은 한글로](feedback_answer_in_korean.md) — 채팅 답변·진행 보고는 항상 한글
+- [4대보험 고지내역 명령](project_4insurance_notice_command.md) — 연월 묻고 위하고 수집·캡처+고용 지원금 엑셀+국민연금 2차·국고 PDF, 명단 기준, 화면지도 섹션 9
+- [원천세 신고전 점검 명령](project_payroll_input_check.md) — wehago_payroll_check_axtax.py YYYY-MM, 김은정 담당거래처 53곳 급여자료입력 지급일자로 판정
+- [연말정산 진행 현황 명령](project_yearend_check_command.md) — wehago_yearend_check_axtax.py, 간소화입력(SWYM0112)에서 PDF 업로드 여부 확인, 인원0 자동제외
+- [장부 보고서 일괄 저장 명령](project_report_batch_command.md) — wehago_report_axtax.py, 합계잔액시산표+손익계산서 PNG·PDF, 화면지도 섹션 12
+- [자료 수집 버튼 일괄 실행 명령](project_collect_button_command.md) — 시작일·종료일 먼저 묻고 wehago_collect_axtax.py, --dry 먼저, 실제 수집은 승인 뒤, 여신 카드매출도 명단 전체 사업장, 화면지도 섹션 14
+- [홈택스 카드·현금영수증과 위하고 전표 대조 명령](project_hometax_wehago_match_command.md) — wehago_card_cash_match_axtax.py, 매출 카드·현금 월별+매입 기간합, 홈택스 조회 먼저, 화면지도 섹션 13
+- [저장 뒤 항상 재검사](feedback_always_recheck_output.md) — 작성 작업마다 저장본을 다시 열어 원자료와 대조, 틀린 곳은 고치고 결과 보고
+- [아이러브안과 요양·의료급여비 정리](project_ilove_yoyang_command.md) — ilove_yoyang_axtax.py 양식.xls 자료들.xls (양식으로 요양/의료 판별), 새 자료로 통째 재작성, 결과는 --out 안과 추가자료 폴더, --selftest
+- [아이러브안과 수입금액작성 명령](project_ilove_income_all_command.md) — ilove_income_all_axtax.py 한 번에(요양·의료 정리+수입금액표+장애인), 표 엑셀 닫고 실행, 다른 칸은 물어보기
+- [아이러브안과 수입금액표 반영](project_ilove_income_command.md) — ilove_income_axtax.py 표 ok요양 ok의료 (--apply), 진료월별 빈 칸만 노란색, 장애인의료비는 --jang 지급월, 다른 기존 값은 물어볼 것
+- [지출결의서 명령](project_disbursement_command.md) — disbursement_axtax.py, 급여대장+인센티브+사회보험→품의서 양식에 시트 추가
+- [사업소득 엑셀 양식](feedback_saup_excel_format.md) — SmartA 사업소득자료입력 소득구분은 한글 텍스트("기타인적용역자"), 코드 불가
+- [내외국인 구분코드](feedback_saup_foreigner_code.md) — SmartA 내외국인구분은 숫자 코드("0"=내국인/"1"=외국인), 한글 불가
+- [사업소득자료 명령](project_saup_income_command.md) — saup_income_axtax.py, 인건비 xlsx에서 프리랜서 추출→양식 xls, 월과 파일 묻기
+- [납부서 명령](project_napbu_command.md) — hometax_napbu_axtax.py, 사용자가 신고내역 화면 열면 세목별 폴더에 상호_납부서 PDF 저장, 화면지도 섹션 16
+- [연말정산 및 지급명세서 비교 명령](project_paystmt_sheet_command.md) — 월 묻고 wehago_paystmt_sheet_axtax.py, 위하고→엑셀, 시트 기준·예외는 BASIS/SKIP 고정, 인원은 위하고로, 13·14번 제외, 기타소득들=일용·퇴직·사업·기타(이자합산), 일용 방법 DAILY_MODE
+- [회계전표처리 명령](project_slip_add_command.md) — "회계전표처리" → wehago_slip_add_axtax.py, 지급명세서 거래처(한미식품 제외) 근로·일용·사업 미추가 월, 앞달 계정으로 고쳐 추가, --dry 먼저, 화면지도 섹션 18
+- [코드지도](reference_code_map.md) — 작업폴더 코드지도.md: 명령→스크립트·인자·명단·재사용 부품·고정 상수, 코드 작업 전 먼저 볼 것
+- [코드지도 항상 갱신](feedback_update_code_map.md) — 코드 작업 때 코드지도.md 먼저 보고 끝나면 갱신, 기존 스크립트 리팩터링은 안 함(사용자 결정)
+- [지급명세서 작업 명령](project_paystmt_close_command.md) — wehago_paystmt_close_axtax.py, 근로간이 하반기·사업·기타·이자배당 마감, 지급명세서.xlsx 전체, 지급월 12월 있는 것만 1~12 조회 후 마감, 마감돼 있으면 해제 후 재마감, --dry 먼저, 화면지도 19
+- [체크 후 누락 검사](feedback_check_no_omission.md) — 거래처 체크할 때마다 사업자번호·이름으로 누락 재검사 후 보고
+- [전자신고 파일제작 명령](project_efile_command.md) — wehago_efile_axtax.py --month --half, 원천·지방·근로/사업/기타간이, 기간 묻고 --dry 먼저, 비밀번호는 사람, 화면지도 20
+- [판매대행자료 명령](project_panmae_sales_sheet_command.md) — "판매대행자료" → panmae_sales_sheet_axtax.py --firm 상호 (--query cash/card 먼저), 매출집계 시트 본보기, 저장 뒤 자동 재검사, 남은 일: 부천점 홈택스·나머지 10곳
+- [연말정산 전자신고 파일제작 명령](project_yearend_efile_command.md) — wehago_yearend_efile_axtax.py, SWER0103 구분 1~8(0곳 건너뜀), --dry 먼저, 비밀번호는 사람, 화면지도 21
+- [아이러브안과 수입금액 전표작성 명령](project_ilove_slip_command.md) — ilove_slip_axtax.py 인자 없이 1~12월 미리보기(줄마다 추가/수정/같음/확인필요), '실제 추가' 뒤 --apply, 환수금 음수, 화면지도 22
+- [자동전표 전송 명령](project_autoslip_send_command.md) — wehago_autoslip_send_axtax.py, 86곳(제외 한미식품·대광건화·87번), 법인10월~/개인7월~, 2025년분 금지, --dry(남은줄 엑셀 자동) → --apply --left, 화면지도 23 ★요약
+- [도화구조 급여 업로드](project_dohwa_payroll_upload.md) — "급여 업로드" → dohwa_payroll_wehago_axtax.py 미리보기→--apply→자동 전체대조(check)→--wht-refresh(신고서), 본급여 2.급여+상여/특근 5.추급, 기타소득 25·주민세 26·신고서 27, 화면지도 24 ★요약
+- [급여 업로드는 묻지 않고 바로](feedback_payroll_upload_no_ask.md) — '실제 업로드' 승인 없이 --apply, 스크립트가 멈출 때만 멈춤
+- [대광건화 부가세 명령](project_daegwang_vat_command.md) — card_sheet_tidy_axtax.py --preset 대광건화 --ym, 카드사 엑셀 정리+요약표·위하고 대조(37초), 출력은 말할 때만 --print(삼성, 위하고대조 제외), 화면지도 29
+- [종업원분 주민세 명령](project_jumin_wetax_command.md) — dohwa_jumin_wetax_axtax.py --month, 도화구조 위하고 주민세→위택스 일괄신고서식, 지난달=신고내역값, 서식은 서식\ 보관, 신고는 사람, 화면지도 26 ★요약
+- [원천세 신고 명령](project_interest_wht_command.md) — 법인 이자(비영업대금) 엑셀↔위하고 4화면 대조, wehago_interest_wht_axtax.py 점검→--apply→--close, 화면지도 31
+- [결산자료 확인 명령](project_gyeongsang_settlement.md) — settlement_check_axtax.py 앞달파일 --month N, 위하고 결산+매입매출장·홈택스 합계표 대조, 다른 곳 홈택스 로그인 끄기, 가락 관리비=지급임차료 정상, 화면지도 32
+- [연구원 급여 분개 명령](project_dohwa_research_salary.md) — wehago_research_salary_axtax.py --month 2026-01~11 [--firm 도화구조](여러 달·줄 삽입), 도화기술 80900=김동민 / 도화구조 80400 연구원별 지급액계, 점검→'실제 수정'→--apply, 회계전표처리 금액 비교 금지, 매번 개선점 보고, 화면지도 33
+- [채권채무코드 명령](project_trade_code_command.md) — wehago_trade_code_axtax.py --firm 상호, 일반전표 채권·채무 계정 전부 거래처 빈 줄, 적요 기준 바로 넣기·금액 후보는 승인 뒤 --amount, 화면지도 34, 미수금·미지급금은 매입매출전표 분개 참고(--undo 있음)
+- [폴라멜로 인보이스정리 명령](project_polamello_invoice_command.md) — polamello_invoice_axtax.py "폴더", 인보이스 PDF→매출 양식 xls(폴라멜로 자료정리 폴더), 날짜=파일명 입금일, Wise 캡처는 눈으로 대조, FIX·NAMES
+- [한국대학봉사회 임대차정리 명령](project_rental_tidy_command.md) — rental_tidy_axtax.py, 입주·퇴거+임대보증금 대조 엑셀, 실행마다 개선점 보고·반영, --apply acct|code 는 승인 뒤, 화면지도 35
+- [세무법인역삼 외상매출금 명령](project_semuportal_cms_command.md) — wehago_yeoksam_ar_axtax.py --month 미리보기→--apply, 세무포털 CMS→본점 통장 2.엑셀 98006, 가능만 전송, 일반전표 기타제예금·인센·부서 고치기, 실행마다 개선점·걸린 시간 보고·반영, 화면지도 36
+- [유니베라신대방 명령](project_univera_sindaebang_command.md) — univera_sindaebang_axtax.py --month --amount(달·공급가액 묻기), 발행내역 시트+원본 등록양식 그 달로, 말일 작성, 백업은 작업폴더, 실행마다 개선점 보고·반영, 화면지도 38
+- [세무법인 역삼 세금계산서 발행 명령](project_invoice_list_command.md) — invoice_list_axtax.py --month --day(달·발행일 묻기), 발행분·양식 앞달 복사로 작성, 세 글자 대조, 바탕화면 리스트, 두 파일 닫고 실행, 실행마다 개선점 보고·반영
+- [연구원 급여 명세 명령](project_dohwa_research_pay_sheet.md) — 도화구조·피티솔루션·도화기술·아리씨엠(--firm), 한 번에 ①엑셀 채우기 ②80400 분개 비교 ③4대보험 82300 미리보기, 고치기는 '실제 수정' 뒤 --apply, 원본 저장·회계 서식, 실행마다 개선점·시간 보고·반영, 화면지도 39
+- [아리씨엠 연구원 급여 분개](project_arisem_research_salary.md) — 80400/서원석 + 지원금 대체(80500 협회 +정액/80400 −정액, arisem_subsidy_axtax.py), 대체액은 정액·계산 금지, ★전표날짜≠지급일
+- [투자금 확인 명령](project_invest_check_command.md) — wehago_invest_check_axtax.py --firm --years, 도화기술 투자금=전환사채(2025-12-16 등기), 명세서 불필요·전환 때 신고, 이자 전표 없음, 화면지도 40
+- [케이엔태경 건설중인자산 대체](project_kntaekyung_cip_transfer.md) — 21400→건물·토지, 현장비용 계정변경, ★2024·2025년분 수정 금지(2026 전표로만), 원장 SABK0107
+- [한신소망사랑 공매 토지](project_hansin_gongmae_land.md) — 2026-06 캠코 공매, 철거 예정이라 전부 토지, 6/16 전표 나눔 완료, 측량비·법무법인 소송비 토지로 고침(수임료는 51 과세 유지·수정신고 안 함), 철거비 남음
+- [태이재 급여·사업소득](project_taeijae_payroll_saup.md) — 급여 --firm 태이재(1.급여, 지급일 묻기) + 사업소득 정리표 업로드, 번호 다른 동명은 먼저 보고 뒤 새 코드, 10월분 18명 완료
+- [에이블투앤티포 통장확인 정리](project_able_bank_confirm.md) — 입출금확인표→일반전표 78줄 같음, 장부 습관(미지급금·현금영수증 외상매출금), 남은 7/10 사업소득·이월드 등
+- [신고한 자료 수정 금지](feedback_no_touch_filed_returns.md) — 부가세·원천세 신고 근거 자료·완료 해제 건드리지 말 것, 일반전표만
+- [전표거래처코드 명령](project_slip_trade_code_command.md) — wehago_slip_trade_axtax.py --firm, 일반전표 미지급금 거래처 빈 줄·국민연금 오류에 사업소득자 코드, 미리보기→묻지 않고 --apply, 화면지도 44
+- [일반전표 업로드 명령](project_slip_upload_command.md) — wehago_slip_upload_axtax.py 입력표 --firm, 미리보기(중복·미리보기 대조)→'실제' 뒤 --apply 재조회 대조, 거래처 일괄은 코드변환 스크립트, 실행마다 개선점·시간 보고·반영, 화면지도 45
+- [자료 폴더로 넣어줘 명령](project_file_away_command.md) — file_away_axtax.py 바탕화면 파일→이름의 거래처 폴더(원천\M월·결산·부가세), 미리보기→--apply, 보안 파일 제외
+- [일용급여업로드 명령](project_daily_upload_command.md) — 노임내역.xls → SWSA0113 업로드·사람별 대조(--apply), 마감·출력·전자신고(--close --print --efile, 수임처 한 곳), 만든 엑셀 삭제·원본은 법인폴더로, 매번 개선점·시간 보고, 말일 미지급비용 사람별 거래처는 --slip/--slip-apply
+- [급여대장 4대보험 대조 명령](project_ins_deduct_check_command.md) — wehago_ins_deduct_check_axtax.py YYYY-MM, 명단 전체, SWSM0301 예수금 내역 탭 고지↔급여 차액 엑셀, 읽기만, 화면지도 47
+- [큐플러스 수출 전표](project_qplus_export_slip.md) — 16.수출, 인보이스 날짜, 청구 달러×smbs 매매기준율, 분개3 컨설팅용역수출/미수금, 화면지도 53
+- [큐플러스 카드분개 명령](project_qplus_card_debit_command.md) — card_debit_check_axtax.py 대상.xlsx, 신용카드 매입 차변계정 ↔ 2025·2026 지난 파일 최다 계정 대조, 읽기만, (판) 떼고
+- [피티솔루션 일용직 분개 명령](project_ptsol_daily_slip_command.md) — --month YYYY-MM --slip-apply, 말일 미지급비용 현장인건비 사람별 줄·거래처, 월만 묻고 바로 실제, 화면지도 46-slip
+- [지도는 Grep 으로만](feedback_token_saving_maps.md) — 화면지도·코드지도·명령상세 통째 읽기 금지, CLAUDE.md 는 색인, 새 스크립트는 axtax_common.py import
+- [주간 사용량 98%에서 멈춤](feedback_weekly_usage_85.md) — 주간 사용량 98% 되면 멈추고 물어보기(12-21)
+- [자동전표 수집↔전송 비교 명령](project_autoslip_status_compare.md) — wehago_autoslip_status_compare_axtax.py 한미식품 [엣지]·[원천], 읽기만, 화면지도 49, 다음엔 홈택스↔입력자료 비교도
+- [한미식품 급여 반영 비교](project_hanmi_payroll_slip_compare.md) — 원천 급여대장↔엣지 일반전표, 귀속월 기준, 품질팀=경상연구개발비, --reuse, 화면지도 50
+- [재무제표증명원 발급 명령](project_fs_cert_command.md) — hometax_fs_cert_axtax.py --firm --ym, 미리보기→--apply, 관공서제출용·관공서 기본, 수임 항상 예, 이 서류만 발급 예외 허용, 화면지도 51
+- [퇴직급여 추계액 명령](project_retire_esti_command.md) — wehago_retire_esti_axtax.py --firm --ym, 새로 계산하면 --fix 지워져 매번 같이, 육아휴직자=휴직 전 3개월 기본급+식대·12개월 상여, 화면지도 52
+- [일정 메모](project_schedule_memo.md) — "메모해줘"·"이번 주 일정" → 바탕화면\클로드 ai\일정메모.md 날짜순 기록/읽기, 알림 없음
+- [아이러브안과 카드작업 명령](project_ilove_card_command.md) — ilove_card_axtax.py 카드엑셀 미리보기→--apply→전송 승인 뒤 --send→--check→--payable(미지급금 결제분), 개인사용=원장님/이사님 계정·거래처, 화면지도 54
+- [예수금 분개 명령](project_ilove_yesugeum_command.md) — 아이러브안과 4대보험 카드 납부 전표를 예수금·81100/81700/82100·83100 수수료로 나눔, ilove_yesugeum_axtax.py 미리보기→'실제 수정'→--apply, 공단 화면은 사람이 띄움, 화면지도 55
+- [입출금확인 명령](project_bank_confirm_sheet_command.md) — 거래처원장 xlsx → bank_confirm_sheet_axtax.py --firm, 바탕화면 출금확인 엑셀(안내 맨 위·E 세금계산서/인적사항·F 추측·이름순), 2026-12-17 트레이드콤 양식
+- [매입 자산·불공제 검토 명령](project_purchase_review_command.md) — purchase_review_axtax.py 매입엑셀·매입매출장 --firm 회사, 바탕화면 _검토.xlsx 색·메모·정렬·필터, 실행 뒤 상품 계정 품명 더 보기
+- [한미 결산자료 명령](project_hanmi_settlement_command.md) — hanmi_settlement_axtax.py --month N, 결산자료입력+원재료부재료 비교+세무조정 준비상황·사업장 요청자료, 건물 판관·구축물 제조, 기수 버튼·새로고침 금지, 화면지도 57
+- [법인 결산 준비 명령](project_settlement_prep_command.md) — settlement_prep_axtax.py --firm 상호 --month N, 설정\<상호>.json(감가상각 규칙·2025 조정·요청 문구), 한미·대진메탈 설정 있음, 화면지도 57
+- [아이러브안과 결산 11/30](project_ilove_settlement_1130.md) — 2026-12-19 한 일·남은 일 7가지, 다음 세션은 화면지도 섹션 58 다음 할 일부터
+- [매입매출장 계정 칸≠분개](feedback_ledger_acct_not_bungae.md) — 계정 판단 전 실제 분개(read_bungae·전표불러오기)로 확인, 시간 단축 요령
+- [고정자산 등록 명령](project_fa_register_command.md) — wehago_fa_register_axtax.py --firm 미리보기→줄번호 --apply, 5년·업종48, 화면지도 58
+- [지방세 과세증명 발급 명령](feedback_wetax_tax_cert_exception.md) — wetax_tax_cert_axtax.py --name --biz --sido --sgg, 예외 허용(2026-12-20), 미리보기→승인→--resume(+PDF), 발급분 PDF만 --pdf, 일괄 = 바탕화면 명단.xlsx --list, 보안문자·로그인은 사람, 화면지도 59
+- [플레이모도 전 작업 제외](feedback_exclude_playmodo.md) — 플레이모도클럽·정자점은 모든 작업에서 제외(2026-12-21)
+- [새 수임처 등록 명령](project_new_client_command.md) — wehago_new_client_axtax.py --cert --form --open-date, 법인 개업=등기부 설립일·12월결산 1기=설립일~12/31, 태그 김은정법인사업자, 화면지도 60
+- [종이 출력은 1장씩](feedback_print_one_copy.md) — 삼성 프린터, 파일마다 1부, 'Print with ALPDF' 메뉴 금지(바로 인쇄돼 2장 나옴)
+- [급여대장 명령](project_payroll_ledger_command.md) — "급여대장"=wehago_payroll_ledger_axtax.py 점검→--copy→--reflect[--nps]→--pdf→--also-slip, "급여대장 출력"=--print, 화면지도 62
+- [지급명세서 수정 엑셀 남은 일](project_paystmt_sujeong_pending.md) — 새 시트 6곳·광우 빈 달·11칸 대조(나중에), 맨 앞 '간이지급명세서 명단' 시트 미마감 14칸, ★한미식품 근로간이 2025로 마감됨
+- [지급명세서 대조 마감 명령](project_paystmt_match_close_command.md) — "지급명세서 마감해줘", 엑셀 12월 구역↔위하고 연간집계 같으면 마감, 근로는 연말정산 총괄 전사원불러오기, dry→한 곳 실제, 화면지도 63
+- [신용카드 매출 수집 전송 명령](project_card_sales_command.md) — wehago_card_sales_axtax.py --from --collect→미리보기→--apply, 거래처=카드사 코드·품명 신용카드매출, 한미식품 제외, 화면지도 64
+- [트레이드콤 외화통장 명령](project_tradecom_fx_command.md) — tradecom_fx_jpy_axtax.py 거래내역 → 양식 JPY 이어 쓰기(--write) → slip_upload, 서울외국환중개 환율, 10월분 끝, 화면지도 65
+- [결산 원가율 표기](project_settlement_cost_note.md) — settlement_cost_note_axtax.py, 매입 추가 시 매출 추가 발행 %=1÷원가율 적색, 정희 101.28%·경상 103.08%
+- [장부 점검·결산 준비 명령](project_book_check_command.md) — wehago_book_check_axtax.py --read→엑셀→--prep, 읽기만, 한미는 점검 중 중복만, 73번 11/29 그대로, 화면지도 66
+- [연말정산 작업 명령](project_yearend_work_command.md) — wehago_yearend_work_axtax.py, 2025 방식 읽기→2026 dry→'실제' 뒤 전사원불러오기만, 한미 따로, 연도 회사별 저장, 화면지도 67
+- [연말정산 요청자료 엑셀 미룸](project_yearend_request_sheet_pending.md) — 회사별 2026 요청자료·작업 체크 엑셀, 2026 연말정산 때 사용자가 다시 요청(2026-12-22), 자료 출처 후보 적어 둠
+- [사업장현황 준비 명령](project_bizstatus_prep_command.md) — wehago_bizstatus_prep_axtax.py --read, 대상=작년 제출내역 엑셀, 바탕화면 엑셀·요청자료 금액 없음, 화면지도 68
+- [대진메탈 월 급여](project_daejin_payroll.md) — 급여대장 엑셀 → --firm 대진메탈, 두루누리 607 따로 표기, 반기 신고, 화면지도 69
+- [도화기술·피티솔루션 급여대장](project_pt_tech_payroll.md) — 엑셀 주며 "급여대장 작성해줘" = dohwa_payroll_wehago --firm, 끝나면 보낸 엑셀·위하고 급여대장 출력, 화면지도 70
+- [결산 때 생계형 창업 감면 체크](feedback_startup_tax_reduction_check.md) — 결산마다 수입금액 1억400만 이하(2026~)인지, 업종·창업일·지역별 감면율, 조특법 6조 6항
+- [피티솔루션 월 서류 반영](project_ptsol_monthly_docs.md) — 영수증·카드명세서·원천징수내역 zip → 장부 대조·반영안→'실제 반영', 계정 전례, 끝나면 파일 앞에 ok
+- [법인 중복·계산서 대조 거래처코드](project_corp_dup_tradecode.md) — wehago_trade_code_inv_axtax.py, 줄 삭제 금지, 2026-12-23 53줄 넣음·1030줄 남음
+- [세무법인역삼 홈택스 일괄발급](project_yeoksam_invoice_issue.md) — 12월분 44건 발급 완료(2026-12-24, 그때만 예외), 순서·수임처 전환 함정, 매번 승인받기
+- [아리씨엠 임원 추계액](project_arisem_exec_retire_esti.md) — 정관 기준 소급 3년 연평균×1/10×월수/12×2, 원천 폴더 엑셀, 2024년은 종전근무지 제외
+- [아리씨엠 임원급여 분류](project_arisem_exec_salary.md) — 박준석 = 80100 임원급여, arisem_exec_salary_axtax.py, 연구원 분개·지원금 대체 뒤, 화면지도 33-4
+- [홈택스 카드 전월분은 익월 13일쯤](reference_hometax_card_lag.md) — 그 전 수집은 완료여도 0건 정상, 도화기술 12월분은 2027-01-13 이후 다시
+- [국세납부내역 발급 명령](project_napse_cert_command.md) — hometax_napse_cert_axtax.py --firm --from --to, 기간·용도 묻기, 미리보기→승인→--apply, 끊기면 --print, 화면지도 71
+- [카드 불공제분은 일반전표로](feedback_card_nondeduct_general_slip.md) — 57로 잘못 간 보험료 등은 58.카면 말고 유형 3 재전송(ins_move.py)
+- [세무법인역삼 매출 부서코드](project_yeoksam_sales_dept.md) — 자동전표 전자세금계산서(매출) 부서·차변(인센=112), 원장 10·11월 기준, 화면지도 36-2
+- [명세서제출제외 표시 명령](project_except3_command.md) — wehago_except3_axtax.py --read→미리보기 엑셀, 법인·성실신고, 전년도 코드 참고, 쓰기는 승인 뒤, 화면지도 72
