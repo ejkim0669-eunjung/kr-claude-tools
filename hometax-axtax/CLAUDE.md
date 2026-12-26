@@ -35,6 +35,7 @@
 - 홈택스 카드·현금영수증과 위하고 전표 대조 → wehago_card_cash_match_axtax.py (섹션 13)
 - 사업소득자료 → saup_income_axtax.py (★파일·월, 섹션 15)
 - 연말정산 및 지급명세서 비교 → wehago_paystmt_sheet_axtax.py YYYY-MM (★월, 비교→승인→--apply, 섹션 17)
+- 연말정산 지급명세서 1~12월 위하고 원천과 전체 대조 → wehago_paystmt_year_check_axtax.py [--sheets N --redo] → debug_explore\지급명세서재점검\compare.py 바탕화면결과.xlsx (읽기만, 수정.xlsx 기준, 2시간, 섹션 17-3)
 - 회계전표처리 → wehago_slip_add_axtax.py (dry, ★'실제 추가', 섹션 18)
 - 연말정산 지급명세서로 명단 → yearend_roster_axtax.py (엑셀만 읽음, 바탕화면\연말정산 지급명세서 명단.xlsx)
 - 지급명세서 작업 → wehago_paystmt_close_axtax.py (dry, ★'실제 마감', 섹션 19)

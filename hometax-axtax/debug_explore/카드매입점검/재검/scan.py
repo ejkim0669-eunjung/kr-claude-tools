@@ -34,11 +34,11 @@ def same_firm(pg, names):
 def wait_quiet():
     """다른 자동화가 30초 내리 없을 때까지."""
     t0 = time.time(); quiet = None
-    while quiet is None or time.time() - quiet < 30:
+    while quiet is None or time.time() - quiet < 6:
         if others(): quiet = None
         elif quiet is None: quiet = time.time()
-        if time.time() - t0 > 14400: raise SystemExit("다른 자동화가 4시간 넘게 도는 중 — 멈춤")
-        time.sleep(5)
+        if time.time() - t0 > 36000: raise SystemExit("다른 자동화가 10시간 넘게 도는 중 — 멈춤")
+        time.sleep(2)
 with sync_playwright() as p:
     ctx = p.chromium.connect_over_cdp(A.CDP).contexts[0]
     main = [x for x in ctx.pages if x.url.startswith("https://www.wehago.com/#/main")]

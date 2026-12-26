@@ -4,7 +4,7 @@ sys.path.insert(0,r'C:\hometax-axtax'); sys.stdout.reconfigure(encoding='utf-8')
 from playwright.sync_api import sync_playwright
 import axtax_common as cm, wehago_except3_axtax as X, wehago_entcode_axtax as E
 D=r'C:\hometax-axtax\debug_explore\제출제외'; DT=r'C:\Users\admin\Desktop'
-S3=rf'{DT}\명세서제출제외_2026_미리보기_20261224.xlsx'; SE=rf'{DT}\접대비_적요코드_2026_미리보기_20261225.xlsx'
+S3=rf'{DT}\명세서제출제외_2026_미리보기_20261224.xlsx'; SE=rf'{D}\승인본\Desktop\접대비_적요코드_2026_미리보기_20261225.xlsx'
 def base(no,sub):
     f=glob.glob(rf'{D}\적요전_{no:03d}_{sub}_*.json')
     if not sub: f+=glob.glob(rf'{D}\수정전_{no:03d}_*.json')+glob.glob(rf'{D}\카드전_{no:03d}_*.json')

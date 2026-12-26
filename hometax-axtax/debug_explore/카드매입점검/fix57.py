@@ -23,7 +23,8 @@ for f in glob.glob(os.path.join(BK, f"{IDX}_*수정전.json")):   # 끝난 줄�
             n = len(glob.glob(os.path.join(BK, f"{IDX}_*차_수정전.json"))) + 1
             for x in ("수정전.json", "수정후_일반전표.json", "삭제줄.json.done"): os.rename(os.path.join(BK, f"{IDX}_{x}"), os.path.join(BK, f"{IDX}_{n}차_{x}"))
 for t in T: t.setdefault("to", "3")
-if "--max" in sys.argv: T = T[:int(sys.argv[sys.argv.index("--max") + 1])]
+if "--to" in sys.argv: T = [t for t in T if t["to"] == sys.argv[sys.argv.index("--to") + 1]]
+if "--max" in sys.argv: T = [t for t in T if sum((x["da"], x["total"], x["nm"]) == (t["da"], t["total"], t["nm"]) for x in T) == 1][:int(sys.argv[sys.argv.index("--max") + 1])]
 if not T: raise SystemExit("고칠 줄이 남지 않음")
 PAY = {"10300", "25300", "26200"}   # 체크카드 통장 출금 전표(미지급금/보통예금)는 비용 전표가 아니라 겹쳐도 됨 — 전례 33번 32건·18번 385건
 A.CC_STATES = set(A.CC_STATES) | {"삭제"}
@@ -36,7 +37,7 @@ def others():
     import subprocess
     o = subprocess.run(["powershell", "-NoProfile", "-Command", "Get-CimInstance Win32_Process -Filter \"Name like 'python%'\" | ForEach-Object { \"$($_.ProcessId) $($_.CommandLine)\" }"], capture_output=True, text=True, errors="replace")
     if o.returncode: raise SystemExit("실행 중인 작업을 확인 못 함 — 멈춤")
-    return [l for l in o.stdout.splitlines() if ".py" in l and not l.startswith(f"{os.getpid()} ") and "server.py" not in l]
+    return [l for l in o.stdout.splitlines() if ".py" in l and l.split()[0] not in (str(os.getpid()), str(os.getppid())) and "server.py" not in l]   # 나를 부른 이어서.py 는 뺌
 def rows_of(sc):
     sc.bring_to_front(); sc.locator("#GRID_TOP").click(position={"x": 300, "y": 50}); sc.wait_for_timeout(500)
     return sc.evaluate(A.CC_ROWS) or []
@@ -74,7 +75,9 @@ with sync_playwright() as p:
         cards = A.survey(sa); k = [i for i, c in enumerate(cards) if c[:2] == ("신용카드(국세청)", "매입") or list(c[:2]) == ["신용카드(국세청)", "매입"]]
         if len(k) != 1: raise SystemExit(f"신용카드(국세청)매입 카드 {len(k)}개 — 멈춤")
         with ctx.expect_page(timeout=20000) as np: sa.locator("a.data_svc_card").nth(k[0]).click()
-        sc = np.value; sc.wait_for_load_state("domcontentloaded"); sc.wait_for_timeout(5000); sc.bring_to_front()
+        pg = np.value; pg.wait_for_load_state("domcontentloaded"); pg.wait_for_timeout(5000)
+        if "SAAC0105" not in pg.url: raise SystemExit("창 엇갈림 — 카드 화면이 아닌 탭이 잡힘(다른 작업 탭일 수 있어 닫지 않음)")
+        ns["same_firm"](pg, names); sc = pg; sc.bring_to_front()
         info = sc.locator(".WSC_LUXDialog:visible, .WSC_LUXDraggableDialog:visible, .WSC_LUXConfirm:visible").filter(has_text=re.compile("매입 신용카드 안내|비과세 항목으로 통합")).first
         ns["same_firm"](sc, names); A.cc_prepare(sc, "매입", f"{months[0]:02d}01")
         rows = rows_of(sc); resume = os.path.exists(STATE)

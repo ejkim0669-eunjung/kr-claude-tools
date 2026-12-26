@@ -88,6 +88,8 @@ def judge(gl, sales, firm, since, guessed=()):
             o["상태"], o["근거"] = "일반적요", "일반 적요(차입금 등) — 누구인지 모름"
         elif len(hit) == 1:
             c = next(iter(hit)); o["상태"], o["code"], o["이름"], o["근거"] = "상호", c, book[c], "장부·매입매출장 거래처 이름 일치"
+        elif len(own) > 1:
+            o["상태"], o["근거"], o["후보"] = "후보여럿", "거래처 이름은 있는데 그 이름의 코드가 여럿", [[c, book[c]] for c in sorted(own)]
         elif hit:
             o["상태"], o["근거"], o["후보"] = "후보여럿", "이름이 맞는 거래처 코드 여럿", [[c, book[c]] for c in sorted(hit)]
         else:
@@ -140,6 +142,12 @@ def fresh(since, rows):
             cm.rest(2, 3)
 
 
+def registered(tag):
+    """trade_master.py 가 읽어 둔 거래처등록 {코드10: 상호}. 없으면 빈 것(→ --put 은 후보만 됨)"""
+    f = os.path.join(T.OUT, f"거래처등록_{tag}.json")
+    return {T.code10(r["cd_trade"]): r["nm_trade"] for r in json.load(open(f, encoding="utf-8"))} if os.path.exists(f) else {}
+
+
 def selftest():
     def R(d, no, a, g, rem, c="", n="", m=100):
         return {"da_date": d, "no_acct": no, "cd_acctit": a, "ty_gubn": g, "nm_remark": rem, "cd_trade": c, "nm_trade": n, "mn_bungae2": m}
@@ -151,6 +159,10 @@ def selftest():
     g = judge(gl, [], "주식회사 테스트회사", "20261001")
     got = {(o["date"], o["상태"], o["code"]) for o in g}
     assert got == {(20261001, "이체제외", None), (20261006, "이름칸", "0000000007"), (20261002, "상대줄", "0000000008"), (20261003, "상호", "0000000007"), (20261004, "이체제외", None)}, got
+    assert registered("없는회사") == {}
+    two = [R(20261001, 1, "81500", "3", "x", "0000000001", "(주)예스코"), R(20261001, 2, "81500", "3", "y", "0000000002", "주식회사 예스코"), R(20261002, 1, "25300", "3", "메모", "", "(주)예스코")]
+    o, = judge(two, [], "주식회사 테스트회사", "20261001")
+    assert (o["상태"], o["code"], [c for c, _ in o["후보"]]) == ("후보여럿", None, ["0000000001", "0000000002"]), o
     print("selftest 통과")
 
 
@@ -183,7 +195,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--from", dest="since", default="20261001"); ap.add_argument("--rows"); ap.add_argument("--fresh", action="store_true", help="그 회사들 일반전표만 다시 읽기"); ap.add_argument("--apply", action="store_true")
     ap.add_argument("--max", type=int); ap.add_argument("--skip", default="", help="번호:날짜:전표,… 넣지 않을 줄"); ap.add_argument("--selftest", action="store_true")
-    ap.add_argument("--put", default="", help="번호:날짜:전표:코드,… 사람이 고른 줄(후보에 있는 코드만), 이 줄들만 넣음")
+    ap.add_argument("--put", default="", help="번호:날짜:전표:코드,… 사람이 고른 줄(후보나 거래처등록에 있는 코드만), 이 줄들만 넣음")
     a = ap.parse_args()
     put = {x.rsplit(":", 1)[0]: x.rsplit(":", 1)[1].zfill(10) for x in a.put.split(",") if x}; done = []
     if a.selftest:
@@ -209,9 +221,10 @@ def main():
         for key, c in put.items():
             hit = [o for o in out if f"{no}{sfx}:{o['date']}:{o['no']}" == key]
             if key.split(":")[0] == f"{no}{sfx}":
-                if len(hit) != 1 or c not in dict(hit[0]["후보"]):
-                    raise SystemExit(f"{key}: 빈 줄 {len(hit)}개거나 후보에 없는 코드 — 멈춤")
-                hit[0].update(code=c, 이름=dict(hit[0]["후보"])[c], 상태="사람지정", 근거="사용자가 고름"); done.append(key)
+                names = {**registered(f"{no:03d}{sfx}"), **(dict(hit[0]["후보"]) if hit else {})}
+                if len(hit) != 1 or c not in names:
+                    raise SystemExit(f"{key}: 빈 줄 {len(hit)}개거나 후보·거래처등록에 없는 코드 — 멈춤")
+                hit[0].update(code=c, 이름=names[c], 상태="사람지정", 근거="지정한 코드(--put)"); done.append(key)
         pf = os.path.join(V.OUTDIR, f"plan_{no:03d}{sfx}.json")   # 이미 넣은 줄은 결과를 이어받음
         k = lambda o: (o["date"], o["no"], o["acct"], o["gubn"], o["remark"], o["amt"])
         old = {k(o): o for o in json.load(open(pf, encoding="utf-8")) if o.get("결과")} if os.path.exists(pf) else {}

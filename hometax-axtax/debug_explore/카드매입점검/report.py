@@ -23,7 +23,7 @@ head(A,["회사","날짜","가맹점","합계금액","고치기 전","고친 뒤
 for X in(B,C): head(X,["회사","날짜","가맹점","업종","합계금액","지금 유형","지금 계정","확인할 내용"],[24,12,30,24,14,18,20,60])
 d=lambda s:f"{s[:4]}-{s[4:6]}-{s[6:]}"
 for t in todo:
-    if (t["idx"],t["key"]) in fixed: A.append([t["name"],d(t["da"]),t["nm"],t["total"],T["57"],T["3"],names.get(t["cha"]),names.get(t["acct"] or t["cha"]),t["why"]])
+    if (t["idx"],t["key"]) in fixed: A.append([t["name"],d(t["da"]),t["nm"],t["total"],T["57"],T[t.get("to") or "3"],names.get(t["cha"]),names.get(t["acct"] or t["cha"]),t["why"]])
 seen={(t["idx"],t["key"]) for t in todo}
 for r in J(H+"/규칙판정.json"):
     k=(r["idx"],f"{r['da_sbook']}-{r['sq_sbook']}")
@@ -36,8 +36,9 @@ for r in J(H+"/규칙판정.json"):
     W=B
     if k in seen: pass
     elif r["ty_jungstat"]=="4": W=C; w="매입매출전표에 같은 날짜·금액·상호 전표가 이미 있음 — 보내지 않는 것이 맞음"
+    elif k==(16,"20261015-21336"): W=C; w="장부는 12/5에 이미 운반비로 고쳐져 있음(카드 화면에만 예전 계정) — 고칠 것 없음"
     elif "엉뚱한" in w: w="비용이 아닌 계정으로 들어감 — 맞는 계정 확인"
-    elif r["idx"]==69: w="한미에프앤에프도 제외 대상인지 확인 전이라 고치지 않음 (이전 전표와 유형이 다름)"
+    elif r["idx"]==69: w="한미식품 제외 지시에 따라 고치지 않음(같은 회사로 봄) — 이전 전표와 유형이 다름"
     elif "58→57" in "/".join(r["p"]): pass
     elif r["idx"]==6 and "나이스정보" in r["nm_trade"]: w="이전에는 지급수수료였는데 차량유지비로 들어감"
     else:

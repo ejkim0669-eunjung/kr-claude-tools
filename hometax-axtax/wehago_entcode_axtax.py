@@ -2,6 +2,7 @@
   (인자 없음)   미리보기 엑셀(바탕화면) — 저장해 둔 장부 자료로 판정, 위하고 안 씀
   --apply --rows 32 --sheet 미리보기.xlsx [--max 1] [--solo 02]  ★쓰기(승인 뒤, 회사 하나씩): 판정 '표시' 줄번호·코드만 → 재조회 대조
                  --solo 02 = 개인사업자 카드 줄은 02(신용카드(개인))로
+                 확인필요 줄은 판정 '표시'·이유 '사용자 지정'으로 적은 엑셀만(카드면 01, 그 외 10)
   --selftest
 """
 import argparse, contextlib, datetime, glob, json, os, re, sys
@@ -94,7 +95,13 @@ def build():
 def approved(path, no, sub, solo):
     import openpyxl
     rows = openpyxl.load_workbook(path, read_only=True)["줄별"].iter_rows(values_only=True); next(rows)
-    return {str(r[15]): (solo if r[3] == "개인" and r[5] == "01" else r[5], (r[8], r[14], r[12] or "")) for r in rows if r[0] == no and (r[1] or 0) == (sub or 0) and r[4] == "표시"}
+    return {str(r[15]): (solo if r[3] == "개인" and r[5] == "01" else r[5], (r[8], r[14], r[12] or ""), r[6] == "사용자 지정") for r in rows if r[0] == no and (r[1] or 0) == (sub or 0) and r[4] == "표시"}
+
+
+def fits(r, c, me):
+    """지금 장부로 다시 판정해도 승인된 코드인가. 이유가 '사용자 지정'인 줄은 카드면 01, 그 외 10 만 본다"""
+    c = "01" if c == "02" else c
+    return c == (("01" if str(r.get("no_exter2")) == "88" else "10") if me else judge(r)[1])
 
 
 def ok_put(q, want):
@@ -133,7 +140,7 @@ def do_apply(t, sheet, mx, sub, solo):
             old = {str(r["sq_acttax2"]): (i, r) for i, r in enumerate(g0) if r.get("da_date")}
             now = {str(r["sq_acttax2"]) for r in pick(g0)}
             row = lambda r: (r["da_date"], int(r["mn_bungae1"] or 0), r["nm_trade"] or "")
-            todo = [(k, c) for k, (c, w) in ok.items() if k in now and row(old[k][1]) == w and (judge(old[k][1])[1] == ("01" if c == "02" else c))]
+            todo = [(k, c) for k, (c, w, me) in ok.items() if k in now and row(old[k][1]) == w and fits(old[k][1], c, me)]
             print(f"{no}{'-%d' % sub if sub else ''} {name} 승인 {len(ok)} · 넣을 줄 {len(todo)} · 이미 있거나 바뀜 {len(ok) - len(todo)}", flush=True); L.lap("읽기")
             stamp = f"{datetime.datetime.now():%Y%m%d_%H%M%S}"
             json.dump(g0, open(os.path.join(X.DATA, f"적요전_{no:03d}_{sub or 0}_{stamp}.json"), "w", encoding="utf-8"), ensure_ascii=False)
@@ -190,6 +197,8 @@ def selftest():
     assert j("88", "당진아구") == ("표시", "01") and j("88", "라라플라워") == ("표시", "01") and j("88", "이종화장모상")[0] == "확인필요"
     assert j("88", "김유진차장", "김유진차장 부친상 조의금")[0] == "확인필요"
     assert j("67", "부의 김진수 빙부상") == ("표시", "10") and j("90", None, "부의금") == ("표시", "10") and j("0", "송우정", "캐디비")[0] == "확인필요" and j("89", "에스제이 플라워")[0] == "확인필요"
+    c, h = {"no_exter2": "88", "nm_remark": "부친상 조의금"}, {"no_exter2": "89"}
+    assert fits(c, "01", True) and not fits(c, "10", True) and fits(h, "10", True) and not fits(h, "01", True) and not fits(h, "10", False)
     from urllib.parse import urlencode
     q = lambda sq, **u: type("Q", (), {"method": "PUT", "url": "https://a/smarta/sabk0102/", "post_data": urlencode({"sq_acttax2": sq, "update": json.dumps([{"column": k, "value": v} for k, v in u.items()])})})
     w = [{"sq_acttax2": 5, "yn_card": "0", "nm_cardgb": "1"}, "10"]; s = "거래처 경조사비 지급(조정)"
